@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@views/layouts/BaseLayout.astro';
+import Hero from '@views/components/sections/Hero.astro';
+import ServicesBento from '@views/components/sections/ServicesBento.astro';
+import Process from '@views/components/sections/Process.astro';
+import Portfolio from '@views/components/sections/Portfolio.astro';
+import Testimonials from '@views/components/sections/Testimonials.astro';
+import Faq from '@views/components/sections/Faq.astro';
+import CtaBand from '@views/components/sections/CtaBand.astro';
+import { getHomeData } from '@controllers/home.controller';
+import { organizationLd, faqLd } from '@models/seo';
+
+const { servicios, bento, proyectos, testimonios, faqs } = await getHomeData();
+---
+
+<BaseLayout
+  title="Inteligencia artificial, webs y apps para empresas | Run My Dev"
+  description="Chatbots con IA, automatizaciones, calculadoras de presupuesto, webs y apps para pymes y profesionales, con mantenimiento mensual incluido."
+  jsonLd={[organizationLd(servicios), faqLd(faqs)]}
+>
+  <Hero />
+  <ServicesBento items={bento} />
+  <Process />
+  <Portfolio proyectos={proyectos} servicios={servicios} />
+  <Testimonials testimonios={testimonios} />
+  <Faq faqs={faqs} />
+  <CtaBand />
+</BaseLayout>

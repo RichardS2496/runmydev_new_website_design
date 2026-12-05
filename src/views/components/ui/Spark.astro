@@ -1,0 +1,21 @@
+---
+/** Chispa de la marca como icono (botones, viñetas, decoración). Hereda el color del texto. */
+import { spark } from './spark';
+
+interface Props {
+  class?: string;
+  double?: boolean;
+}
+const { class: className, double = false } = Astro.props;
+---
+
+<svg class:list={['spark-icon', className]} viewBox={double ? '0 2 68 78' : '0 0 52 52'} aria-hidden="true">
+  {double ? (
+    <>
+      <path d={spark(28, 52, 26)} fill="currentColor" />
+      <path d={spark(55, 15, 11)} fill="currentColor" opacity=".6" />
+    </>
+  ) : (
+    <path d={spark(26, 26, 26)} fill="currentColor" />
+  )}
+</svg>

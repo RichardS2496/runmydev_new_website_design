@@ -1,0 +1,47 @@
+---
+/** Rejilla de tarjetas de texto: «Para quién es», pilares… */
+interface Props {
+  id: string;
+  titulo: string;
+  texto?: string;
+  items: { titulo: string; texto: string }[];
+  numerado?: boolean;
+}
+const { id, titulo, texto, items, numerado = false } = Astro.props;
+---
+
+<section class="section" aria-labelledby={id}>
+  <div class="container-page">
+    <header class="section-head">
+      <h2 id={id}>{titulo}</h2>
+      {texto && <p>{texto}</p>}
+    </header>
+    <ul class:list={['cards', `cards--${items.length}`]}>
+      {items.map((it, i) => (
+        <li class="card" data-reveal style={`--i:${i % 3}`}>
+          {numerado && <span class="card__n" aria-hidden="true">0{i + 1}</span>}
+          <h3>{it.titulo}</h3>
+          <p>{it.texto}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .card {
+    padding: 1.6rem;
+    border-radius: var(--r-cell);
+    background: var(--surface);
+    box-shadow: var(--shadow-cell);
+  }
+  .card__n { display: block; margin-bottom: 1.2rem; font-size: var(--step--1); font-weight: 600; color: var(--run-ink); }
+  .card h3 { font-size: var(--step-2); }
+  .card p { margin-top: .5rem; color: var(--muted); line-height: 1.5; }
+  @media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) {
+    .cards--3 { grid-template-columns: repeat(3, 1fr); }
+    .cards--4 { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

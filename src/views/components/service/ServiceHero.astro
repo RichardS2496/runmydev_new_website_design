@@ -1,0 +1,83 @@
+---
+import Button from '@views/components/ui/Button.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import HeroVisual from './HeroVisual.astro';
+import { spark } from '@views/components/ui/spark';
+import { nav } from '@models/site';
+import type { Miga } from '@controllers/servicio.controller';
+
+interface Props {
+  migas: Miga[];
+  h1: string;
+  intro?: string;
+  /** id del servicio para preseleccionarlo en la calculadora */
+  servicioId?: string;
+  secundario?: { label: string; href: string };
+  visual?: 'code' | 'layout' | 'brand' | 'ads' | 'ai' | 'uptime' | 'flow' | 'calc';
+}
+const { migas, h1, intro, servicioId, secundario, visual } = Astro.props;
+const presupuesto = servicioId ? `${nav.quote.href}?servicio=${servicioId}` : nav.quote.href;
+---
+
+<section class="s-hero" data-hero aria-labelledby="s-hero-title">
+  <svg class="s-hero__spark" viewBox="0 0 100 100" aria-hidden="true"><path d={spark(50, 50, 50)} /></svg>
+  <div class:list={['container-page s-hero__inner', { 's-hero__inner--visual': visual }]}>
+    <div class="s-hero__copy">
+      <Breadcrumbs migas={migas} />
+      <h1 id="s-hero-title">{h1}</h1>
+      {intro && <p class="s-hero__lead">{intro}</p>}
+      <div class="s-hero__ctas">
+        <Button href={presupuesto} size="lg" spark>{nav.quote.label}</Button>
+        {secundario && <Button href={secundario.href} size="lg" variant="secondary">{secundario.label}</Button>}
+      </div>
+    </div>
+    {visual && <div class="s-hero__visual"><HeroVisual kind={visual} /></div>}
+  </div>
+</section>
+
+<style>
+  .s-hero {
+    position: relative;
+    overflow: clip;
+    padding-top: clamp(7.5rem, 14vh, 10rem);
+    padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .s-hero__inner { position: relative; display: grid; gap: 3rem; align-items: center; }
+  .s-hero__copy { display: grid; gap: 1.4rem; }
+  @media (min-width: 64rem) {
+    .s-hero__inner--visual { grid-template-columns: 1.2fr 1fr; gap: 3rem; }
+    .s-hero__inner--visual h1 { font-size: var(--step-6); }
+  }
+  .s-hero__visual { animation: rise 1s .3s var(--ease-out) both; }
+  h1 {
+    max-width: 22ch;
+    font-size: var(--step-7);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 680;
+    font-variation-settings: "SHRP" 64;
+    animation: rise .9s var(--ease-out) both;
+  }
+  .s-hero__lead {
+    max-width: 44rem;
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: var(--muted);
+    animation: rise .9s .12s var(--ease-out) both;
+  }
+  .s-hero__ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .6rem; animation: rise .9s .22s var(--ease-out) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+  .s-hero__spark {
+    position: absolute;
+    right: -6rem;
+    top: 3rem;
+    width: min(34rem, 60vw);
+    fill: var(--run);
+    opacity: .07;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    h1, .s-hero__lead, .s-hero__ctas, .s-hero__visual { animation: none; }
+  }
+</style>

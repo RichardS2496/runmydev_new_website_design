@@ -1,0 +1,58 @@
+---
+/** «¿Te suena?»: el problema tal como lo vive el cliente, y cómo queda resuelto. */
+interface Props {
+  items: { antes: string; despues: string }[];
+}
+const { items } = Astro.props;
+---
+
+<section class="section" aria-labelledby="dolores-title">
+  <div class="container-page">
+    <header class="section-head">
+      <h2 id="dolores-title">¿Te suena?</h2>
+      <p>Lo que nos cuentan nuestros clientes antes de empezar, y cómo cambia después.</p>
+    </header>
+    <ul class="dolores">
+      {items.map((it, i) => (
+        <li class="dolor" data-reveal style={`--i:${i % 3}`}>
+          <p class="dolor__antes">
+            <span class="ico ico--x" aria-hidden="true">✕</span>
+            <span><small>Antes</small>{it.antes}</span>
+          </p>
+          <span class="dolor__arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+          <p class="dolor__despues">
+            <span class="ico ico--ok" aria-hidden="true">✓</span>
+            <span><small>Con Run My Dev</small>{it.despues}</span>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dolores { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 64rem) { .dolores { grid-template-columns: repeat(3, 1fr); } }
+  .dolor {
+    display: grid;
+    align-content: start;
+    gap: .25rem;
+    padding: .5rem;
+    border-radius: var(--r-cell);
+    background: var(--surface);
+    box-shadow: var(--shadow-cell);
+  }
+  .dolor p { display: flex; gap: .75rem; padding: 1rem; border-radius: calc(var(--r-cell) - .5rem); line-height: 1.45; }
+  .dolor small { display: block; margin-bottom: .2rem; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .dolor__antes { color: var(--muted); }
+  .dolor__antes small { color: #D9534F; }
+  .dolor__despues { background: color-mix(in oklab, var(--run) 10%, transparent); font-weight: 500; }
+  .dolor__despues small { color: var(--run-ink); }
+  .ico { flex: none; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; font-size: .72rem; font-weight: 700; }
+  .ico--x { background: color-mix(in oklab, #D9534F 15%, transparent); color: #D9534F; }
+  .ico--ok { background: var(--run); color: var(--on-run); }
+  .dolor__arrow { justify-self: center; color: var(--muted); }
+  .dolor__arrow svg { width: 1rem; height: 1rem; }
+</style>

@@ -1,0 +1,51 @@
+---
+/** CTA flotante en móvil: aparece cuando el hero sale de pantalla. */
+import { nav } from '@models/site';
+import Spark from '@views/components/ui/Spark.astro';
+---
+
+<a href={nav.quote.href} class="floating glass" data-floating-cta aria-hidden="true" tabindex="-1">
+  <Spark class="floating__spark" />
+  {nav.quote.label}
+</a>
+
+<style>
+  .floating {
+    position: fixed;
+    left: 50%;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .95rem 1.4rem;
+    border-radius: var(--r-pill);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--graphite);
+    transform: translate(-50%, 160%);
+    transition: transform .5s var(--ease-out);
+  }
+  .floating :global(.floating__spark) { width: .9rem; height: .9rem; color: var(--run); }
+  .floating.is-visible { transform: translate(-50%, 0); }
+  :global(body:has([data-sheet]:not([hidden]))) .floating { transform: translate(-50%, 160%); }
+  @media (min-width: 64rem) { .floating { display: none; } }
+</style>
+
+<script>
+  const cta = document.querySelector<HTMLElement>('[data-floating-cta]');
+  const hero = document.querySelector('[data-hero]');
+  const footer = document.querySelector('footer');
+  if (cta && hero) {
+    let heroVisible = true;
+    let footerVisible = false;
+    const update = () => {
+      const show = !heroVisible && !footerVisible;
+      cta.classList.toggle('is-visible', show);
+      cta.setAttribute('aria-hidden', String(!show));
+      cta.tabIndex = show ? 0 : -1;
+    };
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
+    if (footer) new IntersectionObserver(([e]) => { footerVisible = e.isIntersecting; update(); }).observe(footer);
+  }
+</script>

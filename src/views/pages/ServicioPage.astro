@@ -1,0 +1,69 @@
+---
+/**
+ * Plantilla común de página de servicio (planes-de-desarrollo/01, sección 2.1). Cada bloque es opcional.
+ * Orden de venta: promesa → confianza → problema → encaje → solución → prueba → precio → objeciones.
+ */
+import { render } from 'astro:content';
+import BaseLayout from '@views/layouts/BaseLayout.astro';
+import ServiceHero from '@views/components/service/ServiceHero.astro';
+import Garantias from '@views/components/service/Garantias.astro';
+import Dolores from '@views/components/service/Dolores.astro';
+import Cards from '@views/components/service/Cards.astro';
+import Incluye from '@views/components/service/Incluye.astro';
+import MiniCta from '@views/components/service/MiniCta.astro';
+import PrecioMantenimiento from '@views/components/service/PrecioMantenimiento.astro';
+import Casos from '@views/components/service/Casos.astro';
+import Guia from '@views/components/service/Guia.astro';
+import ServiceCards from '@views/components/service/ServiceCards.astro';
+import Process from '@views/components/sections/Process.astro';
+import Testimonials from '@views/components/sections/Testimonials.astro';
+import Faq from '@views/components/sections/Faq.astro';
+import CtaBand from '@views/components/sections/CtaBand.astro';
+import { getServicioPageData } from '@controllers/servicio.controller';
+import { breadcrumbLd, faqLd, serviceLd } from '@models/seo';
+
+interface Props {
+  id: string;
+}
+const { servicio, migas, relacionados, proyectos, testimonios, nombresServicios } = await getServicioPageData(Astro.props.id);
+const d = servicio.data;
+/**
+ * Nombre dentro de una frase: «Chatbots con IA» → «chatbots con IA».
+ * Si hay otra palabra con mayúscula inicial es un nombre propio («Google Ads») y se respeta.
+ */
+const esPropio = d.nombre.split(' ').slice(1).some((w) => /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(w));
+const nombreFrase = esPropio ? d.nombre : d.nombre.charAt(0).toLowerCase() + d.nombre.slice(1);
+const { Content } = await render(servicio);
+const tieneGuia = Boolean(servicio.body?.trim());
+const jsonLd = [serviceLd(servicio), breadcrumbLd(migas), ...(d.faqs?.length ? [faqLd(d.faqs)] : [])];
+---
+
+<BaseLayout title={d.metaTitle} description={d.metaDescription} jsonLd={jsonLd}>
+  <ServiceHero
+    migas={migas}
+    h1={d.h1!}
+    intro={d.intro}
+    servicioId={servicio.id}
+    visual={d.visual}
+    secundario={d.incluye ? { label: 'Qué incluye', href: '#incluye' } : undefined}
+  />
+  <Garantias />
+
+  {d.dolores && <Dolores items={d.dolores} />}
+  {d.paraQuien && <Cards id="para-quien" titulo="Para quién es" items={d.paraQuien} />}
+  {d.pilares && <Cards id="pilares" titulo="Por qué con Run My Dev" items={d.pilares} numerado />}
+  {d.incluye && <Incluye items={d.incluye} tecnologias={d.tecnologias} />}
+  <MiniCta servicioId={servicio.id} />
+  {d.proceso && <Process pasos={d.proceso} titulo="Cómo lo hacemos" texto="Cuatro pasos, con entregas que puedes revisar en cada uno." />}
+  <Casos proyectos={proyectos} nombres={nombresServicios} />
+  {testimonios.length > 0 && <Testimonials testimonios={testimonios} variante="compacta" />}
+  <PrecioMantenimiento servicioId={servicio.id} nombre={nombreFrase} mantenimiento={d.mantenimiento} />
+  {tieneGuia && (
+    <Guia servicioId={servicio.id} nombre={nombreFrase}>
+      <Content />
+    </Guia>
+  )}
+  {d.faqs && d.faqs.length > 0 && <Faq faqs={d.faqs} title={`Preguntas frecuentes sobre ${nombreFrase}`} />}
+  {relacionados.length > 0 && <ServiceCards id="relacionados" titulo="También te puede interesar" servicios={relacionados} />}
+  <CtaBand />
+</BaseLayout>

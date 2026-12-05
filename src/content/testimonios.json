@@ -1,0 +1,167 @@
+[
+  {
+    "id": "maryfre-rivas-057c",
+    "autor": "Maryfre Rivas",
+    "texto": "Súper eficaz y profesional, me encanta lo comprometido con el trabajo 100%recomendado",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/699c4cae2b8fd5aef6f0057c",
+    "nota": 5,
+    "fecha": "2026-02-23"
+  },
+  {
+    "id": "anmey-consultores-0cfa",
+    "autor": "ANMEY Consultores",
+    "texto": "Excelente servicio y atención personalizada, 100% dedicado a atender nuestos problemas web... lo recomiendo al 1000%",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/68efd6a70a37b01e19e80cfa",
+    "nota": 5,
+    "fecha": "2025-10-15"
+  },
+  {
+    "id": "aqua-pressure-services-692f",
+    "autor": "Aqua Pressure Services",
+    "texto": "The best service, very proffesional, highly recommended. Best desing web.",
+    "lang": "en",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/660f5fa6067f1b7a1eaa692f",
+    "nota": 5,
+    "fecha": "2024-04-01"
+  },
+  {
+    "id": "maria-ines-torres-c-af63",
+    "autor": "María Inés Torres C",
+    "texto": "Excelente servicio, compromiso y rapidez para la realización de lo solicitado.",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/66046d0db1a344fe20afaf63",
+    "nota": 5,
+    "fecha": "2024-03-27"
+  },
+  {
+    "id": "lizmary-garcia-b3be",
+    "autor": "Lizmary Garcia",
+    "texto": "Excellent work, the team addressed all my inquiries promptly, and the delivery was fast.",
+    "lang": "en",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/66046b73a20ebb6b1977b3be",
+    "nota": 5,
+    "fecha": "2024-03-27"
+  },
+  {
+    "id": "elysaul-pacheco-4d4a",
+    "autor": "Elysaul Pacheco",
+    "texto": "Excelente manejo de proyecto. Profesionales altamente capacitados",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/65f3670cbf6468e7c25d4d4a",
+    "nota": 5,
+    "fecha": "2024-03-14"
+  },
+  {
+    "id": "jairo-romero-2799",
+    "autor": "Jairo Romero",
+    "texto": "Muchísima ayuda! Servicio excelente.",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/65e8d0f91e04e2d87c622799",
+    "nota": 5,
+    "fecha": "2024-03-06"
+  },
+  {
+    "id": "miguel-abato-mendoza-1ee1",
+    "autor": "Miguel Abato Mendoza",
+    "texto": "Excelente servicio, muy buena comunicación, servicio entregado en tiempo record. Muy amables, los recomiendo al 100%",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/65df6c2b760dc859d6751ee1",
+    "nota": 5,
+    "fecha": "2024-02-28"
+  },
+  {
+    "id": "edgar-urbina-aeb8",
+    "autor": "edgar urbina",
+    "texto": "El servicio al cliente de esta empresa es excepcional..",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/65cd10e66f55ec6ca558aeb8",
+    "nota": 5,
+    "fecha": "2024-02-14"
+  },
+  {
+    "id": "info-netcargo-express-15cf",
+    "autor": "Info NetCargo Express",
+    "texto": "Great services, excellent communication.",
+    "lang": "en",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/65aac623ae1c88caf8ca15cf",
+    "nota": 5,
+    "fecha": "2024-01-19",
+    "proyecto": "netcargo-express",
+    "servicio": "desarrollo-web",
+    "empresa": "NetCargo Express"
+  },
+  {
+    "id": "pedro-a99b",
+    "autor": "Pedro",
+    "texto": "Gente muy responsable, muy profesionales y atentos a todos los detalles. Lo recomiendo.",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/655097f201bc04ac2c60a99b",
+    "nota": 5,
+    "fecha": "2023-11-12"
+  },
+  {
+    "id": "alberto-perez",
+    "autor": "Albert Nv",
+    "texto": "Excelente comunicación, trabajo y rapidez.\nHemos trabajado junto a ellos para elaborar un sitio web y la verdad que lo ha clavado. Muy buenos resultados estéticos en tiempo récord. \nComprendieron perfectamente nuestras necesidades sin haberles aportado mucha información y se lucieron en el diseño del sitio web.\nExcelente servicio!.",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/6545327549fcafb3c9873e5b",
+    "nota": 5,
+    "fecha": "2023-11-03",
+    "destacada": true,
+    "servicio": "desarrollo-web"
+  },
+  {
+    "id": "luis-sanabria",
+    "autor": "Luis Sanabria Oropeza",
+    "texto": "We had the opportunity to work with the runmydev team to develope our company's website.\nThe project exceeded our expectations, the deployment went smoothly and the overall service was absolutely amazing, we had a great communication across all the developement.\nThanks guys!",
+    "lang": "en",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/653acecf270d39f20dda32ba",
+    "nota": 5,
+    "fecha": "2023-10-25"
+  },
+  {
+    "id": "maikol-sanchez",
+    "autor": "Maikol Sanchez",
+    "texto": "Excelente atencion y servicio. Requerimientos ajustado a mis necesidades, muchas gracias.",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/65391e5895ef4a3efbf2c554",
+    "nota": 5,
+    "fecha": "2023-10-25"
+  },
+  {
+    "id": "shalia-6efd",
+    "autor": "Shalia",
+    "texto": "Highly recommended",
+    "lang": "en",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/653b24c078fcd1aa9b956efd",
+    "nota": 5,
+    "fecha": "2023-10-05"
+  },
+  {
+    "id": "mervin-matos",
+    "autor": "Mervin Jose Matos Martinez",
+    "texto": "Excelente equipo de trabajo muy profesionales y sobre todo muy atentos... Me encanto la atención personalizada y la planificación, pero sobre todo la solución a los problemas planteados los recomiendo",
+    "lang": "es",
+    "fuente": "trustpilot",
+    "urlFuente": "https://es.trustpilot.com/reviews/653ee05dcb62ecc5e41adbf2",
+    "nota": 5,
+    "fecha": "2023-09-30"
+  }
+]

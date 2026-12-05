@@ -1,0 +1,68 @@
+---
+import type { Faq } from '@models/faqs';
+
+interface Props {
+  faqs: Faq[];
+  title?: string;
+}
+const { faqs, title = 'Preguntas frecuentes' } = Astro.props;
+---
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="container-page faq">
+    <header class="section-head">
+      <h2 id="faq-title">{title}</h2>
+      <p>Si no encuentras tu respuesta, escríbenos y te contestamos sin compromiso.</p>
+    </header>
+    <div class="faq__list">
+      {faqs.map((f) => (
+        <details>
+          <summary>
+            <span>{f.pregunta}</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          </summary>
+          <div class="answer"><p>{f.respuesta}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { display: grid; gap: 1rem; }
+  @media (min-width: 64rem) {
+    .faq { grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
+    .faq .section-head { position: sticky; top: 7rem; }
+  }
+
+  .faq__list { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.35rem 0;
+    font-size: var(--step-1);
+    font-weight: 560;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--run-ink); }
+  summary svg { flex: none; width: 1rem; height: 1rem; transition: transform .35s var(--ease-out); }
+  details[open] summary svg { transform: rotate(45deg); }
+
+  .answer { padding: 0 2.5rem 1.5rem 0; color: var(--muted); max-width: 62ch; }
+
+  /* Apertura animada donde el navegador lo permite */
+  @supports (interpolate-size: allow-keywords) {
+    :root { interpolate-size: allow-keywords; }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height .4s var(--ease-out), content-visibility .4s allow-discrete;
+    }
+    details[open]::details-content { height: auto; }
+  }
+</style>

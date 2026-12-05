@@ -1,0 +1,39 @@
+---
+/** CTA intermedio: aparece a mitad de página, cuando el lector ya sabe qué incluye. */
+import Button from '@views/components/ui/Button.astro';
+import Spark from '@views/components/ui/Spark.astro';
+import { nav } from '@models/site';
+
+interface Props {
+  servicioId: string;
+  texto?: string;
+}
+const { servicioId, texto = '¿Encaja con tu negocio? Descubre cuánto costaría en un minuto, sin llamadas ni compromiso.' } = Astro.props;
+---
+
+<div class="container-page">
+  <div class="mini" data-reveal>
+    <Spark class="mini__spark" double />
+    <p>{texto}</p>
+    <div class="mini__actions">
+      <Button href={`${nav.quote.href}?servicio=${servicioId}`} spark>{nav.quote.label}</Button>
+      <Button href="/contacto/" variant="quiet">Prefiero hablar con alguien</Button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mini {
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.4rem 1.6rem;
+    border-radius: var(--r-cell);
+    background: linear-gradient(120deg, color-mix(in oklab, var(--run) 14%, var(--surface)), var(--surface) 70%);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--run) 30%, transparent) inset;
+  }
+  .mini p { font-size: var(--step-1); font-weight: 560; line-height: 1.4; }
+  .mini :global(.mini__spark) { width: 2rem; height: 2rem; color: var(--run); }
+  .mini__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  @media (min-width: 64rem) { .mini { grid-template-columns: auto 1fr auto; gap: 1.5rem; } }
+</style>

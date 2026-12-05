@@ -1,0 +1,58 @@
+---
+/** Franja de confianza bajo el hero. Compromisos que ya figuran en las condiciones y en las FAQ. */
+const garantias = [
+  {
+    titulo: 'Presupuesto cerrado por escrito',
+    texto: 'Alcance, plazos y precio claros antes de empezar.',
+    icono: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
+  },
+  {
+    titulo: 'Todo es tuyo',
+    texto: 'El dominio, el contenido y el código te pertenecen.',
+    icono: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2',
+  },
+  {
+    titulo: 'RGPD de serie',
+    texto: 'Formularios, cookies y textos legales preparados.',
+    icono: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM8.5 12l2.5 2.5L15.5 10',
+  },
+  {
+    titulo: 'Un equipo, de principio a fin',
+    texto: 'De la primera idea al mantenimiento mensual.',
+    icono: 'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',
+  },
+];
+---
+
+<section class="garantias-wrap" aria-label="Nuestras garantías">
+  <div class="container-page">
+    <ul class="garantias">
+      {garantias.map((g) => (
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={g.icono} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span><b>{g.titulo}</b>{g.texto}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .garantias-wrap { padding-block: 1rem; }
+  .garantias {
+    display: grid;
+    gap: 1px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-radius: var(--r-cell);
+    overflow: hidden;
+    background: var(--line);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  @media (min-width: 40rem) { .garantias { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .garantias { grid-template-columns: repeat(4, 1fr); } }
+  .garantias li { display: flex; gap: .85rem; padding: 1.2rem 1.3rem; background: var(--surface); font-size: var(--step--1); color: var(--muted); line-height: 1.45; }
+  .garantias svg { flex: none; width: 1.6rem; height: 1.6rem; color: var(--run-ink); }
+  .garantias b { display: block; margin-bottom: .15rem; font-size: .9375rem; color: var(--graphite); font-weight: 600; }
+</style>

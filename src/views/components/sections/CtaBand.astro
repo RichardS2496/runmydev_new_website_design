@@ -1,0 +1,67 @@
+---
+import { nav } from '@models/site';
+import Spark from '@views/components/ui/Spark.astro';
+import { spark } from '@views/components/ui/spark';
+---
+
+<section class="section cta-wrap" aria-labelledby="cta-title">
+  <div class="container-page">
+    <div class="cta">
+      <svg class="cta__spark" viewBox="0 0 100 100" aria-hidden="true"><path d={spark(50, 50, 50)} /></svg>
+      <h2 id="cta-title">¿Tienes un proyecto en mente?</h2>
+      <p>Calcula un precio orientativo en un minuto o cuéntanos qué quieres lanzar y te respondemos por escrito, sin compromiso.</p>
+      <div class="cta__actions">
+        <a href={nav.quote.href} class="cta__btn cta__btn--solid">
+          <Spark class="cta__icon" />
+          {nav.quote.label}
+        </a>
+        <a href="/contacto/" class="cta__btn">Cuéntanos tu proyecto</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-wrap { padding-bottom: 0; }
+  .cta {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.5rem, 6vw, 5rem);
+    border-radius: var(--r-stage);
+    background: #0071CC;
+    color: #fff;
+  }
+  :global(:root[data-theme-effective="dark"]) .cta { background: #0A64B0; }
+
+  .cta h2 { position: relative; font-size: var(--step-6); max-width: 16ch; }
+  .cta p { position: relative; margin-top: 1rem; max-width: 40ch; font-size: var(--step-1); line-height: 1.5; color: rgb(255 255 255 / .88); }
+  .cta__actions { position: relative; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+
+  .cta__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .85rem 1.35rem;
+    border-radius: var(--r-pill);
+    font-size: .9375rem;
+    font-weight: 600;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .5) inset;
+    transition: background-color .2s ease, transform .2s var(--ease-out);
+  }
+  .cta__btn:hover { background: rgb(255 255 255 / .12); }
+  .cta__btn--solid { background: #fff; color: #0068B8; box-shadow: none; }
+  .cta__btn--solid:hover { background: #E8F4FF; }
+  .cta__btn:active { transform: scale(.97); }
+  .cta__btn :global(.cta__icon) { width: .9rem; height: .9rem; }
+  .cta__btn:focus-visible { outline-color: #fff; }
+
+  .cta__spark {
+    position: absolute;
+    right: -4%;
+    top: -18%;
+    width: min(52%, 28rem);
+    height: auto;
+    fill: #fff;
+    opacity: .14;
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+/** Páginas de servicio y hubs de grupo. Solo se generan las que tienen el contenido completo. */
+import ServicioPage from '@views/pages/ServicioPage.astro';
+import GrupoPage from '@views/pages/GrupoPage.astro';
+import { getRutasServicios } from '@controllers/servicio.controller';
+
+export async function getStaticPaths() {
+  return getRutasServicios();
+}
+
+const { tipo, id } = Astro.props;
+---
+
+{tipo === 'grupo' ? <GrupoPage id={id} /> : <ServicioPage id={id} />}

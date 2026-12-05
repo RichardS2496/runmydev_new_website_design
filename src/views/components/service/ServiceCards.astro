@@ -1,0 +1,83 @@
+---
+/** Tarjetas enlazadas a servicios: relacionados y rejilla del hub. */
+import type { TarjetaServicio } from '@controllers/servicio.controller';
+
+interface Props {
+  id: string;
+  titulo: string;
+  texto?: string;
+  servicios: TarjetaServicio[];
+}
+const { id, titulo, texto, servicios } = Astro.props;
+---
+
+<section class="section" aria-labelledby={id}>
+  <div class="container-page">
+    <header class="section-head">
+      <h2 id={id}>{titulo}</h2>
+      {texto && <p>{texto}</p>}
+    </header>
+    <ul class="s-cards">
+      {servicios.map((s, i) => (
+        <li data-reveal style={`--i:${i % 3}`}>
+          <a href={s.href} class="s-card">
+            <h3>
+              {s.nombre}
+              {s.nuevo && <span class="chip">Nuevo</span>}
+            </h3>
+            <p>{s.resumen}</p>
+            <span class="s-card__go" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .s-cards { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 40rem) { .s-cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .s-cards { grid-template-columns: repeat(3, 1fr); } }
+
+  .s-card {
+    position: relative;
+    display: grid;
+    gap: .6rem;
+    height: 100%;
+    padding: 1.6rem 1.6rem 3.6rem;
+    border-radius: var(--r-cell);
+    background: var(--surface);
+    box-shadow: var(--shadow-cell);
+    transition: transform .35s var(--ease-out);
+  }
+  .s-card:hover { transform: translateY(-3px); }
+  .s-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: var(--step-2); }
+  .s-card p { color: var(--muted); line-height: 1.5; }
+  .s-card__go {
+    position: absolute;
+    left: 1.6rem;
+    bottom: 1.3rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--surface-2);
+    box-shadow: 0 0 0 1px var(--line) inset;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  .s-card__go svg { width: .9rem; height: .9rem; }
+  .s-card:hover .s-card__go { background: var(--run); color: var(--on-run); }
+
+  .chip {
+    padding: .2rem .55rem;
+    border-radius: var(--r-pill);
+    background: var(--mint);
+    color: var(--on-mint);
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+</style>

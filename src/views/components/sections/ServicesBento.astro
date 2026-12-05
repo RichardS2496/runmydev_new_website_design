@@ -1,0 +1,160 @@
+---
+import BentoVisual from './BentoVisual.astro';
+import type { BentoItem } from '@controllers/home.controller';
+
+interface Props {
+  items: BentoItem[];
+}
+const { items } = Astro.props;
+
+/** Posición de cada servicio en la rejilla según su peso comercial */
+const area: Record<string, string> = {
+  'desarrollo-web': 'dev',
+  'diseno-web': 'dis',
+  'identidad-de-marca': 'mar',
+  ia: 'ia',
+  'google-ads': 'ads',
+  'mantenimiento-web': 'man',
+  automatizaciones: 'aut',
+};
+---
+
+<section class="section" id="servicios" aria-labelledby="servicios-title">
+  <div class="container-page">
+    <header class="section-head">
+      <h2 id="servicios-title">Inteligencia artificial que trabaja para tu negocio.</h2>
+      <p>
+        Chatbots, agentes y automatizaciones que atienden, reservan y presupuestan por ti. Y debajo, la web o la
+        app que lo sostiene, con mantenimiento cada mes.
+      </p>
+    </header>
+
+    <ul class="bento">
+      {items.map((s, i) => (
+        <li class:list={['cell', `cell--${area[s.id] ?? 'x'}`]} data-reveal style={`--i:${i % 3}`}>
+          <a href={s.href} class="cell__link">
+            <div class="cell__text">
+              <h3>
+                {s.nombre}
+                {s.nuevo && <span class="chip">Nuevo</span>}
+              </h3>
+              <p>{s.resumen}</p>
+            </div>
+            <div class="cell__viz"><BentoVisual kind={s.visual} /></div>
+            <span class="cell__more" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cell {
+    min-width: 0;
+    border-radius: var(--r-cell);
+    background: var(--surface);
+    box-shadow: var(--shadow-cell);
+  }
+  .cell--ia { border-radius: var(--r-stage); }
+
+  .cell__link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: inherit;
+  }
+  .cell__text h3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    font-size: var(--step-2);
+  }
+  .cell__text p {
+    margin-top: .5rem;
+    max-width: 38ch;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .cell__viz { margin-top: auto; }
+
+  .chip {
+    padding: .2rem .55rem;
+    border-radius: var(--r-pill);
+    background: var(--mint);
+    color: var(--on-mint);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  .cell__more {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--surface-2);
+    box-shadow: 0 0 0 1px var(--line) inset;
+    color: var(--graphite);
+    transition: background-color .25s ease, color .25s ease, transform .35s var(--ease-out);
+  }
+  .cell__more svg { width: .85rem; height: .85rem; }
+  .cell__link:hover .cell__more,
+  .cell__link:focus-visible .cell__more { background: var(--run); color: var(--on-run); transform: rotate(90deg); }
+  .cell__text h3 { padding-right: 2.5rem; }
+
+  .cell--ia .cell__text h3 { font-size: var(--step-4); }
+  .cell--ia .cell__text p { font-size: var(--step-1); }
+
+  /* Orden comercial: IA (grande) → automatización y mantenimiento (anchas) → webs → secundarios */
+  @media (min-width: 40rem) {
+    .bento {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-areas:
+        "ia  ia"
+        "aut aut"
+        "man man"
+        "dev dis"
+        "ads mar";
+    }
+  }
+  @media (min-width: 64rem) {
+    .bento {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-areas:
+        "ia  ia  aut aut"
+        "ia  ia  man man"
+        "dev dis ads mar";
+    }
+    .cell__link { padding: 1.75rem; }
+    .cell--ia .cell__link { padding: 2.25rem; }
+  }
+  @media (min-width: 40rem) {
+    .cell--dev { grid-area: dev; }
+    .cell--dis { grid-area: dis; }
+    .cell--mar { grid-area: mar; }
+    .cell--ia  { grid-area: ia; }
+    .cell--ads { grid-area: ads; }
+    .cell--man { grid-area: man; }
+    .cell--aut { grid-area: aut; }
+  }
+</style>

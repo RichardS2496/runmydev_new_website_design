@@ -1,0 +1,98 @@
+---
+/**
+ * Tarjeta de reseña. Muestra como máximo LIMITE_TARJETA caracteres; si recorta,
+ * «Ver más» abre la reseña completa en el diálogo de Testimonials.
+ */
+import type { Testimonio } from '@models/repositories/content.repo';
+import { extracto, fecha, fuenteNombre, iniciales, tono } from './resenas';
+
+interface Props {
+  t: Testimonio;
+  /** Copia decorativa del carrusel: fuera del orden de tabulación */
+  copia?: boolean;
+  estatica?: boolean;
+  revelar?: number;
+}
+const { t, copia = false, estatica = false, revelar } = Astro.props;
+const { texto, recortado } = extracto(t.data.texto);
+const meta = [t.data.empresa ?? t.data.sector ?? fuenteNombre[t.data.fuente], fecha(t.data.fecha)].filter(Boolean).join(' · ');
+---
+
+<li
+  class:list={['card', { 'card--static': estatica }]}
+  data-reveal={revelar !== undefined ? '' : undefined}
+  style={revelar !== undefined ? `--i:${revelar}` : undefined}
+>
+  {t.data.nota && <span class="stars stars--sm" style={`--v:${t.data.nota * 20}%`} role="img" aria-label={`${t.data.nota} de 5 estrellas`}></span>}
+  <blockquote lang={t.data.lang}><p>{texto}</p></blockquote>
+  {recortado && (
+    <button type="button" class="more" data-resena-abrir={t.id} tabindex={copia ? -1 : undefined}>
+      Ver más<span class="sr-only"> de la reseña de {t.data.autor}</span>
+    </button>
+  )}
+  <p class="card__who">
+    <span class="avatar" style={`--c:${tono(t.data.autor)}`} aria-hidden="true">{iniciales(t.data.autor)}</span>
+    <span><b>{t.data.autor}</b><small>{meta}</small></span>
+  </p>
+</li>
+
+<style>
+  .card {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    width: min(22rem, 80vw);
+    padding: 1.5rem;
+    border-radius: var(--r-cell);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line) inset;
+  }
+  .card--static { width: auto; box-shadow: var(--shadow-cell); }
+  /* El texto ocupa el hueco: autor siempre abajo, tarjetas de igual altura en cada fila */
+  blockquote { flex: 1; margin: 0; line-height: 1.5; }
+  .card--static blockquote { font-size: var(--step-1); }
+
+  .stars {
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2 5.8 20.9l1.6-7L2 9.2l7.1-.6z'/%3E%3C/svg%3E");
+    display: block;
+    width: 5.4rem;
+    height: 1rem;
+    background: linear-gradient(90deg, #00B67A var(--v), var(--line) var(--v));
+    -webkit-mask: var(--star) left / 1.08rem 1rem repeat-x;
+    mask: var(--star) left / 1.08rem 1rem repeat-x;
+  }
+
+  .more {
+    align-self: flex-start;
+    margin-top: -.3rem;
+    padding: 0;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--run-ink);
+    cursor: pointer;
+  }
+  .more::after { content: " →"; }
+  .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .card__who { display: flex; align-items: center; gap: .7rem; }
+  .card__who span:last-child { display: grid; }
+  .card__who b { font-weight: 600; font-size: .9375rem; }
+  .card__who small { color: var(--muted); font-size: var(--step--1); }
+  .avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--c) 18%, var(--surface));
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--c) 45%, transparent);
+    color: color-mix(in oklab, var(--c) 80%, var(--graphite));
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) { .card { scroll-snap-align: start; } }
+</style>

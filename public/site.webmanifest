@@ -1,0 +1,14 @@
+{
+  "name": "Run My Dev",
+  "short_name": "Run My Dev",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1A2B",
+  "theme_color": "#0B1A2B",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/app-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

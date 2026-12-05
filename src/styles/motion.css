@@ -1,0 +1,40 @@
+/*
+ * Movimiento: un momento grande (titular + curva del hero) y revelados al hacer scroll
+ * en bento y proceso. Con scroll-timeline nativo; si no hay soporte, motion.ts añade .is-in.
+ */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+[data-reveal] { opacity: 0; transform: translateY(28px) scale(0.985); }
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 4%) cover calc(22% + var(--i, 0) * 4%);
+  }
+}
+
+/* Sin JS no se oculta nada */
+html:not(.js) [data-reveal] { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; animation: none !important; }
+}

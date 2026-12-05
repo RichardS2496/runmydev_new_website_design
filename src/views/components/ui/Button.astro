@@ -1,0 +1,58 @@
+---
+/**
+ * Botón/enlace. `spark` añade la chispa de la marca: se reserva al CTA principal.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Spark from './Spark.astro';
+
+type Props = HTMLAttributes<'a'> & {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'quiet';
+  size?: 'md' | 'lg';
+  spark?: boolean;
+};
+const { href, variant = 'primary', size = 'md', spark = false, class: className, ...rest } = Astro.props;
+---
+
+<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`, className]} {...rest}>
+  {spark && <Spark class="btn__spark" />}
+  <slot />
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    border-radius: var(--r-pill);
+    font-weight: 560;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s var(--ease-out);
+  }
+  .btn--md { padding: .62rem 1.05rem; font-size: .875rem; }
+  .btn--lg { padding: .85rem 1.35rem; font-size: .9375rem; }
+
+  .btn--primary {
+    background: var(--run);
+    color: var(--on-run);
+    box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 8px 22px -10px var(--run);
+  }
+  .btn--primary:hover { background: color-mix(in oklab, var(--run) 88%, black); }
+
+  .btn--secondary {
+    background: var(--surface);
+    color: var(--graphite);
+    box-shadow: 0 0 0 1px var(--line) inset;
+  }
+  .btn--secondary:hover { box-shadow: 0 0 0 1px color-mix(in oklab, var(--run) 50%, transparent) inset; }
+
+  .btn--quiet { color: var(--graphite); padding-inline: .6rem; }
+  .btn--quiet:hover { color: var(--run-ink); }
+
+  .btn:active { transform: scale(.97); }
+
+  .btn :global(.btn__spark) { width: .85em; height: .85em; transition: transform .45s var(--ease-out); }
+  .btn:hover :global(.btn__spark) { transform: rotate(90deg) scale(1.1); }
+</style>

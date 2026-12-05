@@ -1,0 +1,55 @@
+---
+/** Bloque doble: precio orientativo (lleva a la calculadora) + mantenimiento recomendado. */
+import Button from '@views/components/ui/Button.astro';
+import { nav } from '@models/site';
+
+interface Props {
+  servicioId: string;
+  nombre: string;
+  mantenimiento?: string;
+}
+const { servicioId, nombre, mantenimiento } = Astro.props;
+---
+
+<section class="section pm" aria-label="Precio y mantenimiento">
+  <div class="container-page pm__grid">
+    <div class="pm__precio">
+      <h2>¿Cuánto costaría tu proyecto de {nombre}?</h2>
+      <p>Responde unas preguntas y obtén un precio orientativo al momento, con y sin IVA, y la cuota mensual de mantenimiento.</p>
+      <Button href={`${nav.quote.href}?servicio=${servicioId}`} size="lg" spark>{nav.quote.label}</Button>
+      <small>Precio orientativo y no vinculante. El presupuesto definitivo se confirma por escrito.</small>
+    </div>
+    {mantenimiento && (
+      <div class="pm__mant">
+        <h2>Y después, lo mantenemos</h2>
+        <p>{mantenimiento}</p>
+        <a href="/mantenimiento-web/" class="link">Ver planes de mantenimiento</a>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .pm__grid { display: grid; gap: 1rem; }
+  @media (min-width: 64rem) { .pm__grid { grid-template-columns: 1.5fr 1fr; } }
+
+  .pm__precio, .pm__mant {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: var(--r-stage);
+  }
+  .pm__precio { background: #0071CC; color: #fff; }
+  :global(:root[data-theme-effective="dark"]) .pm__precio { background: #0A64B0; }
+  .pm__precio h2 { font-size: var(--step-5); max-width: 20ch; }
+  .pm__precio p { max-width: 46ch; font-size: var(--step-1); line-height: 1.5; color: rgb(255 255 255 / .88); }
+  .pm__precio :global(.btn) { justify-self: start; margin-top: .5rem; background: #fff; color: #0068B8; box-shadow: none; }
+  .pm__precio :global(.btn:hover) { background: #E8F4FF; }
+  .pm__precio small { font-size: var(--step--1); color: rgb(255 255 255 / .75); }
+
+  .pm__mant { background: var(--surface); box-shadow: var(--shadow-cell); }
+  .pm__mant h2 { font-size: var(--step-3); }
+  .pm__mant p { color: var(--muted); line-height: 1.55; }
+  .pm__mant .link { justify-self: start; }
+</style>

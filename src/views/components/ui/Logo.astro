@@ -1,0 +1,35 @@
+---
+/**
+ * Logotipo Run My Dev: «runmydev» + chispas en lugar del punto.
+ * Trazados generados desde Geologica (ver logo-paths.ts); el texto toma el color del contexto.
+ * `variant="iso"` muestra solo las chispas.
+ */
+import {
+  LOGO_VIEWBOX, LOGO_TEXT, LOGO_SPARK_BIG, LOGO_SPARK_SMALL,
+  ISO_VIEWBOX, ISO_SPARK_BIG, ISO_SPARK_SMALL,
+} from './logo-paths';
+
+interface Props {
+  variant?: 'full' | 'iso';
+  class?: string;
+  style?: string;
+}
+const { variant = 'full', class: className, style } = Astro.props;
+---
+
+{variant === 'full' ? (
+  <svg class:list={['logo', className]} viewBox={LOGO_VIEWBOX} role="img" aria-label="Run My Dev" style={style}>
+    <path d={LOGO_TEXT} fill="currentColor" />
+    <path d={LOGO_SPARK_BIG} style="fill:var(--run)" />
+    <path d={LOGO_SPARK_SMALL} style="fill:var(--run-soft)" />
+  </svg>
+) : (
+  <svg class:list={['logo', 'logo--iso', className]} viewBox={ISO_VIEWBOX} role="img" aria-label="Run My Dev" style={style}>
+    <path d={ISO_SPARK_BIG} style="fill:var(--run)" />
+    <path d={ISO_SPARK_SMALL} style="fill:var(--run-soft)" />
+  </svg>
+)}
+
+<style>
+  .logo { display: block; height: 1.4rem; width: auto; color: var(--graphite); }
+</style>

@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@views/components/ui/Button.astro';
+import Spark from '@views/components/ui/Spark.astro';
+import { nav } from '@models/site';
+import type { Proyecto, Servicio } from '@models/repositories/content.repo';
+
+interface Props {
+  proyectos: Proyecto[];
+  servicios: Servicio[];
+}
+const { proyectos, servicios } = Astro.props;
+const nombreServicio = Object.fromEntries(servicios.map((s) => [s.id, s.data.nombre]));
+
+// Filas alternas: ancha + estrecha, estrecha + ancha
+const ancho = (i: number) => i === 0 || i === 3;
+---
+
+<section class="section" id="proyectos" aria-labelledby="proyectos-title">
+  <div class="container-page">
+    <header class="section-head">
+      <h2 id="proyectos-title">Proyectos que ya están en marcha</h2>
+      <p>Webs que hemos diseñado y desarrollado para empresas de sectores muy distintos.</p>
+    </header>
+
+    <ul class="works">
+      {proyectos.map((p, i) => (
+        <li class:list={['work', ancho(i) ? 'work--wide' : 'work--narrow']} data-reveal style={`--i:${i % 2}`}>
+          <a href={`/portafolio/${p.id}/`} class="work__link">
+            <div class="work__img">
+              <Image
+                src={p.data.imagen}
+                alt={`Página de inicio de ${p.data.nombre}`}
+                widths={[640, 960, 1280, 1920, 2560]}
+                sizes={ancho(i) ? '(min-width: 64rem) 46rem, 100vw' : '(min-width: 64rem) 44rem, 100vw'}
+                quality={85}
+              />
+            </div>
+            <div class="work__meta">
+              <div>
+                <h3>{p.data.nombre}</h3>
+                <p>{p.data.sector}</p>
+              </div>
+              <ul class="tags">
+                {p.data.servicios.map((s) => <li>{nombreServicio[s] ?? s}</li>)}
+              </ul>
+            </div>
+          </a>
+        </li>
+      ))}
+
+      <li class="work work--cta" data-reveal>
+        <Spark class="work__spark" double />
+        <div class="work__cta-text">
+          <h3>¿Tu proyecto es el siguiente?</h3>
+          <p>Cuéntanos qué necesitas y te enviamos un presupuesto sin compromiso.</p>
+        </div>
+        <div class="work__actions">
+          <Button href={nav.quote.href} spark>{nav.quote.label}</Button>
+          <a href="/portafolio/" class="link">Ver todos los proyectos</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .works {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .work {
+    min-width: 0;
+    border-radius: var(--r-cell);
+    background: var(--surface);
+    box-shadow: var(--shadow-cell);
+  }
+  .work--wide { border-radius: var(--r-stage); }
+
+  .work__link { display: flex; flex-direction: column; height: 100%; padding: .6rem; }
+
+  /* La captura va enmarcada con un pequeño margen y conserva su proporción 16:10 */
+  .work__img {
+    position: relative;
+    flex: 1;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: calc(var(--r-cell) - .45rem);
+    background: var(--surface-2);
+  }
+  .work--wide .work__img { border-radius: calc(var(--r-stage) - .45rem); }
+  .work__img :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    transition: transform .9s var(--ease-out);
+  }
+  .work__link:hover .work__img :global(img) { transform: scale(1.025); }
+
+  .work__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: .6rem 1rem;
+    padding: .95rem .7rem .5rem;
+  }
+  .work__meta h3 { font-size: var(--step-1); }
+  .work__meta p { color: var(--muted); font-size: var(--step--1); margin-top: .15rem; }
+  .work__link:hover h3 { color: var(--run-ink); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+  .tags li {
+    padding: .25rem .6rem;
+    border-radius: var(--r-pill);
+    box-shadow: 0 0 0 1px var(--line) inset;
+    font-size: .75rem;
+    color: var(--muted);
+  }
+
+  /* Franja de llamada a la acción */
+  .work--cta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+    background:
+      radial-gradient(80% 140% at 100% 0%, color-mix(in oklab, var(--run) 20%, transparent), transparent 60%),
+      var(--surface);
+  }
+  .work--cta :global(.work__spark) { flex: none; width: 2.4rem; height: 2.4rem; color: var(--run); }
+  .work--cta h3 { font-size: var(--step-3); }
+  .work--cta p { margin-top: .3rem; color: var(--muted); max-width: 40ch; }
+  .work__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+  .work__actions .link { font-size: .875rem; }
+
+  @media (min-width: 48rem) {
+    .works { grid-template-columns: repeat(12, 1fr); }
+    .work--wide { grid-column: span 7; }
+    .work--narrow { grid-column: span 5; }
+    .work--cta {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.75rem 2rem;
+    }
+    .work__cta-text { flex: 1; }
+  }
+</style>

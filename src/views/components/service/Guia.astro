@@ -1,0 +1,57 @@
+---
+/** Texto largo del servicio (cuerpo del .md): explica, resuelve objeciones y posiciona. */
+import Button from '@views/components/ui/Button.astro';
+import { nav } from '@models/site';
+
+interface Props {
+  servicioId: string;
+  nombre: string;
+}
+const { servicioId, nombre } = Astro.props;
+---
+
+<section class="section" aria-label={`Guía sobre ${nombre}`}>
+  <div class="container-page guia">
+    <article class="prose guia__body">
+      <slot />
+    </article>
+    <aside class="guia__aside">
+      <div class="guia__card">
+        <p class="guia__card-title">Tu precio en 1 minuto</p>
+        <p>Responde unas preguntas y obtén un precio orientativo, con y sin IVA.</p>
+        <Button href={`${nav.quote.href}?servicio=${servicioId}`} spark>{nav.quote.label}</Button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .guia { display: grid; gap: 2.5rem; }
+  @media (min-width: 64rem) { .guia { grid-template-columns: minmax(0, 1fr) 18rem; gap: 4rem; align-items: start; } }
+
+  .guia__body { max-width: 68ch; color: var(--muted); font-size: var(--step-1); line-height: 1.7; }
+  .guia__body :global(h2) { margin: 2.6rem 0 1rem; font-size: var(--step-4); color: var(--graphite); }
+  .guia__body :global(h2:first-child) { margin-top: 0; }
+  .guia__body :global(h3) { margin: 1.8rem 0 .6rem; font-size: var(--step-2); color: var(--graphite); }
+  .guia__body :global(p + p) { margin-top: 1rem; }
+  .guia__body :global(strong) { color: var(--graphite); font-weight: 600; }
+  .guia__body :global(ul) { display: grid; gap: .55rem; margin: 1rem 0; padding: 0; list-style: none; }
+  .guia__body :global(li) { position: relative; padding-left: 1.6rem; }
+  .guia__body :global(li)::before {
+    content: "";
+    position: absolute;
+    left: .2rem;
+    top: .62em;
+    width: .55rem;
+    height: .55rem;
+    border-radius: 2px;
+    background: var(--run);
+    transform: rotate(45deg);
+  }
+
+  .guia__aside { position: sticky; top: 7rem; }
+  .guia__card { display: grid; gap: .8rem; padding: 1.5rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); color: var(--muted); }
+  .guia__card-title { font-size: var(--step-2); font-weight: 650; color: var(--graphite); }
+  .guia__card :global(.btn) { justify-self: start; }
+  @media (max-width: 63.99rem) { .guia__aside { position: static; } }
+</style>

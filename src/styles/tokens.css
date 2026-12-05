@@ -1,0 +1,103 @@
+/* Tokens de marca Run My Dev — derivados de la web actual (#0095FF, #CCFFF7, #4D4D4D) */
+:root {
+  --font-body:
+    "Geologica Variable", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+
+  /* Escala modular 1.2 sobre 15 px; fluida en los pasos grandes */
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.3125rem;
+  --step-3: clamp(1.4rem, 1.25rem + 0.6vw, 1.6rem);
+  --step-4: clamp(1.6rem, 1.35rem + 1vw, 1.95rem);
+  --step-5: clamp(1.8rem, 1.4rem + 1.6vw, 2.35rem);
+  --step-6: clamp(2.1rem, 1.5rem + 2.4vw, 2.9rem);
+  --step-7: clamp(2.4rem, 1.4rem + 4vw, 3.6rem);
+
+  --page-max: 75rem;
+
+  /* Radios con jerarquía */
+  --r-stage: 28px;
+  --r-cell: 20px;
+  --r-input: 12px;
+  --r-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Claro */
+:root {
+  --run: #0095ff;
+  --run-ink: #0068b8;
+  --run-soft: #66bfff;
+  --on-run: #ffffff;
+  --graphite: #33383f;
+  --muted: #5a6470;
+  --logo-gray: #4d4d4d;
+  --mist: #eef3f7;
+  --surface: #ffffff;
+  --surface-2: #f6f9fb;
+  --mint: #ccfff7;
+  --on-mint: #0b5c52;
+  --line: rgb(20 60 110 / 0.11);
+  --shadow-cell:
+    0 1px 2px rgb(10 40 80 / 0.05), 0 18px 40px -22px rgb(0 70 140 / 0.22);
+  --shadow-float: 0 10px 30px -12px rgb(0 60 120 / 0.28);
+  --glass-tint: rgb(255 255 255 / 0.58);
+  --glass-rim: rgb(255 255 255 / 0.85);
+  --glass-rim-2: rgb(0 120 220 / 0.14);
+  --code-key: #0068b8;
+  --code-str: #0b7a6c;
+}
+
+/* Oscuro: azul tinta derivado de la marca, no negro neutro */
+:root[data-theme="dark"] {
+  --run: #2aa6ff;
+  --run-ink: #7cc6ff;
+  --run-soft: #7cc6ff;
+  --on-run: #04121f;
+  --graphite: #e6ebf0;
+  --muted: #9daec0;
+  --logo-gray: #e6ebf0;
+  --mist: #0b1a2b;
+  --surface: #12263b;
+  --surface-2: #163049;
+  --mint: #0f3a3f;
+  --on-mint: #9ff5e6;
+  --line: rgb(190 220 255 / 0.11);
+  --shadow-cell:
+    0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 12px 34px -12px rgb(0 0 0 / 0.6);
+  --glass-tint: rgb(18 38 59 / 0.55);
+  --glass-rim: rgb(255 255 255 / 0.22);
+  --glass-rim-2: rgb(42 166 255 / 0.22);
+  --code-key: #7cc6ff;
+  --code-str: #7fe6d4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --run: #2aa6ff;
+    --run-ink: #7cc6ff;
+    --run-soft: #7cc6ff;
+    --on-run: #04121f;
+    --graphite: #e6ebf0;
+    --muted: #9daec0;
+    --logo-gray: #e6ebf0;
+    --mist: #0b1a2b;
+    --surface: #12263b;
+    --surface-2: #163049;
+    --mint: #0f3a3f;
+    --on-mint: #9ff5e6;
+    --line: rgb(190 220 255 / 0.11);
+    --shadow-cell:
+      0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.6);
+    --shadow-float: 0 12px 34px -12px rgb(0 0 0 / 0.6);
+    --glass-tint: rgb(18 38 59 / 0.55);
+    --glass-rim: rgb(255 255 255 / 0.22);
+    --glass-rim-2: rgb(42 166 255 / 0.22);
+    --code-key: #7cc6ff;
+    --code-str: #7fe6d4;
+  }
+}

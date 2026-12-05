@@ -1,0 +1,85 @@
+---
+import Logo from '@views/components/ui/Logo.astro';
+import { nav, site } from '@models/site';
+
+interface Props {
+  servicios: { nombre: string; href: string }[];
+}
+const { servicios } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container-page footer__grid">
+    <div class="footer__brand">
+      <a href="/" aria-label="Run My Dev, inicio"><Logo /></a>
+      <p>Diseñamos, desarrollamos y mantenemos webs para pymes y profesionales que quieren crecer en internet.</p>
+      <ul class="footer__social">
+        {site.social.map((s) => (
+          <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <nav aria-labelledby="f-servicios">
+      <p id="f-servicios" class="footer__title">Servicios</p>
+      <ul>{servicios.map((s) => <li><a href={s.href}>{s.nombre}</a></li>)}</ul>
+    </nav>
+
+    <nav aria-labelledby="f-empresa">
+      <p id="f-empresa" class="footer__title">Empresa</p>
+      <ul>
+        {nav.main.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href={nav.quote.href}>{nav.quote.label}</a></li>
+        <li><a href={nav.client.href}>{nav.client.label}</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <p class="footer__title">Contacto</p>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container-page footer__legal">
+    <p>© {year} Run My Dev. Todos los derechos reservados.</p>
+    <ul>{nav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: clamp(3rem, 8vw, 6rem);
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    border-top: 1px solid var(--line);
+    font-size: .875rem;
+  }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .footer a:hover { color: var(--run-ink); }
+
+  .footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1fr; }
+  .footer__brand { grid-column: 1 / -1; display: grid; gap: 1rem; max-width: 26rem; }
+  .footer__brand p { color: var(--muted); }
+  .footer .footer__social { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+  .footer__title { font-weight: 600; margin-bottom: .9rem; }
+
+  .footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+  .footer .footer__legal ul { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+
+  @media (min-width: 56rem) {
+    .footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; }
+    .footer__brand { grid-column: auto; }
+  }
+</style>

@@ -1,0 +1,398 @@
+---
+/** Guía de identidad de marca. Página interna: no se indexa. */
+import BaseLayout from '@views/layouts/BaseLayout.astro';
+import Logo from '@views/components/ui/Logo.astro';
+import Spark from '@views/components/ui/Spark.astro';
+import { colores, contraste, nivel, hexToRgb, tipografia, escala, voz, descargas } from '@models/brand';
+import { site } from '@models/site';
+
+const grupos = [
+  { id: 'principal', titulo: 'Azules de marca' },
+  { id: 'neutro', titulo: 'Neutros' },
+  { id: 'apoyo', titulo: 'Apoyo' },
+] as const;
+
+const indice = [
+  ['logotipo', 'Logotipo'], ['versiones', 'Versiones'], ['construccion', 'Construcción'], ['usos', 'Usos incorrectos'],
+  ['color', 'Color'], ['tipografia', 'Tipografía'], ['elementos', 'Elementos gráficos'], ['voz', 'Tono de voz'],
+  ['aplicaciones', 'Aplicaciones'], ['descargas', 'Descargas'],
+];
+
+const firmaHtml = (base: string) => `<table cellpadding="0" cellspacing="0" style="font-family:Arial,sans-serif;font-size:13px;color:#33383F">
+  <tr><td style="padding-bottom:10px"><img src="${base}/brand/logo-runmydev.png" width="150" alt="Run My Dev"></td></tr>
+  <tr><td><strong>Nombre Apellido</strong> · Cargo</td></tr>
+  <tr><td style="color:#5A6470"><a href="mailto:${site.email}" style="color:#0068B8">${site.email}</a></td></tr>
+  <tr><td><a href="${site.url}" style="color:#0068B8">runmydev.com</a></td></tr>
+</table>`;
+const firma = firmaHtml(site.url);
+const firmaPreview = firmaHtml('');
+---
+
+<BaseLayout title="Identidad de marca | Run My Dev" description="Guía de identidad de marca de Run My Dev: logotipo, color, tipografía, tono de voz y descargas." noindex floatingCta={false}>
+  <div class="container-page brand">
+    <header class="intro">
+      <h1>Identidad de marca</h1>
+      <p>Cómo se usa la marca Run My Dev: logotipo, color, tipografía, elementos gráficos y tono de voz. Todos los archivos están en la sección de descargas.</p>
+      <nav class="toc" aria-label="Secciones de la guía">
+        {indice.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
+    </header>
+
+    <!-- Logotipo -->
+    <section id="logotipo" class="block">
+      <div class="block__head">
+        <h2>Logotipo</h2>
+        <p>El nombre en minúsculas, en una sola palabra, y dos chispas en lugar del punto final. Las chispas representan lo que hacemos: poner en marcha y añadir inteligencia a cada proyecto.</p>
+      </div>
+      <div class="hero-logo t-claro"><Logo class="big-logo" /></div>
+      <div class="facts">
+        <div><b>Nombre</b><span>Run My Dev (en textos); «runmydev» solo en el logotipo</span></div>
+        <div><b>Tipografía</b><span>Geologica, peso 640, tracking −4,5 %, convertida en trazados</span></div>
+        <div><b>Isotipo e icono</b><span>Las dos chispas acompañan al texto. En favicon, icono de app y avatar se usa el símbolo play + chispas.</span></div>
+      </div>
+    </section>
+
+    <!-- Versiones -->
+    <section id="versiones" class="block">
+      <div class="block__head">
+        <h2>Versiones</h2>
+        <p>Usa siempre la versión a color cuando el fondo lo permita. Las monocromas son para una sola tinta o para fondos de color o fotografía.</p>
+      </div>
+      <div class="grid-2">
+        <figure class="card"><div class="stage t-claro"><Logo class="mid-logo" /></div><figcaption>Color sobre claro</figcaption></figure>
+        <figure class="card"><div class="stage t-oscuro"><Logo class="mid-logo" /></div><figcaption>Negativo sobre oscuro</figcaption></figure>
+        <figure class="card"><div class="stage t-claro"><img src="/brand/logo-runmydev-mono-grafito.svg" alt="Logotipo monocromo grafito" class="img-logo" /></div><figcaption>Monocromo grafito</figcaption></figure>
+        <figure class="card"><div class="stage t-run"><img src="/brand/logo-runmydev-mono-blanco.svg" alt="Logotipo monocromo blanco" class="img-logo" /></div><figcaption>Monocromo blanco sobre color</figcaption></figure>
+      </div>
+      <div class="grid-4">
+        <figure class="card"><div class="stage stage--sq t-claro"><Logo variant="iso" class="iso" /></div><figcaption>Isotipo</figcaption></figure>
+        <figure class="card"><div class="stage stage--sq t-claro"><img src="/brand/app-icon.svg" alt="Icono de app" class="appicon" /></div><figcaption>Icono de app y favicon: play + chispas</figcaption></figure>
+        <figure class="card"><div class="stage stage--sq t-oscuro"><img src="/brand/app-icon.svg" alt="" class="appicon" /></div><figcaption>Icono sobre oscuro</figcaption></figure>
+        <figure class="card"><div class="stage stage--sq t-claro"><img src="/favicon.svg" alt="" style="width:16px;height:16px" /><img src="/favicon.svg" alt="" style="width:32px;height:32px" /></div><figcaption>Favicon a 16 y 32 px</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Construcción -->
+    <section id="construccion" class="block">
+      <div class="block__head">
+        <h2>Construcción y espacio de respeto</h2>
+        <p>Deja alrededor del logotipo un margen libre igual a la altura de la chispa grande (<b>X</b>). Ningún texto, imagen o borde puede entrar en esa zona.</p>
+      </div>
+      <div class="grid-2">
+        <div class="stage t-claro construct">
+          <div class="construct__box">
+            <Logo class="mid-logo" />
+            <span class="construct__x construct__x--top">X</span>
+            <span class="construct__x construct__x--left">X</span>
+          </div>
+        </div>
+        <ul class="rules">
+          <li><b>Tamaño mínimo digital:</b> 96 px de ancho para el logotipo; 16 px para el isotipo.</li>
+          <li><b>Tamaño mínimo impreso:</b> 25 mm de ancho para el logotipo; 6 mm para el isotipo.</li>
+          <li><b>Proporción:</b> 4,54 : 1. Escala siempre de forma proporcional.</li>
+          <li><b>Alineación:</b> el logotipo se alinea por la línea base del texto, no por la punta de las chispas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Usos incorrectos -->
+    <section id="usos" class="block">
+      <div class="block__head">
+        <h2>Usos incorrectos</h2>
+        <p>El logotipo es un único dibujo. Estos cambios lo deforman o restan legibilidad.</p>
+      </div>
+      <div class="grid-3">
+        <figure class="card bad"><div class="stage t-claro"><Logo class="mid-logo" style="transform:scaleX(1.35)" /></div><figcaption>No deformar ni estirar</figcaption></figure>
+        <figure class="card bad"><div class="stage t-claro bad--color"><Logo class="mid-logo" /></div><figcaption>No cambiar los colores de las chispas</figcaption></figure>
+        <figure class="card bad"><div class="stage t-claro"><Logo class="mid-logo" style="transform:rotate(-8deg)" /></div><figcaption>No girar</figcaption></figure>
+        <figure class="card bad"><div class="stage t-claro"><Logo class="mid-logo" style="filter:drop-shadow(4px 6px 4px rgb(0 0 0 / .45))" /></div><figcaption>No añadir sombras ni efectos</figcaption></figure>
+        <figure class="card bad"><div class="stage t-run"><Logo class="mid-logo" /></div><figcaption>No usar la versión a color sobre azul</figcaption></figure>
+        <figure class="card bad"><div class="stage t-claro"><span class="fake-logo">RunMyDev.</span></div><figcaption>No reescribir el nombre con otra fuente</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Color -->
+    <section id="color" class="block">
+      <div class="block__head">
+        <h2>Color</h2>
+        <p>Azul eléctrico heredado de la marca original, neutros fríos y un azul noche para el modo oscuro. El contraste indicado es frente a blanco y frente a Noche, según la norma WCAG.</p>
+      </div>
+      {grupos.map((g) => (
+        <>
+          <h3 class="sub">{g.titulo}</h3>
+          <ul class="swatches">
+            {colores.filter((c) => c.grupo === g.id).map((c) => {
+              const cb = contraste(c.hex, '#FFFFFF');
+              const cn = contraste(c.hex, '#0B1A2B');
+              return (
+                <li class="swatch">
+                  <span class="swatch__chip" style={`background:${c.hex}`}></span>
+                  <div class="swatch__body">
+                    <p class="swatch__name">{c.nombre}</p>
+                    <p class="swatch__code">{c.hex} · RGB {hexToRgb(c.hex)}</p>
+                    <p class="swatch__use">{c.uso}</p>
+                    <p class="swatch__ratio">Blanco {cb.toFixed(1)}:1 ({nivel(cb)}) · Noche {cn.toFixed(1)}:1 ({nivel(cn)})</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      ))}
+      <div class="proportion" aria-label="Proporción de uso del color">
+        <span style="flex:60;background:#EEF3F7;color:#33383F">Niebla 60 %</span>
+        <span style="flex:20;background:#FFFFFF;color:#33383F">Blanco 20 %</span>
+        <span style="flex:12;background:#33383F;color:#fff">Grafito 12 %</span>
+        <span style="flex:8;background:#0095FF;color:#fff">Run 8 %</span>
+      </div>
+      <p class="note">Proporción orientativa en modo claro. En oscuro, Noche ocupa el lugar de Niebla.</p>
+    </section>
+
+    <!-- Tipografía -->
+    <section id="tipografia" class="block">
+      <div class="block__head">
+        <h2>Tipografía</h2>
+        <p><b>Geologica</b> (Google Fonts, licencia OFL) es la única familia de la marca. Es variable: su eje de peso va de 100 a 900 y su eje <i>Sharpness</i> afila las terminaciones. Los títulos se afilan; el texto corrido se mantiene redondeado.</p>
+      </div>
+      <div class="specimen">
+        <p class="specimen__glyphs">Aa Bb Cc 0123 ñ ¿?</p>
+        <p class="specimen__abc">abcdefghijklmnñopqrstuvwxyz<br />ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br />0123456789 €&amp;@ áéíóú ü</p>
+      </div>
+      <div class="type-table">
+        {tipografia.map((t) => (
+          <div class="type-row">
+            <p class="type-row__sample" style={`font-weight:${t.peso};font-variation-settings:"SHRP" ${t.shrp};letter-spacing:${t.tracking === '0' || t.tracking === '—' ? 0 : t.tracking.replace('−', '-').replace(',', '.').replace(' %', '') + '%'}`}>{t.muestra}</p>
+            <p class="type-row__meta"><b>{t.rol}</b> · peso {t.peso} · Sharpness {t.shrp} · {t.tamano} · tracking {t.tracking}</p>
+          </div>
+        ))}
+      </div>
+      <h3 class="sub">Escala (razón 1,2 sobre 15 px)</h3>
+      <ol class="scale">
+        {escala.map((e) => (
+          <li><span class="scale__step">Paso {e.paso} · {e.px} px</span><span style={`font-size:${e.px}px;font-weight:600;line-height:1.1`}>Runmydev</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Elementos gráficos -->
+    <section id="elementos" class="block">
+      <div class="block__head">
+        <h2>Elementos gráficos</h2>
+        <p>Pocos recursos y con un papel claro. La chispa es el único elemento decorativo propio.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card element">
+          <div class="stage t-claro"><Spark class="el-spark" /></div>
+          <h3>La chispa</h3>
+          <p>Marca la acción principal (botón «Calcula tu presupuesto») y las novedades. Una por bloque como máximo.</p>
+        </div>
+        <div class="card element">
+          <div class="stage t-claro glass-demo"><span class="glass-demo__blob"></span><span class="glass-demo__pane glass">Calcula tu presupuesto</span></div>
+          <h3>Cristal discreto</h3>
+          <p>Solo en superficies que flotan sobre contenido: menú, paneles y botón flotante. Nunca en tarjetas.</p>
+        </div>
+        <div class="card element">
+          <div class="stage t-claro radii"><span style="border-radius:28px">28</span><span style="border-radius:20px">20</span><span style="border-radius:12px">12</span><span style="border-radius:999px">píldora</span></div>
+          <h3>Radios con jerarquía</h3>
+          <p>28 px para bloques grandes, 20 px para tarjetas, 12 px para campos y forma de píldora para botones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voz -->
+    <section id="voz" class="block">
+      <div class="block__head">
+        <h2>Tono de voz</h2>
+        <p>Escribimos como un equipo técnico que explica las cosas con sencillez: tuteo, frases cortas y verbos concretos.</p>
+      </div>
+      <div class="grid-2">
+        {voz.map((v) => (
+          <div class="card voice">
+            <h3>{v.principio}</h3>
+            <p>{v.texto}</p>
+            <p class="voice__ex voice__ex--si"><b>Sí:</b> {v.si}</p>
+            <p class="voice__ex voice__ex--no"><b>No:</b> {v.no}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Aplicaciones -->
+    <section id="aplicaciones" class="block">
+      <div class="block__head">
+        <h2>Aplicaciones</h2>
+        <p>Piezas listas para usar en redes, enlaces compartidos y correo.</p>
+      </div>
+      <figure class="card">
+        <img src="/brand/og-image.png" alt="Imagen para compartir enlaces de Run My Dev" class="og" width="1200" height="630" loading="lazy" />
+        <figcaption>Imagen para compartir enlaces (Open Graph, 1200 × 630). Se usa automáticamente en toda la web.</figcaption>
+      </figure>
+      <div class="grid-2">
+        <figure class="card">
+          <div class="stage t-claro social">
+            <img src="/brand/avatar-redes.png" alt="" class="avatar" width="88" height="88" />
+            <div><p class="social__name">Run My Dev</p><p class="social__handle">@runmydev</p></div>
+          </div>
+          <figcaption>Avatar para Instagram, Facebook y LinkedIn</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="stage t-blanco signature" set:html={firmaPreview} />
+          <figcaption>Firma de correo (HTML compatible con Gmail y Outlook)</figcaption>
+        </figure>
+      </div>
+      <details class="code">
+        <summary>Ver el código de la firma de correo</summary>
+        <pre><code>{firma}</code></pre>
+      </details>
+    </section>
+
+    <!-- Descargas -->
+    <section id="descargas" class="block">
+      <div class="block__head">
+        <h2>Descargas</h2>
+        <p>Los SVG son la referencia: escalan sin perder calidad. Usa PNG solo donde no se admita SVG.</p>
+      </div>
+      <ul class="downloads">
+        {descargas.map((d) => (
+          <li>
+            <a href={`/brand/${d.archivo}`} download>
+              <span class="downloads__fmt">{d.formato}</span>
+              <span class="downloads__desc">{d.desc}</span>
+              <span class="downloads__file">{d.archivo}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .brand { padding-top: 8rem; }
+  .intro { max-width: 46rem; margin-bottom: 2rem; }
+  .intro h1 { font-size: var(--step-6); }
+  .intro > p { margin-top: 1rem; font-size: var(--step-1); color: var(--muted); line-height: 1.5; }
+  .toc { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.5rem; }
+  .toc a { padding: .4rem .8rem; border-radius: var(--r-pill); box-shadow: 0 0 0 1px var(--line) inset; font-size: var(--step--1); }
+  .toc a:hover { background: var(--line); }
+
+  .block { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+  .block__head { max-width: 44rem; margin-bottom: 2rem; }
+  .block__head h2 { font-size: var(--step-5); }
+  .block__head p { margin-top: .75rem; color: var(--muted); }
+  .sub { font-size: var(--step-2); margin: 2rem 0 1rem; }
+  .note { margin-top: .75rem; font-size: var(--step--1); color: var(--muted); }
+
+  /* Escenarios de color fijos, independientes del tema */
+  .t-claro { --bg: #EEF3F7; --ink: #33383F; --run: #0095FF; --run-soft: #66BFFF; --glass-tint: rgb(255 255 255 / .58); --glass-rim: rgb(255 255 255 / .85); --glass-rim-2: rgb(0 120 220 / .14); --shadow-float: 0 10px 30px -12px rgb(0 60 120 / .28); }
+  .t-blanco { --bg: #FFFFFF; --ink: #33383F; --run: #0095FF; --run-soft: #66BFFF; }
+  .t-oscuro { --bg: #0B1A2B; --ink: #FFFFFF; --run: #2AA6FF; --run-soft: #7CC6FF; }
+  .t-run { --bg: #0095FF; --ink: #FFFFFF; --run: #0095FF; --run-soft: #66BFFF; }
+
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 11rem;
+    padding: 2rem;
+    border-radius: var(--r-cell);
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--line) inset;
+  }
+  .stage :global(.logo) { color: var(--ink); }
+  .stage--sq { min-height: 9rem; }
+  .hero-logo { display: grid; place-items: center; min-height: 22rem; border-radius: var(--r-stage); background: var(--bg); box-shadow: 0 0 0 1px var(--line) inset; }
+  .hero-logo :global(.big-logo) { height: clamp(3rem, 9vw, 6.5rem); color: var(--ink); }
+  .stage :global(.mid-logo) { height: 2.6rem; }
+  .img-logo { height: 2.6rem; width: auto; }
+  .stage :global(.iso) { height: 4.5rem; }
+  .appicon { width: 5.5rem; height: 5.5rem; }
+
+  .card { margin: 0; }
+  .card figcaption, .card > h3 { margin-top: .7rem; }
+  .card figcaption { font-size: var(--step--1); color: var(--muted); }
+
+  .grid-2, .grid-3, .grid-4 { display: grid; gap: 1rem; margin-top: 1rem; }
+  @media (min-width: 48rem) { .grid-2 { grid-template-columns: 1fr 1fr; } .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+  .facts { display: grid; gap: 1rem; margin-top: 1rem; }
+  @media (min-width: 48rem) { .facts { grid-template-columns: repeat(3, 1fr); } }
+  .facts div { display: grid; gap: .2rem; padding: 1rem 1.25rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); }
+  .facts span { color: var(--muted); font-size: .9375rem; }
+
+  .construct { position: relative; min-height: 16rem; }
+  .construct__box { position: relative; padding: 1.7rem; outline: 1.5px dashed #0095FF; background: repeating-linear-gradient(45deg, rgb(0 149 255 / .06) 0 6px, transparent 6px 12px); }
+  .construct__box :global(.logo) { position: relative; background: #EEF3F7; }
+  .construct__x { position: absolute; font-size: .75rem; font-weight: 700; color: #0068B8; line-height: 1; }
+  .construct__x--top { top: .5rem; left: 50%; transform: translateX(-50%); }
+  .construct__x--left { left: .55rem; top: 50%; transform: translateY(-50%); }
+  .rules { display: grid; gap: .9rem; align-content: center; margin: 0; padding-left: 1.1rem; }
+
+  .bad { position: relative; }
+  .bad .stage { overflow: hidden; }
+  .bad figcaption { color: #C2412D; font-weight: 550; }
+  .bad figcaption::before { content: "✕ "; }
+  .bad--color { --run: #E5484D; --run-soft: #F5A524; }
+  .fake-logo { font-family: Georgia, serif; font-size: 2rem; font-style: italic; color: #33383F; }
+
+  .swatches { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 48rem) { .swatches { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 72rem) { .swatches { grid-template-columns: repeat(3, 1fr); } }
+  .swatch { overflow: hidden; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); }
+  .swatch__chip { display: block; height: 6rem; box-shadow: 0 -1px 0 var(--line) inset; }
+  .swatch__body { display: grid; gap: .25rem; padding: 1rem 1.25rem 1.25rem; }
+  .swatch__name { font-weight: 650; font-size: var(--step-1); }
+  .swatch__code { font-variant-numeric: tabular-nums; font-size: .875rem; }
+  .swatch__use { color: var(--muted); font-size: .9375rem; }
+  .swatch__ratio { margin-top: .3rem; font-size: .8125rem; color: var(--muted); }
+
+  .proportion { display: flex; margin-top: 2rem; height: 4rem; border-radius: var(--r-cell); overflow: hidden; box-shadow: 0 0 0 1px var(--line) inset; font-size: .8125rem; font-weight: 600; }
+  .proportion span { display: flex; align-items: flex-end; padding: .6rem; white-space: nowrap; overflow: hidden; }
+
+  .specimen { padding: 2rem; border-radius: var(--r-stage); background: var(--surface); box-shadow: var(--shadow-cell); }
+  .specimen__glyphs { font-size: clamp(3rem, 10vw, 7rem); font-weight: 680; font-variation-settings: "SHRP" 64; line-height: 1; letter-spacing: -0.03em; }
+  .specimen__abc { margin-top: 1.5rem; font-size: var(--step-1); line-height: 1.6; color: var(--muted); word-break: break-all; }
+  .type-table { display: grid; margin-top: 1rem; }
+  .type-row { display: grid; gap: .35rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+  .type-row__sample { font-size: var(--step-4); line-height: 1.15; }
+  .type-row:nth-child(4) .type-row__sample { font-size: var(--step-1); line-height: 1.6; }
+  .type-row__meta { font-size: .875rem; color: var(--muted); }
+  .scale { display: grid; gap: .6rem; list-style: none; margin: 0; padding: 0; }
+  .scale li { display: grid; grid-template-columns: 9rem 1fr; align-items: baseline; gap: 1rem; overflow: hidden; }
+  .scale__step { font-size: .8125rem; color: var(--muted); }
+
+  .element h3, .voice h3 { font-size: var(--step-1); }
+  .element p { margin-top: .4rem; color: var(--muted); font-size: .9375rem; }
+  .element :global(.el-spark) { width: 4rem; height: 4rem; color: #0095FF; }
+  .glass-demo { position: relative; overflow: hidden; }
+  .glass-demo__blob { position: absolute; width: 7rem; height: 7rem; border-radius: 50%; background: #0095FF; left: 22%; top: 18%; }
+  .glass-demo__pane { position: relative; padding: .9rem 1.4rem; border-radius: var(--r-pill); font-weight: 600; color: #33383F; }
+  .radii { gap: .6rem; flex-wrap: wrap; }
+  .radii span { display: grid; place-items: center; min-width: 3.4rem; height: 3.4rem; padding: 0 .6rem; background: #fff; box-shadow: 0 0 0 1.5px #0095FF inset; font-size: .75rem; color: #0068B8; }
+
+  .voice { padding: 1.5rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); }
+  .voice > p { margin-top: .4rem; color: var(--muted); }
+  .voice__ex { margin-top: .75rem !important; padding: .6rem .8rem; border-radius: var(--r-input); font-size: .9375rem; }
+  .voice__ex--si { background: color-mix(in oklab, #1FBF8F 14%, transparent); color: var(--graphite) !important; }
+  .voice__ex--no { background: color-mix(in oklab, #E5484D 12%, transparent); color: var(--graphite) !important; }
+
+  .og { width: 100%; height: auto; border-radius: var(--r-cell); box-shadow: var(--shadow-cell); }
+  .social { justify-content: flex-start; gap: 1rem; }
+  .avatar { border-radius: 50%; }
+  .social__name { font-weight: 650; color: #33383F; }
+  .social__handle { color: #5A6470; font-size: .9375rem; }
+  .signature { justify-content: flex-start; }
+  .code { margin-top: 1rem; }
+  .code summary { cursor: pointer; color: var(--run-ink); font-weight: 550; }
+  .code pre { margin-top: .75rem; padding: 1rem; overflow-x: auto; border-radius: var(--r-input); background: var(--surface); box-shadow: 0 0 0 1px var(--line) inset; font: .8125rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
+
+  .downloads { display: grid; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 48rem) { .downloads { grid-template-columns: 1fr 1fr; } }
+  .downloads a { display: grid; grid-template-columns: auto 1fr; gap: .1rem 1rem; align-items: center; padding: 1rem 1.25rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); transition: box-shadow .2s ease; }
+  .downloads a:hover { box-shadow: 0 0 0 1.5px var(--run) inset, var(--shadow-cell); }
+  .downloads__fmt { grid-row: span 2; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 12px; background: color-mix(in oklab, var(--run) 14%, transparent); color: var(--run-ink); font-size: .75rem; font-weight: 700; }
+  .downloads__desc { font-weight: 550; }
+  .downloads__file { font-size: .8125rem; color: var(--muted); }
+</style>

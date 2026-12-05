@@ -1,0 +1,81 @@
+---
+import '@styles/global.css';
+import Header from '@views/components/site/Header.astro';
+import Footer from '@views/components/site/Footer.astro';
+import FloatingCta from '@views/components/site/FloatingCta.astro';
+import { getLayoutData } from '@controllers/layout.controller';
+import { site } from '@models/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  floatingCta?: boolean;
+}
+const { title, description = site.description, jsonLd, noindex = false, floatingCta = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const { servicios, grupos } = await getLayoutData();
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/brand/og-image.png', site.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Run My Dev: diseño y desarrollo web que pone tu negocio en marcha" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#EEF3F7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1A2B" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Tema antes del primer pintado: evita el parpadeo claro/oscuro -->
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        r.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') r.dataset.theme = t;
+        } catch (e) {}
+        r.dataset.themeEffective = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      })();
+    </script>
+
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  </head>
+  <body>
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <Header grupos={grupos} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer servicios={servicios} />
+    {floatingCta && <FloatingCta />}
+
+    <script>
+      import '@views/islands/motion';
+    </script>
+  </body>
+</html>
