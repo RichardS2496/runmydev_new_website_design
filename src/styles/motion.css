@@ -4,15 +4,15 @@
  */
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(28px) scale(0.985); }
+  from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: none; }
 }
 
-[data-reveal] { opacity: 0; transform: translateY(28px) scale(0.985); }
+[data-reveal] { opacity: 0; transform: translateY(14px); }
 [data-reveal].is-in {
   opacity: 1;
   transform: none;
-  transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
   transition-delay: calc(var(--i, 0) * 70ms);
 }
 

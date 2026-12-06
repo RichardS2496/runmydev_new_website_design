@@ -7,10 +7,14 @@ import Portfolio from '@views/components/sections/Portfolio.astro';
 import Testimonials from '@views/components/sections/Testimonials.astro';
 import Faq from '@views/components/sections/Faq.astro';
 import CtaBand from '@views/components/sections/CtaBand.astro';
+import LatestPosts from '@views/components/sections/LatestPosts.astro';
+import { getBlogData } from '@controllers/blog.controller';
 import { getHomeData } from '@controllers/home.controller';
 import { organizationLd, faqLd } from '@models/seo';
 
 const { servicios, bento, proyectos, testimonios, faqs } = await getHomeData();
+const { destacado, resto } = await getBlogData();
+const ultimos = [destacado, ...resto].filter(Boolean).slice(0, 3);
 ---
 
 <BaseLayout
@@ -23,6 +27,7 @@ const { servicios, bento, proyectos, testimonios, faqs } = await getHomeData();
   <Process />
   <Portfolio proyectos={proyectos} servicios={servicios} />
   <Testimonials testimonios={testimonios} />
+  <LatestPosts posts={ultimos} />
   <Faq faqs={faqs} />
   <CtaBand />
 </BaseLayout>

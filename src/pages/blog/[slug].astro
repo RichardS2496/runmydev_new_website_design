@@ -1,0 +1,188 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@views/layouts/BaseLayout.astro';
+import Breadcrumbs from '@views/components/service/Breadcrumbs.astro';
+import Button from '@views/components/ui/Button.astro';
+import CtaBand from '@views/components/sections/CtaBand.astro';
+import { getPostData, getRutasPosts, fechaCorta } from '@controllers/blog.controller';
+import { breadcrumbLd } from '@models/seo';
+import { site, nav } from '@models/site';
+
+export async function getStaticPaths() {
+  return getRutasPosts();
+}
+
+const { post, minutos, enlazados, mas } = await getPostData(Astro.props.id);
+const d = post.data;
+const { Content, headings } = await render(post);
+const indice = headings.filter((h) => h.depth === 2);
+const href = `/blog/${post.id}/`;
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Blog', href: '/blog/' },
+  { nombre: d.titulo, href },
+];
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.titulo,
+  description: d.descripcion,
+  datePublished: d.fecha.toISOString().slice(0, 10),
+  url: new URL(href, site.url).href,
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@id': `${site.url}/#empresa` },
+  articleSection: d.categoria,
+};
+---
+
+<BaseLayout title={`${d.titulo} | Run My Dev`} description={d.descripcion} jsonLd={[articleLd, breadcrumbLd(migas)]}>
+  <article class="post">
+    <header class="post__head" data-hero>
+      <div class="post__grid grid-bg" aria-hidden="true"></div>
+      <div class="container-page post__head-inner">
+        <Breadcrumbs migas={migas} />
+        <p class="mono post__meta">
+          <span class="post__cat">{d.categoria}</span>
+          <span><time datetime={d.fecha.toISOString().slice(0, 10)}>{fechaCorta(d.fecha)}</time></span>
+          <span>{minutos} min de lectura</span>
+        </p>
+        <h1>{d.titulo}</h1>
+        <p class="post__lead">{d.descripcion}</p>
+      </div>
+    </header>
+
+    <div class="container-page post__layout">
+      <aside class="post__aside" aria-label="En este artículo">
+        {indice.length > 1 && (
+          <nav class="toc" aria-labelledby="toc-title">
+            <p id="toc-title" class="mono toc__title">En este artículo</p>
+            <ol>
+              {indice.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        <div class="aside-card">
+          <p class="mono aside-card__label"><span class="pulse"></span>Tu precio en 1 minuto</p>
+          <p>Responde unas preguntas y obtén un precio orientativo, con y sin IVA.</p>
+          <Button href={nav.quote.href} spark>{nav.quote.label}</Button>
+        </div>
+      </aside>
+
+      <div class="prose post__body">
+        <Content />
+      </div>
+    </div>
+
+    {enlazados.length > 0 && (
+      <section class="container-page related" aria-labelledby="rel-title">
+        <p id="rel-title" class="mono related__title">Servicios relacionados</p>
+        <ul class="related__list">
+          {enlazados.map((s) => (
+            <li>
+              <a href={s.href} class="svc">
+                <span class="svc__name">{s.nombre}</span>
+                <span class="svc__desc">{s.resumen}</span>
+                <span class="svc__go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+
+  {mas.length > 0 && (
+    <section class="section more" aria-labelledby="mas-title">
+      <div class="container-page">
+        <header class="section-head">
+          <p class="eyebrow">Seguir leyendo</p>
+          <h2 id="mas-title">Más del blog</h2>
+        </header>
+        <ul class="more__grid">
+          {mas.map((p) => (
+            <li>
+              <a href={p.href} class="mcard">
+                <span class="mono mcard__meta">{p.categoria} · {p.minutos} min</span>
+                <span class="mcard__title">{p.titulo}</span>
+                <span class="mcard__desc">{p.descripcion}</span>
+                <span class="mcard__go">Leer <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .post__head {
+    position: relative;
+    overflow: clip;
+    padding-top: clamp(7.5rem, 14vh, 10rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .post__grid { position: absolute; inset: 0; opacity: .6; pointer-events: none; }
+  .post__head-inner { position: relative; }
+  .post__head-inner :global(.migas) { margin-bottom: 2.5rem; }
+  .post__head-inner :global(.migas li:last-child) { display: none; }
+  .post__meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; color: var(--faint); }
+  .post__cat { color: var(--run-ink); }
+  h1 {
+    max-width: 22ch;
+    margin-top: 1.25rem;
+    font-size: var(--step-6);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+  }
+  .post__lead { max-width: 44rem; margin-top: 1.25rem; font-size: var(--step-1); line-height: 1.5; color: var(--muted); }
+
+  .post__layout { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .post__body { max-width: 68ch; }
+  .post__body :global(h2) { scroll-margin-top: 6rem; }
+
+  .post__aside { display: grid; gap: 1.5rem; align-content: start; }
+  .toc { display: none; }
+  .toc__title { margin-bottom: 1rem; color: var(--faint); }
+  .toc ol { display: grid; gap: .1rem; margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: .35rem 0 .35rem 1rem; margin-left: -1px; border-left: 1px solid transparent; font-size: .875rem; color: var(--muted); line-height: 1.4; transition: color .15s var(--ease-out), border-color .15s var(--ease-out); }
+  .toc a:hover { color: var(--graphite); border-left-color: var(--run); }
+
+  .aside-card { display: grid; gap: .8rem; padding: 1.25rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); color: var(--muted); font-size: .9375rem; }
+  .aside-card__label { display: inline-flex; align-items: center; gap: .6rem; color: var(--graphite); }
+  .aside-card :global(.btn) { justify-self: start; }
+
+  @media (min-width: 64rem) {
+    .post__layout { grid-template-columns: 16rem minmax(0, 1fr); gap: 5rem; }
+    .post__aside { position: sticky; top: 6rem; order: 0; }
+    .toc { display: block; }
+  }
+  @media (max-width: 63.99rem) {
+    .post__aside { order: 2; }
+  }
+
+  .related { padding-bottom: clamp(2rem, 5vw, 3rem); }
+  .related__title { margin-bottom: 1rem; color: var(--faint); }
+  .related__list { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; border-radius: var(--r-cell); overflow: hidden; background: var(--line); box-shadow: 0 0 0 1px var(--line); }
+  @media (min-width: 48rem) { .related__list { grid-template-columns: repeat(2, 1fr); } }
+  .svc { position: relative; display: grid; gap: .3rem; height: 100%; padding: 1.25rem 3rem 1.25rem 1.25rem; background: var(--surface); transition: background-color .15s var(--ease-out); }
+  .svc:hover { background: var(--surface-2); }
+  .svc__name { letter-spacing: -0.01em; }
+  .svc__desc { color: var(--muted); font-size: .875rem; line-height: 1.45; }
+  .svc__go { position: absolute; right: 1.25rem; top: 1.25rem; color: var(--muted); transition: transform .15s var(--ease-out); }
+  .svc:hover .svc__go { transform: translateX(3px); color: var(--graphite); }
+
+  .more { border-top: 1px solid var(--line); }
+  .more__grid { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 48rem) { .more__grid { grid-template-columns: repeat(2, 1fr); } }
+  .mcard { display: grid; gap: .75rem; height: 100%; padding: 1.5rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); transition: box-shadow .15s var(--ease-out); }
+  .mcard:hover { box-shadow: 0 0 0 1px var(--line-strong) inset; }
+  .mcard__meta { color: var(--run-ink); }
+  .mcard__title { font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1.15; }
+  .mcard__desc { color: var(--muted); }
+  .mcard__go { margin-top: .5rem; font-size: .875rem; }
+</style>

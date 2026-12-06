@@ -15,6 +15,7 @@ const lista = proyectos.slice(0, 3);
   <section class="section" aria-labelledby="casos-title">
     <div class="container-page">
       <header class="section-head">
+        <p class="eyebrow">Casos</p>
         <h2 id="casos-title">Proyectos de este servicio</h2>
       </header>
       <ul class="casos">
@@ -38,10 +39,10 @@ const lista = proyectos.slice(0, 3);
   .casos { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
   @media (min-width: 48rem) { .casos { grid-template-columns: repeat(3, 1fr); } }
   .caso { display: grid; gap: .5rem; padding: .6rem .6rem 1.2rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); }
-  .caso__img { aspect-ratio: 16 / 10; overflow: hidden; border-radius: calc(var(--r-cell) - .45rem); }
+  .caso__img { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
   .caso__img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s var(--ease-out); }
   .caso:hover .caso__img :global(img) { transform: scale(1.03); }
   .caso h3, .caso p { padding-inline: .6rem; }
   .caso h3 { margin-top: .5rem; font-size: var(--step-2); }
-  .caso p { color: var(--muted); font-size: var(--step--1); }
+  .caso p { color: var(--faint); font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; }
 </style>

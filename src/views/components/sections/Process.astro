@@ -30,6 +30,7 @@ const barras = Array.from({ length: 14 }, (_, i) => i);
 <section class="section process" aria-labelledby="proceso-title" data-process>
   <div class="container-page">
     <header class="section-head">
+      <p class="eyebrow">Proceso</p>
       <h2 id="proceso-title">{titulo}</h2>
       <p>{texto}</p>
     </header>
@@ -43,7 +44,7 @@ const barras = Array.from({ length: 14 }, (_, i) => i);
       <ol class="steps">
         {pasos.map((p, i) => (
           <li class="step" style={`--d:${i * 0.7}s`}>
-            <span class="node" aria-hidden="true"><b>{i + 1}</b></span>
+            <span class="node mono" aria-hidden="true"><b>{String(i + 1).padStart(2, '0')}</b></span>
 
             <div class="scene" aria-hidden="true">
               {i === 0 && (
@@ -113,12 +114,11 @@ const barras = Array.from({ length: 14 }, (_, i) => i);
   .timeline { position: relative; }
 
   /* ── Línea ───────────────────────────────────────────── */
-  .rail { position: absolute; left: 1.25rem; top: 1.25rem; bottom: 1.25rem; width: 2px; background: var(--line); }
+  .rail { position: absolute; left: 1.25rem; top: 1.25rem; bottom: 1.25rem; width: 1px; background: var(--line-strong); }
   .rail__fill {
     position: absolute;
     inset: 0;
-    background: linear-gradient(var(--run), color-mix(in oklab, var(--run) 60%, #7CC6FF));
-    box-shadow: 0 0 12px color-mix(in oklab, var(--run) 70%, transparent);
+    background: var(--run);
     transform: scaleY(0);
     transform-origin: top;
     transition: transform 2.4s cubic-bezier(.45, 0, .2, 1);
@@ -127,9 +127,8 @@ const barras = Array.from({ length: 14 }, (_, i) => i);
     position: absolute;
     left: 50%;
     top: 0;
-    width: 1.6rem;
+    width: 1.1rem;
     fill: var(--run);
-    filter: drop-shadow(0 0 8px var(--run));
     opacity: 0;
     transform: translate(-50%, -50%);
     transition: top 2.4s cubic-bezier(.45, 0, .2, 1), opacity .4s ease;
@@ -152,25 +151,24 @@ const barras = Array.from({ length: 14 }, (_, i) => i);
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: 50%;
-    background: var(--surface);
-    box-shadow: 0 0 0 2px var(--line);
+    border-radius: var(--r-pill);
+    background: var(--mist);
+    box-shadow: 0 0 0 1px var(--line-strong) inset;
     color: var(--muted);
-    font-weight: 700;
+    font-weight: 400;
     transition: background-color .4s ease var(--d), color .4s ease var(--d), box-shadow .4s ease var(--d), transform .5s var(--ease-out) var(--d);
   }
   .is-on .node {
-    background: var(--run);
-    color: var(--on-run);
-    box-shadow: 0 0 0 5px color-mix(in oklab, var(--run) 25%, transparent);
-    transform: scale(1.08);
+    background: var(--bone);
+    color: var(--on-bone);
+    box-shadow: none;
   }
   .is-on .node::after {
     content: "";
     position: absolute;
-    inset: -2px;
-    border-radius: 50%;
-    border: 2px solid var(--run);
+    inset: -1px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--run);
     animation: ping 2.4s var(--d) ease-out infinite both;
   }
   @keyframes ping { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.9); } }
@@ -183,9 +181,7 @@ const barras = Array.from({ length: 14 }, (_, i) => i);
     padding: 1rem;
     overflow: hidden;
     border-radius: var(--r-cell);
-    background:
-      radial-gradient(80% 70% at 100% 0%, color-mix(in oklab, var(--run) 12%, transparent), transparent 70%),
-      var(--surface);
+    background: var(--surface);
     box-shadow: var(--shadow-cell);
     font-size: .75rem;
     opacity: .35;
@@ -200,11 +196,11 @@ const barras = Array.from({ length: 14 }, (_, i) => i);
 
   /* 1 · Conversación */
   .talk { display: grid; gap: .45rem; }
-  .bub { max-width: 85%; padding: .45rem .7rem; border-radius: 12px; line-height: 1.35; opacity: 0; animation: talk 6s infinite both; }
+  .bub { max-width: 85%; padding: .45rem .7rem; border-radius: 6px; line-height: 1.35; opacity: 0; animation: talk 6s infinite both; }
   .bub--a { justify-self: start; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line) inset; border-bottom-left-radius: 4px; }
   .bub--b { justify-self: end; background: var(--run); color: var(--on-run); border-bottom-right-radius: 4px; animation-delay: .9s; }
-  .bub--ok { animation-delay: 1.8s; font-weight: 600; }
-  .bub--ok i { display: inline-grid; place-items: center; width: 1rem; height: 1rem; margin-right: .25rem; border-radius: 50%; background: #1FBF8F; color: #fff; font-style: normal; font-size: .6rem; }
+  .bub--ok { animation-delay: 1.8s; font-weight: 500; }
+  .bub--ok i { display: inline-grid; place-items: center; width: 1rem; height: 1rem; margin-right: .25rem; border-radius: 50%; background: var(--ok); color: var(--on-bone); font-style: normal; font-size: .6rem; }
   @keyframes talk { 0% { opacity: 0; transform: translateY(8px) scale(.95); } 8%, 82% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: translateY(-4px); } }
 
   /* 2 · Presupuesto */
@@ -215,16 +211,17 @@ const barras = Array.from({ length: 14 }, (_, i) => i);
   @keyframes write { 0% { transform: scaleX(0); } 20%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
   .doc__total { display: flex !important; justify-content: space-between; margin-top: auto; padding-top: .4rem; border-top: 1px dashed var(--line); }
   .doc__total small { color: var(--muted); }
-  .doc__total b { color: #1FBF8F; }
+  .doc__total b { color: var(--ok); }
   .stamp {
     position: absolute;
     right: .6rem;
     top: 1.6rem;
     padding: .25rem .55rem;
-    border: 2px solid var(--run);
-    border-radius: 6px;
+    border: 1px solid var(--run);
+    border-radius: 3px;
     color: var(--run-ink);
-    font-weight: 800;
+    font-family: var(--font-mono);
+    font-weight: 400;
     text-transform: uppercase;
     letter-spacing: .06em;
     font-size: .62rem;
@@ -245,28 +242,27 @@ const barras = Array.from({ length: 14 }, (_, i) => i);
   .blk--cards i { height: 1.8rem; border-radius: 5px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line) inset; }
   @keyframes block { 0% { opacity: 0; transform: translateY(10px) scaleX(.6); } 14%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
   .progress { height: .3rem; margin-top: .3rem; border-radius: 3px; background: var(--line); overflow: hidden; }
-  .progress span { height: 100%; background: linear-gradient(90deg, var(--run), #1FBF8F); transform-origin: left; animation: load 5.5s infinite both; }
+  .progress span { height: 100%; background: linear-gradient(90deg, var(--run), var(--ok)); transform-origin: left; animation: load 5.5s infinite both; }
   @keyframes load { 0% { transform: scaleX(0); } 70%, 88% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
 
   /* 4 · Lanzamiento y cuidado */
   .launch { position: relative; height: 100%; }
-  .launch__spark { position: absolute; left: 12%; bottom: 2.6rem; width: 1.8rem; fill: var(--run); filter: drop-shadow(0 0 10px var(--run)); animation: launch 4.5s infinite both; }
+  .launch__spark { position: absolute; left: 12%; bottom: 2.6rem; width: 1.8rem; fill: var(--run); animation: launch 4.5s infinite both; }
   .launch__trail { position: absolute; left: calc(12% + .85rem); bottom: 2.6rem; width: 2px; height: 0; background: linear-gradient(transparent, var(--run)); animation: trail 4.5s infinite both; }
   @keyframes launch { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: 1; } 45% { transform: translateY(-5.2rem) rotate(180deg); opacity: 1; } 60%, 100% { transform: translateY(-5.6rem) rotate(200deg); opacity: 0; } }
   @keyframes trail { 0% { height: 0; } 45% { height: 5rem; opacity: 1; } 65%, 100% { height: 5rem; opacity: 0; } }
-  .live { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: .35rem; padding: .3rem .6rem; border-radius: var(--r-pill); background: color-mix(in oklab, #1FBF8F 14%, transparent); color: #0B8F61; font-weight: 700; }
-  :global(:root[data-theme-effective="dark"]) .live { color: #4FD8A5; }
-  .dot { width: .45rem; height: .45rem; border-radius: 50%; background: #1FBF8F; animation: pulse 1.6s ease-in-out infinite; }
-  @keyframes pulse { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, #1FBF8F 25%, transparent); } }
+  .live { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: .35rem; padding: .3rem .6rem; border-radius: var(--r-pill); background: color-mix(in oklab, var(--ok) 14%, transparent); color: var(--ok); font-weight: 500; }
+  .dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--ok); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--ok) 25%, transparent); } }
   .bars { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: 3px; height: 2rem; list-style: none; margin: 0; padding: 0; }
-  .bars li { flex: 1; height: 100%; border-radius: 3px; background: color-mix(in oklab, #1FBF8F 75%, var(--surface)); transform-origin: bottom; animation: bar 4.5s calc(var(--k) * .06s) infinite both; }
+  .bars li { flex: 1; height: 100%; border-radius: 3px; background: color-mix(in oklab, var(--ok) 75%, var(--surface)); transform-origin: bottom; animation: bar 4.5s calc(var(--k) * .06s) infinite both; }
   @keyframes bar { 0% { transform: scaleY(0); } 30%, 90% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: .4; } }
 
   /* ── Escritorio: línea horizontal sobre los nodos ───── */
   @media (min-width: 64rem) {
     /* Del centro del primer nodo al del último: 4 columnas con 3 huecos de 1.5rem */
-    .rail { left: 1.25rem; right: calc((100% - 4.5rem) / 4 - 1.25rem); top: 1.25rem; bottom: auto; width: auto; height: 2px; }
-    .rail__fill { background: linear-gradient(90deg, var(--run), color-mix(in oklab, var(--run) 60%, #7CC6FF)); transform: scaleX(0); transform-origin: left; }
+    .rail { left: 1.25rem; right: calc((100% - 4.5rem) / 4 - 1.25rem); top: 1.25rem; bottom: auto; width: auto; height: 1px; }
+    .rail__fill { transform: scaleX(0); transform-origin: left; }
     .is-on .rail__fill { transform: scaleX(1); }
     .rail__spark { left: 0; top: 50%; transition: left 2.4s cubic-bezier(.45, 0, .2, 1), opacity .4s ease; }
     .is-on .rail__spark { left: 100%; top: 50%; }

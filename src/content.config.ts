@@ -115,4 +115,20 @@ const testimonios = defineCollection({
   }),
 });
 
-export const collections = { servicios, grupos, proyectos, testimonios };
+/** Artículos del blog: un .md por post. El id del archivo es la URL (/blog/<id>/). */
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  schema: z.object({
+    titulo: z.string(),
+    descripcion: z.string().max(160),
+    /** AAAA-MM-DD */
+    fecha: z.coerce.date(),
+    categoria: z.enum(['Inteligencia artificial', 'Automatización', 'Desarrollo web', 'Mantenimiento', 'Diseño']),
+    /** ids de servicios relacionados: enlazan el post con su página de servicio */
+    servicios: z.array(z.string()).default([]),
+    destacado: z.boolean().default(false),
+    borrador: z.boolean().default(false),
+  }),
+});
+
+export const collections = { servicios, grupos, proyectos, testimonios, posts };

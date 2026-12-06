@@ -4,7 +4,7 @@ import { nav } from '@models/site';
 import Spark from '@views/components/ui/Spark.astro';
 ---
 
-<a href={nav.quote.href} class="floating glass" data-floating-cta aria-hidden="true" tabindex="-1">
+<a href={nav.quote.href} class="floating" data-floating-cta aria-hidden="true" tabindex="-1">
   <Spark class="floating__spark" />
   {nav.quote.label}
 </a>
@@ -20,9 +20,9 @@ import Spark from '@views/components/ui/Spark.astro';
     gap: .55rem;
     padding: .95rem 1.4rem;
     border-radius: var(--r-pill);
-    font-weight: 600;
+    background: var(--bone);
     white-space: nowrap;
-    color: var(--graphite);
+    color: var(--on-bone);
     transform: translate(-50%, 160%);
     transition: transform .5s var(--ease-out);
   }

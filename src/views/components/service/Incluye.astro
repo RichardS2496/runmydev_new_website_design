@@ -9,6 +9,7 @@ const { items, tecnologias } = Astro.props;
 <section class="section" id="incluye" aria-labelledby="incluye-title">
   <div class="container-page incluye">
     <header class="section-head">
+      <p class="eyebrow">Alcance</p>
       <h2 id="incluye-title">Qué incluye</h2>
       <p>Todo queda detallado en el presupuesto, sin letra pequeña.</p>
       {tecnologias && tecnologias.length > 0 && (
@@ -33,7 +34,7 @@ const { items, tecnologias } = Astro.props;
   @media (min-width: 64rem) { .incluye { grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; } }
 
   .tech { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
-  .tech li { padding: .35rem .75rem; border-radius: var(--r-pill); box-shadow: 0 0 0 1px var(--line) inset; font-size: var(--step--1); color: var(--muted); }
+  .tech li { padding: .3rem .5rem; border-radius: 3px; box-shadow: 0 0 0 1px var(--line-strong) inset; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 
   .checks { display: grid; gap: .6rem; list-style: none; margin: 0; padding: 0; }
   @media (min-width: 40rem) { .checks { grid-template-columns: 1fr 1fr; } }
@@ -49,11 +50,11 @@ const { items, tecnologias } = Astro.props;
   }
   .checks svg {
     flex: none;
-    width: 1.35rem;
-    height: 1.35rem;
-    padding: .15rem;
-    border-radius: 50%;
-    background: color-mix(in oklab, var(--run) 14%, transparent);
-    color: var(--run-ink);
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: .1rem;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--ok) 45%, transparent) inset;
+    color: var(--ok);
   }
 </style>

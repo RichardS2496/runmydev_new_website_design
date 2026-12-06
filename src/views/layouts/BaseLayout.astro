@@ -41,8 +41,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:image:alt" content="Run My Dev: diseño y desarrollo web que pone tu negocio en marcha" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="theme-color" content="#EEF3F7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B1A2B" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0C0E11" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -59,7 +58,8 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           var t = localStorage.getItem('theme');
           if (t === 'light' || t === 'dark') r.dataset.theme = t;
         } catch (e) {}
-        r.dataset.themeEffective = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        // Oscuro por defecto: el modo claro solo si la persona lo elige
+        r.dataset.themeEffective = r.dataset.theme === 'light' ? 'light' : 'dark';
       })();
     </script>
 

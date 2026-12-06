@@ -13,12 +13,8 @@ const year = new Date().getFullYear();
   <div class="container-page footer__grid">
     <div class="footer__brand">
       <a href="/" aria-label="Run My Dev, inicio"><Logo /></a>
-      <p>Diseñamos, desarrollamos y mantenemos webs para pymes y profesionales que quieren crecer en internet.</p>
-      <ul class="footer__social">
-        {site.social.map((s) => (
-          <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>
-        ))}
-      </ul>
+      <p>Inteligencia artificial, automatizaciones, webs y apps para pymes y profesionales. Las diseñamos, las desarrollamos y las mantenemos.</p>
+      <p class="mono footer__status"><span class="pulse"></span>Aceptando proyectos</p>
     </div>
 
     <nav aria-labelledby="f-servicios">
@@ -39,47 +35,76 @@ const year = new Date().getFullYear();
       <p class="footer__title">Contacto</p>
       <ul>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.social.map((s) => (
+          <li><a href={s.href} rel="noopener" target="_blank">{s.label} <span aria-hidden="true">↗</span></a></li>
+        ))}
       </ul>
     </div>
   </div>
 
+  <div class="container-page footer__mark" aria-hidden="true">
+    <Logo />
+  </div>
+
   <div class="container-page footer__legal">
-    <p>© {year} Run My Dev. Todos los derechos reservados.</p>
+    <p class="mono">© {year} Run My Dev</p>
     <ul>{nav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
   </div>
 </footer>
 
 <style>
   .footer {
-    margin-top: clamp(3rem, 8vw, 6rem);
-    padding-top: clamp(3rem, 6vw, 4.5rem);
+    margin-top: clamp(4rem, 9vw, 7.5rem);
+    padding-top: clamp(3.5rem, 7vw, 6rem);
     border-top: 1px solid var(--line);
     font-size: .875rem;
   }
-  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
-  .footer a:hover { color: var(--run-ink); }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+  .footer ul a { color: var(--muted); transition: color .15s var(--ease-out); }
+  .footer ul a:hover { color: var(--graphite); }
 
   .footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1fr; }
-  .footer__brand { grid-column: 1 / -1; display: grid; gap: 1rem; max-width: 26rem; }
-  .footer__brand p { color: var(--muted); }
-  .footer .footer__social { display: flex; flex-wrap: wrap; gap: 1.1rem; }
-  .footer__title { font-weight: 600; margin-bottom: .9rem; }
+  .footer__brand { grid-column: 1 / -1; display: grid; gap: 1.1rem; align-content: start; max-width: 24rem; }
+  .footer__brand :global(.logo) { height: 1.3rem; }
+  .footer__brand p { color: var(--muted); line-height: 1.5; }
+  .footer__status { display: inline-flex; align-items: center; gap: .6rem; color: var(--ok) !important; }
+  .footer__title {
+    margin-bottom: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  /* Logotipo a todo el ancho, recortado por abajo */
+  .footer__mark {
+    margin-top: clamp(3rem, 8vw, 6rem);
+    height: clamp(3.5rem, 12vw, 10.5rem);
+    overflow: hidden;
+  }
+  .footer__mark :global(.logo) {
+    width: 100%;
+    height: auto;
+    color: var(--surface-2);
+  }
+  .footer__mark :global(.logo path:not(:first-child)) { opacity: .35; }
 
   .footer__legal {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 1rem;
-    margin-top: 3rem;
     padding-block: 1.5rem 2rem;
     border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: var(--step--1);
+    color: var(--faint);
+    font-size: .8125rem;
   }
-  .footer .footer__legal ul { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .footer .footer__legal ul { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 
   @media (min-width: 56rem) {
-    .footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; }
+    .footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1.1fr; }
     .footer__brand { grid-column: auto; }
   }
 </style>

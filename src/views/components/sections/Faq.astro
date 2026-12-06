@@ -11,6 +11,7 @@ const { faqs, title = 'Preguntas frecuentes' } = Astro.props;
 <section class="section" aria-labelledby="faq-title">
   <div class="container-page faq">
     <header class="section-head">
+      <p class="eyebrow">FAQ</p>
       <h2 id="faq-title">{title}</h2>
       <p>Si no encuentras tu respuesta, escríbenos y te contestamos sin compromiso.</p>
     </header>
@@ -44,13 +45,15 @@ const { faqs, title = 'Preguntas frecuentes' } = Astro.props;
     gap: 1.5rem;
     padding: 1.35rem 0;
     font-size: var(--step-1);
-    font-weight: 560;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     cursor: pointer;
     list-style: none;
   }
   summary::-webkit-details-marker { display: none; }
   summary:hover { color: var(--run-ink); }
-  summary svg { flex: none; width: 1rem; height: 1rem; transition: transform .35s var(--ease-out); }
+  summary svg { flex: none; width: 1.75rem; height: 1.75rem; padding: .45rem; border-radius: var(--r-pill); box-shadow: 0 0 0 1px var(--line-strong) inset; color: var(--muted); transition: transform .2s var(--ease-out), background-color .15s var(--ease-out); }
+  details[open] summary svg { background: var(--bone); color: var(--on-bone); box-shadow: none; }
   details[open] summary svg { transform: rotate(45deg); }
 
   .answer { padding: 0 2.5rem 1.5rem 0; color: var(--muted); max-width: 62ch; }

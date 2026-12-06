@@ -22,6 +22,7 @@ const area: Record<string, string> = {
 <section class="section" id="servicios" aria-labelledby="servicios-title">
   <div class="container-page">
     <header class="section-head">
+      <p class="eyebrow">01 · Servicios</p>
       <h2 id="servicios-title">Inteligencia artificial que trabaja para tu negocio.</h2>
       <p>
         Chatbots, agentes y automatizaciones que atienden, reservan y presupuestan por ti. Y debajo, la web o la
@@ -33,6 +34,7 @@ const area: Record<string, string> = {
       {items.map((s, i) => (
         <li class:list={['cell', `cell--${area[s.id] ?? 'x'}`]} data-reveal style={`--i:${i % 3}`}>
           <a href={s.href} class="cell__link">
+            <span class="mono cell__idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <div class="cell__text">
               <h3>
                 {s.nombre}
@@ -42,7 +44,7 @@ const area: Record<string, string> = {
             </div>
             <div class="cell__viz"><BentoVisual kind={s.visual} /></div>
             <span class="cell__more" aria-hidden="true">
-              <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+              <svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" /></svg>
             </span>
           </a>
         </li>
@@ -65,14 +67,17 @@ const area: Record<string, string> = {
     border-radius: var(--r-cell);
     background: var(--surface);
     box-shadow: var(--shadow-cell);
+    transition: box-shadow .15s var(--ease-out), background-color .15s var(--ease-out);
   }
-  .cell--ia { border-radius: var(--r-stage); }
+  .cell:hover { box-shadow: 0 0 0 1px var(--line-strong) inset; background: var(--surface-2); }
+  .cell__idx { color: var(--faint); }
+  .cell--ia { background: linear-gradient(var(--surface), var(--surface)) padding-box; box-shadow: 0 0 0 1px color-mix(in oklab, var(--run) 35%, var(--line)) inset; }
 
   .cell__link {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
     height: 100%;
     padding: 1.5rem;
     border-radius: inherit;
@@ -93,13 +98,14 @@ const area: Record<string, string> = {
   .cell__viz { margin-top: auto; }
 
   .chip {
-    padding: .2rem .55rem;
-    border-radius: var(--r-pill);
+    padding: .2rem .4rem;
+    border-radius: 3px;
     background: var(--mint);
     color: var(--on-mint);
-    font-size: .75rem;
-    font-weight: 600;
-    letter-spacing: 0;
+    font-family: var(--font-mono);
+    font-size: .625rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
     line-height: 1.2;
   }
 
@@ -111,15 +117,14 @@ const area: Record<string, string> = {
     place-items: center;
     width: 2rem;
     height: 2rem;
-    border-radius: 50%;
-    background: var(--surface-2);
-    box-shadow: 0 0 0 1px var(--line) inset;
-    color: var(--graphite);
-    transition: background-color .25s ease, color .25s ease, transform .35s var(--ease-out);
+    border-radius: var(--r-pill);
+    box-shadow: 0 0 0 1px var(--line-strong) inset;
+    color: var(--muted);
+    transition: background-color .15s var(--ease-out), color .15s var(--ease-out);
   }
   .cell__more svg { width: .85rem; height: .85rem; }
   .cell__link:hover .cell__more,
-  .cell__link:focus-visible .cell__more { background: var(--run); color: var(--on-run); transform: rotate(90deg); }
+  .cell__link:focus-visible .cell__more { background: var(--bone); color: var(--on-bone); box-shadow: none; }
   .cell__text h3 { padding-right: 2.5rem; }
 
   .cell--ia .cell__text h3 { font-size: var(--step-4); }

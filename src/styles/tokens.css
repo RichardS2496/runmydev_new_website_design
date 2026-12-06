@@ -1,103 +1,111 @@
-/* Tokens de marca Run My Dev — derivados de la web actual (#0095FF, #CCFFF7, #4D4D4D) */
+/*
+ * Tokens Run My Dev — versión «catedral de cristal a medianoche» (inspirada en Authkit).
+ * Lienzo medianoche, superficies de cristal esmerilado, texto luminoso azul hielo y una
+ * sola señal cromática: el azul Run (#0095FF) en lugar del violeta de la referencia.
+ * La menta de la marca queda como color de métrica positiva.
+ */
 :root {
-  --font-body:
-    "Geologica Variable", system-ui, -apple-system, "Segoe UI", Roboto,
-    sans-serif;
+  --font-body: "Geist Variable", "Geologica Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk Variable", "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Escala modular 1.2 sobre 15 px; fluida en los pasos grandes */
-  --step--1: 0.8125rem;
-  --step-0: 0.9375rem;
+  /* Escala 1.2 sobre 16 px; el display llega a 72 px */
+  --step--2: 0.75rem;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
   --step-1: 1.125rem;
   --step-2: 1.3125rem;
-  --step-3: clamp(1.4rem, 1.25rem + 0.6vw, 1.6rem);
-  --step-4: clamp(1.6rem, 1.35rem + 1vw, 1.95rem);
-  --step-5: clamp(1.8rem, 1.4rem + 1.6vw, 2.35rem);
-  --step-6: clamp(2.1rem, 1.5rem + 2.4vw, 2.9rem);
-  --step-7: clamp(2.4rem, 1.4rem + 4vw, 3.6rem);
+  --step-3: clamp(1.4rem, 1.25rem + 0.6vw, 1.625rem);
+  --step-4: clamp(1.6rem, 1.35rem + 1vw, 2rem);
+  --step-5: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem);
+  --step-6: clamp(2.2rem, 1.5rem + 2.6vw, 3.25rem);
+  --step-7: clamp(2.6rem, 1.3rem + 4.6vw, 4.5rem);
 
   --page-max: 75rem;
 
-  /* Radios con jerarquía */
-  --r-stage: 28px;
-  --r-cell: 20px;
-  --r-input: 12px;
+  /* Familias de radio: tarjetas 16 px, insignias 6 px, todo lo interactivo en píldora */
+  --r-stage: 20px;
+  --r-cell: 16px;
+  --r-input: 6px;
   --r-pill: 999px;
+  --r-round: 999px;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Claro */
+/* Oscuro (por defecto): medianoche con cristal esmerilado */
 :root {
   --run: #0095ff;
-  --run-ink: #0068b8;
-  --run-soft: #66bfff;
-  --on-run: #ffffff;
-  --graphite: #33383f;
-  --muted: #5a6470;
-  --logo-gray: #4d4d4d;
-  --mist: #eef3f7;
-  --surface: #ffffff;
-  --surface-2: #f6f9fb;
-  --mint: #ccfff7;
-  --on-mint: #0b5c52;
-  --line: rgb(20 60 110 / 0.11);
-  --shadow-cell:
-    0 1px 2px rgb(10 40 80 / 0.05), 0 18px 40px -22px rgb(0 70 140 / 0.22);
-  --shadow-float: 0 10px 30px -12px rgb(0 60 120 / 0.28);
-  --glass-tint: rgb(255 255 255 / 0.58);
-  --glass-rim: rgb(255 255 255 / 0.85);
-  --glass-rim-2: rgb(0 120 220 / 0.14);
-  --code-key: #0068b8;
-  --code-str: #0b7a6c;
-}
-
-/* Oscuro: azul tinta derivado de la marca, no negro neutro */
-:root[data-theme="dark"] {
-  --run: #2aa6ff;
   --run-ink: #7cc6ff;
-  --run-soft: #7cc6ff;
-  --on-run: #04121f;
-  --graphite: #e6ebf0;
-  --muted: #9daec0;
-  --logo-gray: #e6ebf0;
-  --mist: #0b1a2b;
-  --surface: #12263b;
-  --surface-2: #163049;
-  --mint: #0f3a3f;
-  --on-mint: #9ff5e6;
-  --line: rgb(190 220 255 / 0.11);
+  --run-soft: #b6d9fc;
+  --on-run: #ffffff;
+  --graphite: #dbe8f8;   /* Frost Glow: texto principal */
+  --muted: #9da7ba;      /* Fog Veil */
+  --faint: #677186;
+  --logo-gray: #d1e4fa;
+  --mist: #05070f;       /* Midnight Canvas con un punto de tu azul noche */
+  --surface: #0a0e19;
+  --surface-2: #111726;
+  --line: rgb(186 215 247 / 0.12);       /* Glass Edge: el filete universal */
+  --line-strong: rgb(186 215 247 / 0.24);
+  --frost: rgb(186 214 247 / 0.06);      /* lavado de cristal para botones y chips */
+  --frost-2: rgb(186 214 247 / 0.12);
+  --bone: #0095ff;       /* la figura que destaca = tu azul Run */
+  --on-bone: #ffffff;
+  --mint: rgb(127 230 212 / 0.12);
+  --on-mint: #7fe6d4;
+  --ok: #7fe6d4;
+  --warn: #f5b544;
+  --bad: #ff6b5f;
+  --sky-1: #e4f1fb;      /* degradado «Skywash» de los titulares */
+  --sky-2: #8fbdf0;
+  --halo: rgb(0 149 255 / 0.18);
   --shadow-cell:
-    0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.6);
-  --shadow-float: 0 12px 34px -12px rgb(0 0 0 / 0.6);
-  --glass-tint: rgb(18 38 59 / 0.55);
-  --glass-rim: rgb(255 255 255 / 0.22);
-  --glass-rim-2: rgb(42 166 255 / 0.22);
+    inset 0 1px 1px rgb(199 211 234 / 0.12),
+    inset 0 24px 48px rgb(199 211 234 / 0.04),
+    inset 0 0 0 1px rgb(186 215 247 / 0.08);
+  --shadow-float:
+    inset 0 1px 1px rgb(216 236 248 / 0.2),
+    inset 0 24px 48px rgb(168 216 245 / 0.06),
+    inset 0 0 0 1px rgb(186 215 247 / 0.1),
+    0 16px 32px rgb(0 0 0 / 0.35);
+  --glass-tint: rgb(5 7 15 / 0.72);
+  --glass-rim: var(--line);
+  --glass-rim-2: var(--line);
   --code-key: #7cc6ff;
   --code-str: #7fe6d4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --run: #2aa6ff;
-    --run-ink: #7cc6ff;
-    --run-soft: #7cc6ff;
-    --on-run: #04121f;
-    --graphite: #e6ebf0;
-    --muted: #9daec0;
-    --logo-gray: #e6ebf0;
-    --mist: #0b1a2b;
-    --surface: #12263b;
-    --surface-2: #163049;
-    --mint: #0f3a3f;
-    --on-mint: #9ff5e6;
-    --line: rgb(190 220 255 / 0.11);
-    --shadow-cell:
-      0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.6);
-    --shadow-float: 0 12px 34px -12px rgb(0 0 0 / 0.6);
-    --glass-tint: rgb(18 38 59 / 0.55);
-    --glass-rim: rgb(255 255 255 / 0.22);
-    --glass-rim-2: rgb(42 166 255 / 0.22);
-    --code-key: #7cc6ff;
-    --code-str: #7fe6d4;
-  }
+/* Claro: opcional; el sitio es oscuro por defecto */
+:root[data-theme="light"] {
+  --run: #0095ff;
+  --run-ink: #0068b8;
+  --run-soft: #66bfff;
+  --on-run: #ffffff;
+  --graphite: #0b1a2b;
+  --muted: #55627a;
+  --faint: #8a95a8;
+  --logo-gray: #0b1a2b;
+  --mist: #f4f7fc;
+  --surface: #ffffff;
+  --surface-2: #eaf0f8;
+  --line: rgb(11 26 43 / 0.1);
+  --line-strong: rgb(11 26 43 / 0.2);
+  --frost: rgb(11 26 43 / 0.04);
+  --frost-2: rgb(11 26 43 / 0.08);
+  --bone: #0095ff;
+  --on-bone: #ffffff;
+  --mint: #ccfff7;
+  --on-mint: #0b5c52;
+  --ok: #0b8f7a;
+  --warn: #b7791f;
+  --bad: #c9413a;
+  --sky-1: #0b1a2b;
+  --sky-2: #0068b8;
+  --halo: rgb(0 149 255 / 0.12);
+  --shadow-cell: inset 0 0 0 1px var(--line), 0 1px 2px rgb(11 26 43 / 0.04);
+  --shadow-float: inset 0 0 0 1px var(--line), 0 16px 32px rgb(11 26 43 / 0.08);
+  --glass-tint: rgb(244 247 252 / 0.8);
+  --code-key: #0068b8;
+  --code-str: #0b7a6c;
 }

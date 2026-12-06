@@ -13,7 +13,8 @@ const { servicioId, nombre, mantenimiento } = Astro.props;
 
 <section class="section pm" aria-label="Precio y mantenimiento">
   <div class="container-page pm__grid">
-    <div class="pm__precio">
+    <div class="pm__precio bone-card">
+      <p class="eyebrow pm__eyebrow">Precio</p>
       <h2>¿Cuánto costaría tu proyecto de {nombre}?</h2>
       <p>Responde unas preguntas y obtén un precio orientativo al momento, con y sin IVA, y la cuota mensual de mantenimiento.</p>
       <Button href={`${nav.quote.href}?servicio=${servicioId}`} size="lg" spark>{nav.quote.label}</Button>
@@ -21,6 +22,7 @@ const { servicioId, nombre, mantenimiento } = Astro.props;
     </div>
     {mantenimiento && (
       <div class="pm__mant">
+        <p class="eyebrow">Después del lanzamiento</p>
         <h2>Y después, lo mantenemos</h2>
         <p>{mantenimiento}</p>
         <a href="/mantenimiento-web/" class="link">Ver planes de mantenimiento</a>
@@ -38,15 +40,15 @@ const { servicioId, nombre, mantenimiento } = Astro.props;
     align-content: start;
     gap: 1rem;
     padding: clamp(1.75rem, 4vw, 3rem);
-    border-radius: var(--r-stage);
+    border-radius: var(--r-cell);
   }
-  .pm__precio { background: #0071CC; color: #fff; }
-  :global(:root[data-theme-effective="dark"]) .pm__precio { background: #0A64B0; }
-  .pm__precio h2 { font-size: var(--step-5); max-width: 20ch; }
-  .pm__precio p { max-width: 46ch; font-size: var(--step-1); line-height: 1.5; color: rgb(255 255 255 / .88); }
-  .pm__precio :global(.btn) { justify-self: start; margin-top: .5rem; background: #fff; color: #0068B8; box-shadow: none; }
-  .pm__precio :global(.btn:hover) { background: #E8F4FF; }
-  .pm__precio small { font-size: var(--step--1); color: rgb(255 255 255 / .75); }
+  .pm__precio { border-radius: var(--r-cell); }
+  .pm__precio .pm__eyebrow { margin-bottom: 0; color: color-mix(in oklab, var(--on-bone) 60%, transparent); }
+  .pm__precio h2 { font-size: var(--step-5); font-weight: 400; letter-spacing: -0.04em; max-width: 20ch; }
+  .pm__precio p { max-width: 46ch; font-size: var(--step-1); line-height: 1.5; color: color-mix(in oklab, var(--on-bone) 72%, transparent); }
+  .pm__precio :global(.btn) { justify-self: start; margin-top: .5rem;  }
+    .pm__precio small { font-size: var(--step--1); color: color-mix(in oklab, var(--on-bone) 55%, transparent); }
+  .pm__mant .eyebrow { margin-bottom: 0; }
 
   .pm__mant { background: var(--surface); box-shadow: var(--shadow-cell); }
   .pm__mant h2 { font-size: var(--step-3); }

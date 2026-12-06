@@ -14,6 +14,7 @@ const { id, titulo, texto, servicios } = Astro.props;
 <section class="section" aria-labelledby={id}>
   <div class="container-page">
     <header class="section-head">
+      <p class="eyebrow">Servicios</p>
       <h2 id={id}>{titulo}</h2>
       {texto && <p>{texto}</p>}
     </header>
@@ -50,9 +51,9 @@ const { id, titulo, texto, servicios } = Astro.props;
     border-radius: var(--r-cell);
     background: var(--surface);
     box-shadow: var(--shadow-cell);
-    transition: transform .35s var(--ease-out);
+    transition: box-shadow .15s var(--ease-out), background-color .15s var(--ease-out);
   }
-  .s-card:hover { transform: translateY(-3px); }
+  .s-card:hover { background: var(--surface-2); box-shadow: 0 0 0 1px var(--line-strong) inset; }
   .s-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: var(--step-2); }
   .s-card p { color: var(--muted); line-height: 1.5; }
   .s-card__go {
@@ -63,21 +64,23 @@ const { id, titulo, texto, servicios } = Astro.props;
     place-items: center;
     width: 2rem;
     height: 2rem;
-    border-radius: 50%;
-    background: var(--surface-2);
-    box-shadow: 0 0 0 1px var(--line) inset;
-    transition: background-color .25s ease, color .25s ease;
+    border-radius: var(--r-pill);
+    box-shadow: 0 0 0 1px var(--line-strong) inset;
+    color: var(--muted);
+    transition: background-color .15s var(--ease-out), color .15s var(--ease-out);
   }
   .s-card__go svg { width: .9rem; height: .9rem; }
-  .s-card:hover .s-card__go { background: var(--run); color: var(--on-run); }
+  .s-card:hover .s-card__go { background: var(--bone); color: var(--on-bone); box-shadow: none; }
 
   .chip {
-    padding: .2rem .55rem;
-    border-radius: var(--r-pill);
+    padding: .2rem .4rem;
+    border-radius: 3px;
     background: var(--mint);
     color: var(--on-mint);
-    font-size: .75rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: .625rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
     line-height: 1.2;
   }
 </style>

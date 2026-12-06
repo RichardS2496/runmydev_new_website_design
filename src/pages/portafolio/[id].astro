@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@views/layouts/BaseLayout.astro';
+import Breadcrumbs from '@views/components/service/Breadcrumbs.astro';
+import Button from '@views/components/ui/Button.astro';
+import CtaBand from '@views/components/sections/CtaBand.astro';
+import { getProyectoData, getRutasProyectos } from '@controllers/portafolio.controller';
+import { breadcrumbLd } from '@models/seo';
+import { nav } from '@models/site';
+
+export async function getStaticPaths() {
+  return getRutasProyectos();
+}
+
+const { proyecto, indice, total, servicios, siguiente } = await getProyectoData(Astro.props.id);
+const d = proyecto.data;
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Portafolio', href: '/portafolio/' },
+  { nombre: d.nombre, href: `/portafolio/${proyecto.id}/` },
+];
+---
+
+<BaseLayout title={`${d.nombre}: ${d.sector} | Portafolio Run My Dev`} description={d.resumen} jsonLd={breadcrumbLd(migas)}>
+  <section class="p-head" data-hero aria-labelledby="p-title">
+    <div class="p-head__grid grid-bg" aria-hidden="true"></div>
+    <div class="container-page p-head__inner">
+      <Breadcrumbs migas={migas} />
+      <p class="eyebrow">Proyecto {String(indice).padStart(2, '0')} / {String(total).padStart(2, '0')}</p>
+      <h1 id="p-title">{d.nombre}</h1>
+      <p class="p-head__lead">{d.resumen}</p>
+    </div>
+  </section>
+
+  <section class="container-page shot" aria-label="Captura del proyecto">
+    <figure class="frame">
+      <div class="frame__chrome" aria-hidden="true">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="mono">{d.nombre.toLowerCase().replace(/\s+/g, '')}</span>
+      </div>
+      <Image src={d.imagen} alt={`Página de inicio de ${d.nombre}`} widths={[960, 1440, 1920, 2560]} sizes="(min-width: 75rem) 75rem, 100vw" quality={88} loading="eager" />
+    </figure>
+  </section>
+
+  <section class="section specs" aria-label="Ficha del proyecto">
+    <div class="container-page specs__grid">
+      <dl class="sheet">
+        <div><dt class="mono">Cliente</dt><dd>{d.nombre}</dd></div>
+        <div><dt class="mono">Sector</dt><dd>{d.sector}</dd></div>
+        <div>
+          <dt class="mono">Servicios</dt>
+          <dd>
+            <ul class="svc">
+              {servicios.map((s) => <li>{s.href ? <a href={s.href} class="link">{s.nombre}</a> : s.nombre}</li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+      <div class="note">
+        <p class="eyebrow">¿Algo parecido?</p>
+        <p class="note__text">Si tu negocio necesita una web así, o quieres sumarle un chatbot o automatizaciones, te preparamos un presupuesto cerrado por escrito.</p>
+        <div class="note__ctas">
+          <Button href={nav.quote.href} spark>{nav.quote.label}</Button>
+          <Button href="/portafolio/" variant="secondary">Ver todos los proyectos</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container-page">
+    <a href={siguiente.href} class="next">
+      <span class="mono next__label">Siguiente proyecto</span>
+      <span class="next__name">{siguiente.nombre}</span>
+      <span class="mono next__sector">{siguiente.sector}</span>
+      <span class="next__go" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .p-head { position: relative; overflow: clip; padding-top: clamp(7.5rem, 14vh, 10rem); padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+  .p-head__grid { position: absolute; inset: 0; opacity: .6; pointer-events: none; }
+  .p-head__inner { position: relative; }
+  .p-head__inner :global(.migas) { margin-bottom: 2.5rem; }
+  h1 { font-size: var(--step-7); font-weight: 400; line-height: 1; letter-spacing: -0.035em; }
+  .p-head__lead { max-width: 40rem; margin-top: 1.25rem; font-size: var(--step-1); line-height: 1.5; color: var(--muted); }
+
+  .frame { margin: 0; border-radius: var(--r-cell); overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); }
+  .frame__chrome { display: flex; align-items: center; gap: 1rem; height: 2.5rem; padding: 0 1rem; border-bottom: 1px solid var(--line); color: var(--faint); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+  .frame :global(img) { display: block; width: 100%; height: auto; }
+
+  .specs__grid { display: grid; gap: 1rem; }
+  @media (min-width: 56rem) { .specs__grid { grid-template-columns: 1fr 1fr; } }
+  .sheet { margin: 0; border-top: 1px solid var(--line); }
+  .sheet > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .sheet dt { color: var(--faint); padding-top: .2rem; }
+  .sheet dd { margin: 0; }
+  .svc { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+
+  .note { display: grid; align-content: start; gap: 1rem; padding: clamp(1.5rem, 3vw, 2rem); border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); }
+  .note .eyebrow { margin-bottom: 0; }
+  .note__text { font-size: var(--step-1); line-height: 1.5; color: var(--muted); }
+  .note__ctas { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+  .next {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .35rem 1rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+    border-block: 1px solid var(--line);
+  }
+  .next__label, .next__sector { color: var(--faint); }
+  .next__name { grid-column: 1; font-size: var(--step-6); letter-spacing: -0.035em; line-height: 1; transition: color .15s var(--ease-out); }
+  .next__go { grid-column: 2; grid-row: 1 / span 3; align-self: center; font-size: var(--step-5); color: var(--muted); transition: transform .15s var(--ease-out), color .15s var(--ease-out); }
+  .next:hover .next__name { color: var(--run-ink); }
+  .next:hover .next__go { transform: translateX(6px); color: var(--graphite); }
+</style>

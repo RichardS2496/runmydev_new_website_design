@@ -1,22 +1,29 @@
 ---
+/** Cierre de conversión: placa de cristal iluminada desde arriba. */
 import { nav } from '@models/site';
 import Spark from '@views/components/ui/Spark.astro';
-import { spark } from '@views/components/ui/spark';
 ---
 
 <section class="section cta-wrap" aria-labelledby="cta-title">
   <div class="container-page">
-    <div class="cta">
-      <svg class="cta__spark" viewBox="0 0 100 100" aria-hidden="true"><path d={spark(50, 50, 50)} /></svg>
-      <h2 id="cta-title">¿Tienes un proyecto en mente?</h2>
-      <p>Calcula un precio orientativo en un minuto o cuéntanos qué quieres lanzar y te respondemos por escrito, sin compromiso.</p>
+    <div class="cta bone-card">
+      <div class="cta__copy">
+        <p class="eyebrow cta__eyebrow">Empecemos</p>
+        <h2 id="cta-title">¿Tienes un proyecto en mente?</h2>
+        <p class="cta__text">Calcula un precio orientativo en un minuto o cuéntanos qué quieres lanzar y te respondemos por escrito, sin compromiso.</p>
+      </div>
       <div class="cta__actions">
         <a href={nav.quote.href} class="cta__btn cta__btn--solid">
           <Spark class="cta__icon" />
           {nav.quote.label}
         </a>
-        <a href="/contacto/" class="cta__btn">Cuéntanos tu proyecto</a>
+        <a href="/contacto/" class="cta__btn">Cuéntanos tu proyecto <span aria-hidden="true">→</span></a>
       </div>
+      <ul class="cta__specs" aria-label="Lo que recibes">
+        <li><span class="mono">01</span>Presupuesto cerrado por escrito</li>
+        <li><span class="mono">02</span>El dominio, el contenido y el código son tuyos</li>
+        <li><span class="mono">03</span>RGPD y textos legales de serie</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -24,44 +31,53 @@ import { spark } from '@views/components/ui/spark';
 <style>
   .cta-wrap { padding-bottom: 0; }
   .cta {
-    position: relative;
-    overflow: hidden;
-    padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.5rem, 6vw, 5rem);
-    border-radius: var(--r-stage);
-    background: #0071CC;
-    color: #fff;
+    display: grid;
+    gap: 2.5rem;
+    padding: clamp(2rem, 5vw, 3.5rem);
   }
-  :global(:root[data-theme-effective="dark"]) .cta { background: #0A64B0; }
-
-  .cta h2 { position: relative; font-size: var(--step-6); max-width: 16ch; }
-  .cta p { position: relative; margin-top: 1rem; max-width: 40ch; font-size: var(--step-1); line-height: 1.5; color: rgb(255 255 255 / .88); }
-  .cta__actions { position: relative; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .cta h2 { font-size: var(--step-6); font-weight: 400; letter-spacing: -0.04em; max-width: 14ch; }
+  .cta__eyebrow { color: color-mix(in oklab, var(--on-bone) 60%, transparent); }
+  .cta__text { margin-top: 1.1rem; max-width: 42ch; font-size: var(--step-1); line-height: 1.5; color: color-mix(in oklab, var(--on-bone) 70%, transparent); }
+  .cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; align-self: end; }
 
   .cta__btn {
     display: inline-flex;
     align-items: center;
     gap: .55rem;
-    padding: .85rem 1.35rem;
+    height: 2.875rem;
+    padding: 0 1.25rem;
     border-radius: var(--r-pill);
     font-size: .9375rem;
-    font-weight: 600;
-    box-shadow: 0 0 0 1px rgb(255 255 255 / .5) inset;
-    transition: background-color .2s ease, transform .2s var(--ease-out);
+    font-weight: 500;
+    background: var(--frost);
+    box-shadow: 0 0 0 1px var(--line) inset;
+    transition: background-color .15s var(--ease-out);
   }
-  .cta__btn:hover { background: rgb(255 255 255 / .12); }
-  .cta__btn--solid { background: #fff; color: #0068B8; box-shadow: none; }
-  .cta__btn--solid:hover { background: #E8F4FF; }
-  .cta__btn:active { transform: scale(.97); }
-  .cta__btn :global(.cta__icon) { width: .9rem; height: .9rem; }
-  .cta__btn:focus-visible { outline-color: #fff; }
+  .cta__btn:hover { background: var(--frost-2); }
+  .cta__btn--solid { background: var(--run); color: var(--on-run); box-shadow: inset 0 1px 1px rgb(255 255 255 / .28), 0 6px 24px -6px rgb(0 149 255 / .55); }
+  .cta__btn--solid:hover { background: color-mix(in oklab, var(--run) 88%, white); }
+  .cta__btn :global(.cta__icon) { width: .8rem; height: .8rem; color: currentColor; }
 
-  .cta__spark {
-    position: absolute;
-    right: -4%;
-    top: -18%;
-    width: min(52%, 28rem);
-    height: auto;
-    fill: #fff;
-    opacity: .14;
+  .cta__specs {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .cta__specs li {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1rem 0 0;
+    font-size: .9375rem;
+  }
+  .cta__specs .mono { color: var(--run-ink); }
+
+  @media (min-width: 48rem) {
+    .cta { grid-template-columns: 1fr auto; }
+    .cta__specs { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
   }
 </style>

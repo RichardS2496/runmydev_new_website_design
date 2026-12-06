@@ -1,0 +1,50 @@
+---
+/** Cabecera de página interior (blog, portafolio…): migas, etiqueta mono, titular y bajada. */
+import Breadcrumbs from '@views/components/service/Breadcrumbs.astro';
+
+interface Props {
+  migas: { nombre: string; href: string }[];
+  eyebrow: string;
+  titulo: string;
+}
+const { migas, eyebrow, titulo } = Astro.props;
+---
+
+<section class="page-head" data-hero aria-labelledby="page-title">
+  <div class="page-head__grid grid-bg" aria-hidden="true"></div>
+  <div class="container-page page-head__inner">
+    <Breadcrumbs migas={migas} />
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 id="page-title">{titulo}</h1>
+    {Astro.slots.has('default') && <p class="page-head__lead"><slot /></p>}
+  </div>
+</section>
+
+<style>
+  .page-head {
+    position: relative;
+    overflow: clip;
+    padding-top: clamp(7.5rem, 14vh, 10rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+  .page-head__grid { position: absolute; inset: 0; opacity: .6; pointer-events: none; }
+  .page-head__inner { position: relative; }
+  .page-head__inner :global(.migas) { margin-bottom: 2.5rem; }
+  h1 {
+    max-width: 18ch;
+    font-size: var(--step-7);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    animation: rise .6s var(--ease-out) both;
+  }
+  .page-head__lead {
+    max-width: 40rem;
+    margin-top: 1.5rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--muted);
+    animation: rise .6s .08s var(--ease-out) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+</style>

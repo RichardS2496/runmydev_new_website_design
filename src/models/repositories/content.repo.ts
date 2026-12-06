@@ -4,6 +4,7 @@ export type Servicio = CollectionEntry<'servicios'>;
 export type Grupo = CollectionEntry<'grupos'>;
 export type Proyecto = CollectionEntry<'proyectos'>;
 export type Testimonio = CollectionEntry<'testimonios'>;
+export type Post = CollectionEntry<'posts'>;
 
 /** Servicios ordenados según `orden`. Única puerta de acceso al contenido de servicios. */
 export async function getServicios(): Promise<Servicio[]> {
@@ -48,3 +49,15 @@ export async function getProyectosDeServicio(servicioId: string): Promise<Proyec
 export async function getTestimonios(): Promise<Testimonio[]> {
   return getCollection('testimonios');
 }
+
+/** Posts publicados, del más reciente al más antiguo. */
+export async function getPosts(): Promise<Post[]> {
+  const items = await getCollection('posts', (p) => !p.data.borrador);
+  return items.sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+}
+
+export const postHref = (p: Post) => `/blog/${p.id}/`;
+export const proyectoHref = (p: Proyecto) => `/portafolio/${p.id}/`;
+
+/** Minutos de lectura a 220 palabras por minuto. */
+export const minutosLectura = (texto = '') => Math.max(1, Math.round(texto.trim().split(/\s+/).length / 220));

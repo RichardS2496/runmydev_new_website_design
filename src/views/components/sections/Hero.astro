@@ -1,158 +1,225 @@
 ---
+/**
+ * Hero «sala de control»: titular a peso regular con tracking cerrado a la izquierda y,
+ * a la derecha, el producto como imagen: un panel de operaciones de un cliente tipo.
+ */
 import Button from '@views/components/ui/Button.astro';
 import { nav } from '@models/site';
-import { spark } from '@views/components/ui/spark';
+
+const feed = [
+  { t: '09:14', tipo: 'CHAT', txt: 'Chatbot responde sobre horarios y reserva cita' },
+  { t: '09:16', tipo: 'AUTO', txt: 'Presupuesto generado y enviado por email' },
+  { t: '09:21', tipo: 'CRM', txt: 'Lead nuevo guardado con origen «Google Ads»' },
+  { t: '09:30', tipo: 'WEB', txt: 'Copia de seguridad diaria completada' },
+  { t: '09:42', tipo: 'AUTO', txt: 'Factura emitida y conciliada' },
+];
+const barras = [32, 44, 38, 56, 48, 64, 58, 72, 66, 80, 74, 88];
+const servicios = ['Chatbots con IA', 'Agentes', 'Automatizaciones', 'Calculadoras de presupuesto', 'Desarrollo web', 'Diseño web', 'Apps', 'Mantenimiento'];
 ---
 
 <section class="hero" data-hero aria-labelledby="hero-title">
-  <div class="container-page hero__grid">
+  <div class="hero__grid-bg grid-bg" aria-hidden="true"></div>
+  <div class="container-page hero__inner">
     <div class="hero__copy">
-      <h1 id="hero-title" class="hero__title">
-        <span>Diseño y desarrollo web</span>
-        <span>que pone tu negocio</span>
-        <span>en marcha.</span>
-      </h1>
+      <p class="eyebrow"><span class="sr-only">Run My Dev:</span>IA · Automatización · Web</p>
+      <h1 id="hero-title" class="hero__title">IA y software que ponen tu negocio en marcha.</h1>
       <p class="hero__lead">
-        Webs, tiendas online, marcas, campañas y automatizaciones con IA para pymes y profesionales.
-        Un mismo equipo te acompaña de la primera idea al mantenimiento.
+        Chatbots, agentes y automatizaciones que atienden, presupuestan y facturan por ti. Y debajo, la web
+        o la app que lo sostiene, con mantenimiento cada mes. Un mismo equipo, de la idea al día a día.
       </p>
       <div class="hero__ctas">
         <Button href={nav.quote.href} size="lg" spark>{nav.quote.label}</Button>
-        <Button href="#proyectos" size="lg" variant="secondary">Ver proyectos</Button>
+        <Button href="#proyectos" size="lg" variant="secondary" arrow>Ver proyectos</Button>
       </div>
     </div>
 
-    <!-- Las chispas de la marca: la grande es de cristal y gira con el scroll -->
-    <div class="mark" aria-hidden="true" data-scroll-progress="0.7">
-      <svg width="0" height="0" class="mark__defs">
-        <defs>
-          <clipPath id="hero-spark" clipPathUnits="objectBoundingBox"><path d={spark(0.5, 0.5, 0.5)} /></clipPath>
-          <linearGradient id="hero-rim" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#fff" stop-opacity=".95" />
-            <stop offset=".5" stop-color="#fff" stop-opacity="0" />
-            <stop offset="1" stop-color="#0095FF" stop-opacity=".6" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <div class="mark__glow"></div>
-      <svg class="mark__blue" viewBox="0 0 100 100"><path d={spark(50, 50, 50)} /></svg>
-      <svg class="mark__soft" viewBox="0 0 100 100"><path d={spark(50, 50, 50)} /></svg>
-      <div class="mark__glassbox">
-        <div class="mark__glass"></div>
-        <svg class="mark__rim" viewBox="0 0 100 100" fill="none"><path d={spark(50, 50, 49.6)} stroke="url(#hero-rim)" stroke-width="1" vector-effect="non-scaling-stroke" /></svg>
+    <figure class="panel" aria-labelledby="panel-cap">
+      <div class="panel__chrome" aria-hidden="true">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="mono">runmydev / operaciones</span>
+        <span class="mono panel__live"><span class="pulse"></span>En marcha</span>
       </div>
-    </div>
+      <div class="panel__body" aria-hidden="true">
+        <div class="tile">
+          <span class="mono tile__label">Conversaciones</span>
+          <span class="tile__value">128</span>
+          <span class="mono tile__delta">Atendidas hoy</span>
+        </div>
+        <div class="tile">
+          <span class="mono tile__label">Tareas automáticas</span>
+          <span class="tile__value">342</span>
+          <span class="mono tile__delta">Esta semana</span>
+        </div>
+        <div class="tile">
+          <span class="mono tile__label">Disponibilidad web</span>
+          <span class="tile__value">99,9<small>%</small></span>
+          <span class="mono tile__delta">Últimos 30 días</span>
+        </div>
+        <div class="chart">
+          <span class="mono tile__label">Solicitudes gestionadas</span>
+          <ul class="bars">
+            {barras.map((h, i) => <li style={`--h:${h}%;--k:${i}`}></li>)}
+          </ul>
+        </div>
+        <ol class="feed">
+          {feed.map((f, i) => (
+            <li style={`--k:${i}`}>
+              <span class="mono feed__t">{f.t}</span>
+              <span class:list={['mono feed__tag', `feed__tag--${f.tipo.toLowerCase()}`]}>{f.tipo}</span>
+              <span class="feed__txt">{f.txt}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <figcaption id="panel-cap" class="mono panel__cap">Panel ilustrativo de un cliente tipo</figcaption>
+    </figure>
+  </div>
+
+  <div class="ticker" aria-label="Servicios">
+    <ul class="ticker__track">
+      {[...servicios, ...servicios].map((s, i) => <li aria-hidden={i >= servicios.length ? 'true' : undefined}>{s}</li>)}
+    </ul>
   </div>
 </section>
 
 <style>
   .hero {
     position: relative;
-    padding-top: clamp(8rem, 16vh, 11rem);
-    padding-bottom: clamp(3rem, 8vh, 6rem);
+    padding-top: clamp(7.5rem, 15vh, 10rem);
     overflow: clip;
   }
-  .hero__grid {
-    display: grid;
-    gap: 3rem;
-    align-items: center;
-  }
+  .hero__grid-bg { position: absolute; inset: 0 0 20%; pointer-events: none; opacity: .7; }
+  .hero__inner { position: relative; display: grid; gap: 3.5rem; align-items: center; }
 
   .hero__title {
+    max-width: 14ch;
     font-size: var(--step-7);
-    line-height: 1.02;
+    font-weight: 500;
+    line-height: 1.04;
     letter-spacing: -0.035em;
-    font-weight: 680;
-    font-variation-settings: "SHRP" 64;
+    animation: fade .6s var(--ease-out) both;
   }
-  .hero__title span {
-    display: block;
-    animation: ignite 1.2s var(--ease-out) both;
-  }
-  .hero__title span:nth-child(2) { animation-delay: .12s; }
-  .hero__title span:nth-child(3) { animation-delay: .24s; color: var(--run-ink); }
-
-  /* El titular «arranca»: de fino y redondeado a firme y afilado */
-  @keyframes ignite {
-    from {
-      opacity: 0;
-      font-weight: 220;
-      font-variation-settings: "SHRP" 0;
-      transform: translateY(.18em);
-    }
-    35% { opacity: 1; }
-  }
-
   .hero__lead {
-    max-width: 34rem;
-    margin-top: 1.6rem;
+    max-width: 36rem;
+    margin-top: 1.75rem;
     font-size: var(--step-1);
     line-height: 1.5;
     color: var(--muted);
-    animation: fade .9s .45s var(--ease-out) both;
+    animation: fade .6s .1s var(--ease-out) both;
   }
   .hero__ctas {
     display: flex;
     flex-wrap: wrap;
     gap: .75rem;
-    margin-top: 2.2rem;
-    animation: fade .9s .55s var(--ease-out) both;
+    margin-top: 2.25rem;
+    animation: fade .6s .18s var(--ease-out) both;
   }
-  @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
 
-  /* ---------- Símbolo: chispas ---------- */
-  .mark {
+  /* ---------- Panel ---------- */
+  .panel {
+    margin: 0;
+    border-radius: var(--r-cell);
+    background: rgb(5 7 15 / .92);
+    box-shadow: var(--shadow-float), 0 0 80px -20px var(--halo);
+    overflow: hidden;
+    animation: frame-in .8s .2s var(--ease-out) both;
+  }
+  :global(:root[data-theme="light"]) .panel { background: var(--surface); }
+  @keyframes frame-in { from { opacity: 0; transform: translateY(16px); } }
+
+  .panel__chrome {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+  .panel__live { display: inline-flex; align-items: center; gap: .5rem; margin-left: auto; color: var(--ok); }
+
+  .panel__body { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tile, .chart { display: grid; gap: .6rem; padding: 1.1rem 1.15rem; border-bottom: 1px solid var(--line); }
+  .tile + .tile { border-left: 1px solid var(--line); }
+  .tile__label { color: var(--faint); font-size: .625rem; }
+  .tile__value { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1; letter-spacing: -0.04em; }
+  .tile__value small { font-size: .55em; color: var(--muted); margin-left: .1em; }
+  .tile__delta { color: var(--ok); font-size: .625rem; }
+
+  .chart { grid-column: 1 / -1; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 5.5rem; margin: 0; padding: 0; list-style: none; }
+  .bars li {
+    flex: 1;
+    height: var(--h);
+    background: linear-gradient(to top, color-mix(in oklab, var(--run) 30%, transparent), var(--run));
+    transform-origin: bottom;
+    animation: grow .7s calc(.4s + var(--k) * 40ms) var(--ease-out) both;
+  }
+  .bars li:last-child { background: var(--ok); }
+  @keyframes grow { from { transform: scaleY(0); } }
+
+  .feed { grid-column: 1 / -1; display: grid; margin: 0; padding: .5rem 0; list-style: none; }
+  .feed li {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: .75rem;
+    padding: .5rem 1.15rem;
+    font-size: .8125rem;
+    animation: fade .4s calc(.9s + var(--k) * 120ms) var(--ease-out) both;
+  }
+  .feed__t { color: var(--faint); font-size: .625rem; }
+  .feed__tag { min-width: 3.4rem; padding: .2rem .35rem; border-radius: 6px; background: var(--frost); text-align: center; font-size: .5625rem; box-shadow: 0 0 0 1px var(--line-strong) inset; color: var(--muted); }
+  .feed__tag--chat { color: var(--run-ink); box-shadow: 0 0 0 1px color-mix(in oklab, var(--run) 45%, transparent) inset; }
+  .feed__tag--auto { color: var(--ok); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ok) 45%, transparent) inset; }
+  .feed__txt { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--graphite); }
+
+  .panel__cap { padding: .6rem 1rem; border-top: 1px solid var(--line); color: var(--faint); font-size: .5625rem; }
+
+  /* ---------- Cinta de servicios ---------- */
+  .ticker {
     position: relative;
-    width: min(78%, 26rem);
-    aspect-ratio: 1;
-    justify-self: center;
-    animation: pop 1.1s .25s var(--ease-out) both;
+    margin-top: clamp(4rem, 9vw, 6.5rem);
+    border-block: 1px solid var(--line);
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   }
-  @keyframes pop { from { opacity: 0; transform: scale(.85) rotate(-12deg); } }
-  .mark__defs { position: absolute; }
-  .mark__glow {
-    position: absolute;
-    inset: 25% 25% 15% 10%;
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--run) 75%, transparent), transparent);
-    filter: blur(30px);
-    opacity: .5;
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: marquee 40s linear infinite;
   }
-  .mark__blue, .mark__soft { position: absolute; overflow: visible; }
-  .mark__blue { left: 50%; top: 4%; width: 42%; fill: var(--run); }
-  .mark__soft { left: 84%; top: 60%; width: 13%; fill: var(--run-soft); }
-  .mark__glassbox { position: absolute; left: 0; top: 16%; width: 80%; aspect-ratio: 1; }
-  .mark__glass, .mark__rim { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .mark__glass {
-    clip-path: url(#hero-spark);
-    background: linear-gradient(150deg, rgb(255 255 255 / .55), color-mix(in oklab, var(--run) 18%, transparent) 70%);
-    -webkit-backdrop-filter: blur(14px) saturate(1.8);
-    backdrop-filter: blur(14px) saturate(1.8);
+  .ticker__track li {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1.15rem 0 1.15rem 2.5rem;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
   }
-  :global(:root[data-theme-effective="dark"]) .mark__glass {
-    background: linear-gradient(150deg, rgb(255 255 255 / .16), color-mix(in oklab, var(--run) 22%, transparent) 70%);
-  }
-
-  /* Scroll: la chispa de cristal da un cuarto de vuelta y la azul se acerca */
-  .mark__glassbox { transform: rotate(calc(var(--progress, 0) * 90deg)); }
-  .mark__blue { transform: translate(calc(var(--progress, 0) * -14%), calc(var(--progress, 0) * 16%)) scale(calc(1 - var(--progress, 0) * .15)); }
-  @supports (animation-timeline: scroll()) {
-    .mark__glassbox { animation: spin linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
-    .mark__blue { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
-  }
-  @keyframes spin { from { transform: rotate(0); } to { transform: rotate(90deg); } }
-  @keyframes drift { from { transform: none; } to { transform: translate(-14%, 16%) scale(.85); } }
+  .ticker__track li::after { content: "✦"; color: var(--run-soft); font-size: .7rem; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .mark, .mark__glassbox, .mark__blue { animation: none; transform: none; }
+    .ticker__track { animation: none; }
+  }
+
+  @media (max-width: 34rem) {
+    .panel__body { grid-template-columns: 1fr 1fr; }
+    .tile:nth-child(3) { display: none; }
   }
 
   @media (min-width: 64rem) {
-    .hero { min-height: min(92svh, 52rem); display: grid; align-items: center; padding-bottom: 0; }
-    .hero__grid { grid-template-columns: 1.7fr 1fr; gap: 2rem; }
-    .hero__title span { white-space: nowrap; }
-    .mark { width: 100%; justify-self: end; }
-  }
-  @media (max-width: 63.99rem) {
-    .mark { width: min(62%, 18rem); }
+    .hero__inner { grid-template-columns: 1fr 1.15fr; gap: 4rem; }
   }
 </style>

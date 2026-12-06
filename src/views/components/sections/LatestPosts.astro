@@ -1,0 +1,53 @@
+---
+/** Últimos artículos del blog en la home: tres filas tipo registro. */
+import { fechaCorta, type TarjetaPost } from '@controllers/blog.controller';
+
+interface Props {
+  posts: TarjetaPost[];
+}
+const { posts } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <section class="section" aria-labelledby="blog-title">
+    <div class="container-page">
+      <header class="head">
+        <div class="section-head">
+          <p class="eyebrow">03 · Blog</p>
+          <h2 id="blog-title">Ideas para poner tu negocio en piloto automático.</h2>
+        </div>
+        <a href="/blog/" class="all">Ver todos los artículos <span aria-hidden="true">→</span></a>
+      </header>
+      <ul class="posts">
+        {posts.map((p, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <a href={p.href} class="post">
+              <span class="mono post__meta"><span class="post__cat">{p.categoria}</span>{fechaCorta(p.fecha)}</span>
+              <span class="post__title">{p.titulo}</span>
+              <span class="post__desc">{p.descripcion}</span>
+              <span class="mono post__min">{p.minutos} min de lectura <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .head .section-head { margin-bottom: 0; }
+  .all { display: inline-flex; align-items: center; gap: .5rem; height: 2.375rem; padding: 0 .95rem; border-radius: var(--r-pill); box-shadow: 0 0 0 1px var(--line-strong) inset; font-size: .875rem; transition: background-color .15s var(--ease-out); }
+  .all:hover { background: var(--surface-2); }
+
+  .posts { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; border-radius: var(--r-cell); overflow: hidden; background: var(--line); box-shadow: 0 0 0 1px var(--line); }
+  @media (min-width: 56rem) { .posts { grid-template-columns: repeat(3, 1fr); } }
+  .post { display: flex; flex-direction: column; gap: .85rem; height: 100%; padding: 1.5rem; background: var(--mist); transition: background-color .15s var(--ease-out); }
+  .post:hover { background: var(--surface); }
+  .post__meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--faint); }
+  .post__cat { color: var(--run-ink); }
+  .post__title { margin-top: 1.5rem; font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1.15; }
+  .post__desc { flex: 1; color: var(--muted); line-height: 1.5; }
+  .post__min { color: var(--muted); }
+  .post:hover .post__min { color: var(--graphite); }
+</style>

@@ -19,6 +19,7 @@ const ancho = (i: number) => i === 0 || i === 3;
 <section class="section" id="proyectos" aria-labelledby="proyectos-title">
   <div class="container-page">
     <header class="section-head">
+      <p class="eyebrow">02 · Portafolio</p>
       <h2 id="proyectos-title">Proyectos que ya están en marcha</h2>
       <p>Webs que hemos diseñado y desarrollado para empresas de sectores muy distintos.</p>
     </header>
@@ -38,8 +39,8 @@ const ancho = (i: number) => i === 0 || i === 3;
             </div>
             <div class="work__meta">
               <div>
+                <p class="mono work__idx">{String(i + 1).padStart(2, '0')} / {p.data.sector}</p>
                 <h3>{p.data.nombre}</h3>
-                <p>{p.data.sector}</p>
               </div>
               <ul class="tags">
                 {p.data.servicios.map((s) => <li>{nombreServicio[s] ?? s}</li>)}
@@ -78,8 +79,9 @@ const ancho = (i: number) => i === 0 || i === 3;
     border-radius: var(--r-cell);
     background: var(--surface);
     box-shadow: var(--shadow-cell);
+    transition: box-shadow .15s var(--ease-out);
   }
-  .work--wide { border-radius: var(--r-stage); }
+  .work:hover { box-shadow: 0 0 0 1px var(--line-strong) inset; }
 
   .work__link { display: flex; flex-direction: column; height: 100%; padding: .6rem; }
 
@@ -89,10 +91,10 @@ const ancho = (i: number) => i === 0 || i === 3;
     flex: 1;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: calc(var(--r-cell) - .45rem);
+    border-radius: 6px;
     background: var(--surface-2);
+    box-shadow: 0 0 0 1px var(--line);
   }
-  .work--wide .work__img { border-radius: calc(var(--r-stage) - .45rem); }
   .work__img :global(img) {
     position: absolute;
     inset: 0;
@@ -113,15 +115,18 @@ const ancho = (i: number) => i === 0 || i === 3;
     padding: .95rem .7rem .5rem;
   }
   .work__meta h3 { font-size: var(--step-1); }
-  .work__meta p { color: var(--muted); font-size: var(--step--1); margin-top: .15rem; }
+  .work__idx { margin-bottom: .45rem; color: var(--faint); }
   .work__link:hover h3 { color: var(--run-ink); }
 
   .tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
   .tags li {
-    padding: .25rem .6rem;
-    border-radius: var(--r-pill);
-    box-shadow: 0 0 0 1px var(--line) inset;
-    font-size: .75rem;
+    padding: .25rem .45rem;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px var(--line-strong) inset;
+    font-family: var(--font-mono);
+    font-size: .625rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
     color: var(--muted);
   }
 
@@ -131,11 +136,9 @@ const ancho = (i: number) => i === 0 || i === 3;
     flex-direction: column;
     gap: 1rem;
     padding: 1.75rem;
-    background:
-      radial-gradient(80% 140% at 100% 0%, color-mix(in oklab, var(--run) 20%, transparent), transparent 60%),
-      var(--surface);
+    background: var(--surface);
   }
-  .work--cta :global(.work__spark) { flex: none; width: 2.4rem; height: 2.4rem; color: var(--run); }
+  .work--cta :global(.work__spark) { flex: none; width: 1.8rem; height: 1.8rem; color: var(--run); }
   .work--cta h3 { font-size: var(--step-3); }
   .work--cta p { margin-top: .3rem; color: var(--muted); max-width: 40ch; }
   .work__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
