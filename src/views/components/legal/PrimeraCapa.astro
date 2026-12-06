@@ -1,0 +1,23 @@
+---
+/** Información básica de protección de datos (primera capa, art. 13 RGPD y art. 11 LOPDGDD) bajo cada formulario. */
+import { responsable } from '@models/legal';
+
+interface Props {
+  finalidad: string;
+  legitimacion: string;
+  conservacion?: string;
+}
+const { finalidad, legitimacion, conservacion } = Astro.props;
+---
+
+<p class="legal">
+  <strong>Responsable:</strong> {responsable()}. <strong>Finalidad:</strong> {finalidad}
+  <strong>Legitimación:</strong> {legitimacion}
+  {conservacion && <Fragment><strong>Conservación:</strong> {conservacion} </Fragment>}
+  <strong>Destinatarios:</strong> proveedores tecnológicos con contrato de encargo (alojamiento y envío de email); no se ceden datos a terceros.
+  <strong>Derechos:</strong> acceso, rectificación, supresión y otros, como se explica en la <a href="/privacidad/" class="link">política de privacidad</a>.
+</p>
+
+<style>
+  .legal { font-size: .6875rem; line-height: 1.5; color: var(--faint); }
+</style>

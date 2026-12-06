@@ -1,0 +1,788 @@
+{
+  "config": {
+    "iva": 0.21,
+    "margenRango": 0.15,
+    "margenRangoAMedida": 0.4,
+    "redondeo": 10,
+    "textoLegal": "Precio orientativo y no vinculante, calculado con la información facilitada. El presupuesto definitivo se confirma por escrito tras revisar tu proyecto."
+  },
+  "grupos": [
+    {
+      "id": "ia",
+      "nombre": "Inteligencia artificial y automatización"
+    },
+    {
+      "id": "soluciones",
+      "nombre": "Soluciones para tu sector"
+    },
+    {
+      "id": "webs",
+      "nombre": "Webs y aplicaciones"
+    },
+    {
+      "id": "otros",
+      "nombre": "Otros servicios"
+    }
+  ],
+  "productos": [
+    {
+      "id": "chatbot-ia",
+      "grupo": "ia",
+      "nombre": "Chatbot con IA",
+      "descripcion": "Un asistente que responde a tus clientes las 24 horas con la información de tu negocio.",
+      "precioBase": 900,
+      "plazoSemanas": [
+        2,
+        4
+      ],
+      "planRecomendado": "pro",
+      "activo": true,
+      "orden": 1,
+      "preguntas": [
+        {
+          "id": "canales",
+          "texto": "¿Dónde quieres que atienda?",
+          "ayuda": "La web va incluida.",
+          "tipo": "multiple",
+          "opciones": [
+            {
+              "id": "whatsapp",
+              "texto": "WhatsApp Business",
+              "precio": 400,
+              "semanasExtra": 1
+            },
+            {
+              "id": "instagram",
+              "texto": "Instagram y Facebook",
+              "precio": 250
+            },
+            {
+              "id": "email",
+              "texto": "Respuestas por email",
+              "precio": 200
+            }
+          ]
+        },
+        {
+          "id": "conocimiento",
+          "texto": "¿De dónde saca las respuestas?",
+          "tipo": "unica",
+          "opciones": [
+            {
+              "id": "web",
+              "texto": "De tu web y unas preguntas frecuentes",
+              "precio": 0
+            },
+            {
+              "id": "documentos",
+              "texto": "También de documentos, catálogos o PDF",
+              "precio": 300
+            },
+            {
+              "id": "sistemas",
+              "texto": "Consulta datos en vivo (stock, pedidos, citas)",
+              "precio": 1500,
+              "semanasExtra": 2
+            }
+          ]
+        },
+        {
+          "id": "acciones",
+          "texto": "Además de responder, ¿qué debe hacer?",
+          "tipo": "multiple",
+          "opciones": [
+            {
+              "id": "leads",
+              "texto": "Recoger contactos y avisarte",
+              "precio": 150
+            },
+            {
+              "id": "citas",
+              "texto": "Reservar citas en tu agenda",
+              "precio": 400,
+              "semanasExtra": 1
+            },
+            {
+              "id": "crm",
+              "texto": "Guardar los contactos en tu CRM",
+              "precio": 350
+            }
+          ]
+        },
+        {
+          "id": "idiomas",
+          "texto": "Idiomas",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 1,
+            "max": 6,
+            "incluidas": 1,
+            "precioUnidad": 150,
+            "unidad": "idiomas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "automatizacion",
+      "grupo": "ia",
+      "nombre": "Automatización de tareas",
+      "descripcion": "Conectamos tus herramientas para que el trabajo repetitivo se haga solo.",
+      "precioBase": 750,
+      "plazoSemanas": [
+        1,
+        3
+      ],
+      "planRecomendado": "pro",
+      "activo": true,
+      "orden": 2,
+      "preguntas": [
+        {
+          "id": "procesos",
+          "texto": "¿Cuántos procesos quieres automatizar?",
+          "ayuda": "Un proceso es, por ejemplo: «cuando llega un pedido, crear la factura y avisar al cliente».",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 1,
+            "max": 10,
+            "incluidas": 1,
+            "precioUnidad": 350,
+            "unidad": "procesos"
+          }
+        },
+        {
+          "id": "herramientas",
+          "texto": "¿Con qué herramientas trabaja?",
+          "tipo": "multiple",
+          "opciones": [
+            {
+              "id": "email",
+              "texto": "Email y calendario",
+              "precio": 0
+            },
+            {
+              "id": "hojas",
+              "texto": "Hojas de cálculo",
+              "precio": 0
+            },
+            {
+              "id": "crm",
+              "texto": "CRM o ERP",
+              "precio": 300
+            },
+            {
+              "id": "facturacion",
+              "texto": "Facturación o contabilidad",
+              "precio": 300
+            },
+            {
+              "id": "tienda",
+              "texto": "Tienda online",
+              "precio": 250
+            }
+          ]
+        },
+        {
+          "id": "ia",
+          "texto": "¿Necesita IA para leer o redactar? (emails, documentos, clasificar mensajes…)",
+          "tipo": "si_no",
+          "precio": 400,
+          "semanasExtra": 1
+        }
+      ]
+    },
+    {
+      "id": "calculadora-presupuesto",
+      "grupo": "ia",
+      "nombre": "Calculadora de presupuesto",
+      "descripcion": "Tus clientes ven su precio al momento y tú recibes contactos ya cualificados.",
+      "precioBase": 1200,
+      "plazoSemanas": [
+        2,
+        3
+      ],
+      "planRecomendado": "pro",
+      "activo": true,
+      "orden": 3,
+      "preguntas": [
+        {
+          "id": "complejidad",
+          "texto": "¿Cómo de complejo es tu precio?",
+          "tipo": "unica",
+          "opciones": [
+            {
+              "id": "sencilla",
+              "texto": "Sencillo: pocas opciones y precios fijos",
+              "precio": 0
+            },
+            {
+              "id": "media",
+              "texto": "Medio: varias opciones que se combinan",
+              "precio": 400
+            },
+            {
+              "id": "compleja",
+              "texto": "Complejo: fórmulas, medidas o tarifas por zona",
+              "precio": 900,
+              "semanasExtra": 1
+            }
+          ]
+        },
+        {
+          "id": "panel",
+          "texto": "Panel para cambiar los precios tú mismo",
+          "tipo": "si_no",
+          "precio": 600,
+          "semanasExtra": 1
+        },
+        {
+          "id": "pdf",
+          "texto": "Presupuesto en PDF con tu marca",
+          "tipo": "si_no",
+          "precio": 250
+        },
+        {
+          "id": "crm",
+          "texto": "Enviar los contactos a tu CRM",
+          "tipo": "si_no",
+          "precio": 300
+        }
+      ]
+    },
+    {
+      "id": "desarrollo-ia",
+      "grupo": "ia",
+      "nombre": "Desarrollo con IA a medida",
+      "descripcion": "Agentes y aplicaciones con IA hechos para un problema concreto de tu empresa.",
+      "precioBase": 3000,
+      "plazoSemanas": [
+        4,
+        8
+      ],
+      "planRecomendado": "crecimiento",
+      "aMedida": true,
+      "activo": true,
+      "orden": 4,
+      "preguntas": [
+        {
+          "id": "alcance",
+          "texto": "¿En qué punto estás?",
+          "tipo": "unica",
+          "opciones": [
+            {
+              "id": "prototipo",
+              "texto": "Quiero probar la idea (prototipo)",
+              "precio": 0
+            },
+            {
+              "id": "produccion",
+              "texto": "Lo quiero en uso real con mi equipo",
+              "precio": 2000,
+              "semanasExtra": 3
+            },
+            {
+              "id": "agente",
+              "texto": "Un agente que trabaje con mis sistemas",
+              "precio": 4000,
+              "semanasExtra": 5
+            }
+          ]
+        },
+        {
+          "id": "integraciones",
+          "texto": "Sistemas a los que conectarse",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 0,
+            "max": 8,
+            "incluidas": 0,
+            "precioUnidad": 500,
+            "unidad": "sistemas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "carta-digital",
+      "grupo": "soluciones",
+      "nombre": "Carta digital con QR",
+      "descripcion": "Para restaurantes y bares: carta con diseño único, QR, alérgenos y fácil de actualizar.",
+      "precioBase": 320,
+      "plazoSemanas": [
+        1,
+        2
+      ],
+      "planRecomendado": "esencial",
+      "activo": true,
+      "orden": 5,
+      "preguntas": [
+        {
+          "id": "idiomas",
+          "texto": "Idiomas de la carta",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 1,
+            "max": 6,
+            "incluidas": 1,
+            "precioUnidad": 80,
+            "unidad": "idiomas"
+          }
+        },
+        {
+          "id": "pedidos",
+          "texto": "Pedidos desde la mesa",
+          "tipo": "si_no",
+          "precio": 600,
+          "semanasExtra": 1
+        },
+        {
+          "id": "locales",
+          "texto": "Varios locales con cartas distintas",
+          "tipo": "si_no",
+          "precio": 200
+        }
+      ]
+    },
+    {
+      "id": "reservas",
+      "grupo": "soluciones",
+      "nombre": "Sistema de reservas online",
+      "descripcion": "Para restaurantes, clínicas, barberías y centros de estética: tus clientes reservan solos.",
+      "precioBase": 900,
+      "plazoSemanas": [
+        2,
+        4
+      ],
+      "planRecomendado": "pro",
+      "activo": true,
+      "orden": 6,
+      "preguntas": [
+        {
+          "id": "profesionales",
+          "texto": "Profesionales o mesas con agenda propia",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 1,
+            "max": 30,
+            "incluidas": 2,
+            "precioUnidad": 50,
+            "unidad": "agendas"
+          }
+        },
+        {
+          "id": "recordatorios",
+          "texto": "Recordatorios de la cita",
+          "tipo": "unica",
+          "opciones": [
+            {
+              "id": "email",
+              "texto": "Por email",
+              "precio": 0
+            },
+            {
+              "id": "whatsapp",
+              "texto": "Por WhatsApp o SMS",
+              "precio": 250
+            }
+          ]
+        },
+        {
+          "id": "senal",
+          "texto": "Cobrar una señal al reservar",
+          "tipo": "si_no",
+          "precio": 350
+        },
+        {
+          "id": "calendario",
+          "texto": "Sincronizar con Google Calendar u Outlook",
+          "tipo": "si_no",
+          "precio": 200
+        }
+      ]
+    },
+    {
+      "id": "landing-page",
+      "grupo": "webs",
+      "nombre": "Landing page",
+      "descripcion": "Una sola página pensada para vender un producto o captar contactos de una campaña.",
+      "precioBase": 790,
+      "plazoSemanas": [
+        1,
+        2
+      ],
+      "planRecomendado": "esencial",
+      "activo": true,
+      "orden": 7,
+      "preguntas": [
+        {
+          "id": "copy",
+          "texto": "Textos de venta escritos por nosotros (copywriting)",
+          "tipo": "si_no",
+          "precio": 200
+        },
+        {
+          "id": "integracion",
+          "texto": "Conectar el formulario con tu CRM o email marketing",
+          "tipo": "si_no",
+          "precio": 150
+        },
+        {
+          "id": "ab",
+          "texto": "Dos versiones para test A/B",
+          "tipo": "si_no",
+          "precio": 250
+        },
+        {
+          "id": "idiomas",
+          "texto": "Idiomas",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 1,
+            "max": 5,
+            "incluidas": 1,
+            "precioUnidad": 150,
+            "unidad": "idiomas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "web-corporativa",
+      "grupo": "webs",
+      "nombre": "Web corporativa",
+      "descripcion": "Una web rápida y a medida que explica lo que haces y consigue contactos.",
+      "precioBase": 1800,
+      "plazoSemanas": [
+        3,
+        5
+      ],
+      "planRecomendado": "esencial",
+      "activo": true,
+      "orden": 8,
+      "preguntas": [
+        {
+          "id": "paginas",
+          "texto": "Número de páginas",
+          "ayuda": "Inicio, servicios, sobre nosotros, contacto… Incluye 5.",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 1,
+            "max": 40,
+            "incluidas": 5,
+            "precioUnidad": 150,
+            "unidad": "páginas",
+            "porDefecto": 5
+          }
+        },
+        {
+          "id": "idiomas",
+          "texto": "Idiomas",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 1,
+            "max": 5,
+            "incluidas": 1,
+            "precioUnidad": 300,
+            "unidad": "idiomas"
+          }
+        },
+        {
+          "id": "blog",
+          "texto": "Blog o noticias",
+          "tipo": "si_no",
+          "precio": 250
+        },
+        {
+          "id": "editable",
+          "texto": "Panel para editar los textos tú mismo",
+          "tipo": "si_no",
+          "precio": 400,
+          "semanasExtra": 1
+        }
+      ]
+    },
+    {
+      "id": "tienda-online",
+      "grupo": "webs",
+      "nombre": "Tienda online",
+      "descripcion": "Vende por internet con pagos seguros, envíos y gestión de pedidos.",
+      "precioBase": 2800,
+      "plazoSemanas": [
+        4,
+        7
+      ],
+      "planRecomendado": "pro",
+      "activo": true,
+      "orden": 9,
+      "preguntas": [
+        {
+          "id": "catalogo",
+          "texto": "¿Cuántos productos vas a vender?",
+          "tipo": "unica",
+          "opciones": [
+            {
+              "id": "pequeno",
+              "texto": "Menos de 50",
+              "precio": 0
+            },
+            {
+              "id": "medio",
+              "texto": "Entre 50 y 500",
+              "precio": 600
+            },
+            {
+              "id": "grande",
+              "texto": "Más de 500",
+              "precio": 1500,
+              "semanasExtra": 1
+            }
+          ]
+        },
+        {
+          "id": "categorias",
+          "texto": "Categorías de productos",
+          "ayuda": "Incluye 5.",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 1,
+            "max": 60,
+            "incluidas": 5,
+            "precioUnidad": 40,
+            "unidad": "categorías",
+            "porDefecto": 5
+          }
+        },
+        {
+          "id": "carga",
+          "texto": "¿Quién carga los productos?",
+          "tipo": "unica",
+          "opciones": [
+            {
+              "id": "cliente",
+              "texto": "Los cargo yo (te enseñamos a hacerlo)",
+              "precio": 0
+            },
+            {
+              "id": "nosotros",
+              "texto": "Vosotros, hasta 100 productos",
+              "precio": 300
+            },
+            {
+              "id": "importacion",
+              "texto": "Vosotros, importando un catálogo grande (Excel o CSV)",
+              "precio": 600,
+              "semanasExtra": 1
+            }
+          ]
+        },
+        {
+          "id": "variantes",
+          "texto": "Productos con tallas, colores u otras variantes",
+          "tipo": "si_no",
+          "precio": 300
+        },
+        {
+          "id": "erp",
+          "texto": "Conectar con tu programa de stock o facturación",
+          "tipo": "si_no",
+          "precio": 800,
+          "semanasExtra": 1
+        },
+        {
+          "id": "idiomas",
+          "texto": "Idiomas",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 1,
+            "max": 5,
+            "incluidas": 1,
+            "precioUnidad": 400,
+            "unidad": "idiomas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-a-medida",
+      "grupo": "webs",
+      "nombre": "App o panel a medida",
+      "descripcion": "Paneles de gestión, áreas de cliente o apps para tu equipo, hechos a medida.",
+      "precioBase": 5000,
+      "plazoSemanas": [
+        6,
+        10
+      ],
+      "planRecomendado": "crecimiento",
+      "aMedida": true,
+      "activo": true,
+      "orden": 10,
+      "preguntas": [
+        {
+          "id": "tipo",
+          "texto": "¿Qué necesitas?",
+          "tipo": "unica",
+          "opciones": [
+            {
+              "id": "panel",
+              "texto": "Panel de gestión interno",
+              "precio": 0
+            },
+            {
+              "id": "clientes",
+              "texto": "Área de clientes en la web",
+              "precio": 1500,
+              "semanasExtra": 2
+            },
+            {
+              "id": "movil",
+              "texto": "App móvil (iOS y Android)",
+              "precio": 5000,
+              "semanasExtra": 6
+            }
+          ]
+        },
+        {
+          "id": "roles",
+          "texto": "Varios tipos de usuario con permisos distintos",
+          "tipo": "si_no",
+          "precio": 800
+        },
+        {
+          "id": "integraciones",
+          "texto": "Sistemas a los que conectarse",
+          "tipo": "cantidad",
+          "cantidad": {
+            "min": 0,
+            "max": 8,
+            "incluidas": 0,
+            "precioUnidad": 500,
+            "unidad": "sistemas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "identidad-marca",
+      "grupo": "otros",
+      "nombre": "Identidad de marca",
+      "descripcion": "Logotipo, colores y tipografías para que tu marca se reconozca.",
+      "precioBase": 450,
+      "plazoSemanas": [
+        2,
+        3
+      ],
+      "planRecomendado": null,
+      "activo": true,
+      "orden": 11,
+      "preguntas": [
+        {
+          "id": "paquete",
+          "texto": "¿Qué incluye?",
+          "tipo": "unica",
+          "opciones": [
+            {
+              "id": "logo",
+              "texto": "Logotipo y colores",
+              "precio": 0
+            },
+            {
+              "id": "manual",
+              "texto": "Logotipo y manual de marca",
+              "precio": 400,
+              "semanasExtra": 1
+            },
+            {
+              "id": "completa",
+              "texto": "Identidad completa (manual, papelería y redes)",
+              "precio": 950,
+              "semanasExtra": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "seo",
+      "texto": "SEO inicial",
+      "descripcion": "Palabras clave, títulos y alta en Google.",
+      "precio": 300
+    },
+    {
+      "id": "textos",
+      "texto": "Redacción de textos",
+      "descripcion": "Escribimos los textos por ti.",
+      "precio": 250
+    },
+    {
+      "id": "imagenes",
+      "texto": "Imágenes y fotos de banco",
+      "descripcion": "Selección y edición de imágenes con licencia.",
+      "precio": 150
+    },
+    {
+      "id": "migracion",
+      "texto": "Migración desde tu web actual",
+      "descripcion": "Pasamos contenidos y redirecciones sin perder posicionamiento.",
+      "precio": 300,
+      "semanasExtra": 1
+    },
+    {
+      "id": "formacion",
+      "texto": "Formación para tu equipo",
+      "descripcion": "Una sesión para que lo gestionéis sin depender de nadie.",
+      "precio": 150
+    }
+  ],
+  "planes": [
+    {
+      "id": "esencial",
+      "nombre": "Esencial",
+      "cuotaMensual": 39,
+      "resumen": "Para webs sencillas: segura, actualizada y con copias.",
+      "incluye": [
+        "Actualizaciones y seguridad",
+        "Copias de seguridad semanales",
+        "Vigilancia de caídas",
+        "SSL y dominio vigilados"
+      ]
+    },
+    {
+      "id": "pro",
+      "nombre": "Pro",
+      "cuotaMensual": 79,
+      "resumen": "Para reservas, tiendas y chatbots: copias diarias, cambios y uso de IA incluidos.",
+      "incluye": [
+        "Todo lo de Esencial",
+        "Copias diarias",
+        "Aviso inmediato de caídas",
+        "Horas de cambios cada mes",
+        "Informe mensual",
+        "Uso del chatbot incluido (con tope)"
+      ]
+    },
+    {
+      "id": "crecimiento",
+      "nombre": "Crecimiento",
+      "cuotaMensual": 149,
+      "resumen": "Para mejorar cada mes: SEO, rendimiento y ajustes de la IA.",
+      "incluye": [
+        "Todo lo de Pro",
+        "Restauración de copias probada",
+        "SEO técnico mensual",
+        "Ajuste mensual de la IA",
+        "Respuesta prioritaria"
+      ]
+    }
+  ],
+  "alias": {
+    "chatbots-con-ia": "chatbot-ia",
+    "automatizaciones": "automatizacion",
+    "calculadoras-de-presupuesto": "calculadora-presupuesto",
+    "desarrollo-con-ia": "desarrollo-ia",
+    "desarrollo-web": "web-corporativa",
+    "diseno-web": "web-corporativa",
+    "identidad-de-marca": "identidad-marca"
+  }
+}

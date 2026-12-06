@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "resenas:actualizar": "node scripts/resenas-trustpilot.mjs"
+    "resenas:actualizar": "node scripts/resenas-trustpilot.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.7.0",

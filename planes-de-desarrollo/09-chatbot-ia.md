@@ -1,6 +1,12 @@
 # Fase K · Chatbot con IA
 
-**Estado:** ⬜ pendiente · **Depende de:** I (servidor en Cloudflare), D (motor de presupuesto), H (textos legales)
+**Estado:** ⬜ pendiente · **Depende de:** L (área cliente), D (motor de presupuesto), H (textos legales)
+
+> **Decisión del 2026-12-06:** el chatbot **no se publica en la web abierta**. Solo estará en el **área cliente**, para usuarios autenticados, y así se controla el coste. Consecuencias:
+> - El límite de uso va **por cuenta de cliente** (p. ej., N mensajes al día), no por IP. Turnstile deja de ser necesario porque ya hay sesión.
+> - El alcance se amplía a dudas del cliente: estado de su proyecto, plan de mantenimiento, facturas y cómo pedir cambios. Hay que redefinir la sección 1 al planificar L.
+> - La página `/chatbots-con-ia/` pierde la demo en vivo: se sustituye por un vídeo o GIF de una conversación real.
+> - Los textos de las secciones siguientes se escribieron pensando en un chat público y se revisarán al empezar esta fase.
 
 ## Objetivo
 Un asistente en la web que responda a dudas sobre **nuestros servicios, precios orientativos, plazos y mantenimiento**, que ayude a calcular un presupuesto y que dé consejos generales relacionados. Solo eso. Además, sirve de **demo en vivo** del servicio «Chatbots con IA».

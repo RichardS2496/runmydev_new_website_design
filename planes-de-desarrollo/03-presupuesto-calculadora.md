@@ -1,6 +1,6 @@
 # Fase D · Calculadora de presupuesto
 
-**Estado:** ⬜ pendiente · **Depende de:** B (catálogo de servicios) · **Se amplía en:** J (precios en base de datos)
+**Estado:** 🟡 en curso (2026-12-06: calculadora funcionando con precios del estudio de mercado) · **Depende de:** B (catálogo de servicios) · **Se amplía en:** J (precios en base de datos)
 
 ## Objetivo
 Sustituir «Pedir cotización» por una calculadora que dé al momento un **precio orientativo** y convierta la visita en un lead cualificado. Es el CTA principal de toda la web.
@@ -105,14 +105,14 @@ Eventos: inicio, paso completado, abandono por paso, resultado visto y lead envi
 Cada paso es un `fieldset` con su `legend`. El precio se anuncia con `aria-live="polite"`. Todo funciona con teclado, con foco visible y respetando `prefers-reduced-motion`.
 
 ## 10. Tareas
-1. [ ] Tipos y esquema Zod del catálogo, y `presupuesto.json` con precios ficticios marcados como `{{PRECIO}}`.
-2. [ ] Motor `calcular.ts` y sus pruebas.
-3. [ ] Página `/presupuesto/` e isla del asistente (TypeScript sin framework, como el resto del proyecto).
-4. [ ] Preselección por `?servicio=` y estado en la URL.
-5. [ ] Formulario del lead con consentimiento y Turnstile.
-6. [ ] Endpoint `/api/presupuesto` (necesita el adaptador de Cloudflare: fase I) que recalcula y envía.
-7. [ ] Bloque «Precio orientativo» reutilizable en las páginas de servicio.
-8. [ ] Textos legales y aviso de precio orientativo.
+1. [x] Tipos (`models/presupuesto/tipos.ts`), esquema Zod (`presupuesto.repo.ts`) y `src/content/presupuesto.json` con **precios provisionales** (10 productos, 5 extras, 3 planes). Las preguntas van dentro de cada producto; en Supabase serán una tabla aparte.
+2. [x] Motor `calcular.ts` y 11 pruebas en `tests/presupuesto.test.ts` (`npm test`, con `node:test` en lugar de Vitest para no añadir dependencias).
+3. [x] Página `/presupuesto/`: 5 pasos, varios servicios a la vez, resumen lateral (barra inferior en móvil).
+4. [x] Preselección por `?servicio=` (con alias de las URL de servicio) y estado en la URL. «Copiar enlace» en el resultado.
+5. [x] Formulario del lead con consentimiento, casilla de novedades aparte, honeypot y Turnstile.
+6. [x] Endpoint `/api/presupuesto/`: recalcula en el servidor, límite de 5 al día por persona, email al cliente y aviso a contact@ con Brevo. Pendiente: probar un envío real.
+7. [ ] Bloque «Precio orientativo» con el «desde X €» del catálogo (hoy `PrecioMantenimiento.astro` solo enlaza con `?servicio=`).
+8. [x] Aviso de precio orientativo y tratamiento añadido en `legal.ts` (privacidad).
 
 ## 11. Criterios de aceptación
 - El precio que muestra la interfaz coincide con el que calcula el servidor en el 100 % de las pruebas.
@@ -121,6 +121,10 @@ Cada paso es un `fieldset` con su `legend`. El precio se anuncia con `aria-live=
 - No se envía un lead sin consentimiento, y el checkbox comercial es independiente.
 
 ## 12. Decisiones abiertas
-- Precios reales y plan preseleccionado por producto.
+- ~~Precios reales~~ Fijados el 2026-12-06 tras el estudio de mercado (ver README). La landing page (790 €) es propuesta propia: confirmar.
+- Pago a plazos en el paso 5: ver [11](11-pago-a-plazos.md).
+- Plan preseleccionado por producto (provisional: el más completo de los recomendados).
+- Google Ads no está en la calculadora (es una gestión mensual): ¿se añade como producto recurrente?
+- Quiz «¿Qué necesita tu negocio?» que rellene la calculadora (idea del 2026-12-06).
 - ¿Se permite descargar el presupuesto en PDF?
 - ¿El rango de precio se muestra siempre o solo cuando hay incertidumbre (proyectos a medida)?

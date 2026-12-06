@@ -243,6 +243,10 @@
     line-height: 1.6;
   }
   .prose pre code { padding: 0; background: none; color: var(--graphite); }
+  .prose img { display: block; width: 100%; height: auto; border-radius: var(--r-cell); box-shadow: 0 0 0 1px var(--line); }
+  .prose figure { margin-block: 2.25rem; }
+  .prose > figure, .prose > p:has(> img:only-child) { margin-top: 2.25rem; }
+  .prose figcaption { margin-top: .75rem; font-size: var(--step--1); line-height: 1.5; color: var(--faint); text-align: center; }
   .prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5rem; }
   .prose table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
   .prose th, .prose td { padding: .7rem .8rem; border-bottom: 1px solid var(--line); text-align: left; }

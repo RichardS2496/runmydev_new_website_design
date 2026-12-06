@@ -2,6 +2,7 @@
 import BaseLayout from '@views/layouts/BaseLayout.astro';
 import PageHead from '@views/components/site/PageHead.astro';
 import CtaBand from '@views/components/sections/CtaBand.astro';
+import PortadaPost from '@views/components/blog/PortadaPost.astro';
 import { getBlogData, fechaCorta } from '@controllers/blog.controller';
 import { breadcrumbLd } from '@models/seo';
 
@@ -22,16 +23,10 @@ const migas = [{ nombre: 'Inicio', href: '/' }, { nombre: 'Blog', href: '/blog/'
     <div class="container-page">
       {destacado && (
         <a href={destacado.href} class="feat" data-reveal>
-          <div class="feat__art" aria-hidden="true">
-            <div class="grid-bg feat__grid"></div>
-            <span class="mono feat__cat">{destacado.categoria}</span>
-            <svg viewBox="0 0 200 120" class="feat__lines">
-              <path d="M0 90 C40 90 50 40 90 40 S150 70 200 20" />
-              <path d="M0 100 C50 100 70 70 110 70 S160 90 200 60" />
-            </svg>
-          </div>
+          <PortadaPost categoria={destacado.categoria} imagen={destacado.portada} alt={destacado.portadaAlt} semilla={destacado.id} formato="feat" prioridad class="feat__art" />
           <div class="feat__copy">
             <p class="mono feat__meta"><span class="pulse"></span>Destacado · {fechaCorta(destacado.fecha)} · {destacado.minutos} min</p>
+            <span class="mono feat__cat">{destacado.categoria}</span>
             <h2>{destacado.titulo}</h2>
             <p class="feat__desc">{destacado.descripcion}</p>
             <span class="feat__go">Leer artículo <span aria-hidden="true">→</span></span>
@@ -46,18 +41,15 @@ const migas = [{ nombre: 'Inicio', href: '/' }, { nombre: 'Blog', href: '/blog/'
         </ul>
       </div>
 
-      <ol class="rows">
+      <ol class="cards">
         {resto.map((p, i) => (
           <li data-reveal style={`--i:${i % 3}`}>
-            <a href={p.href} class="row">
-              <span class="mono row__date">{fechaCorta(p.fecha)}</span>
-              <span class="mono row__cat">{p.categoria}</span>
-              <span class="row__main">
-                <span class="row__title">{p.titulo}</span>
-                <span class="row__desc">{p.descripcion}</span>
-              </span>
-              <span class="mono row__min">{p.minutos} min</span>
-              <span class="row__go" aria-hidden="true">→</span>
+            <a href={p.href} class="card">
+              <PortadaPost categoria={p.categoria} imagen={p.portada} alt={p.portadaAlt} semilla={p.id} class="card__img" />
+              <span class="mono card__meta"><span class="card__cat">{p.categoria}</span><span>{fechaCorta(p.fecha)} · {p.minutos} min</span></span>
+              <span class="card__title">{p.titulo}</span>
+              <span class="card__desc">{p.descripcion}</span>
+              <span class="card__go">Leer <span aria-hidden="true">→</span></span>
             </a>
           </li>
         ))}
@@ -71,33 +63,29 @@ const migas = [{ nombre: 'Inicio', href: '/' }, { nombre: 'Blog', href: '/blog/'
 <style>
   .blog { padding-top: 0; }
 
-  /* Artículo destacado: panel técnico a la izquierda, texto a la derecha */
+  /* Artículo destacado: portada grande a la izquierda, texto a la derecha */
   .feat {
     display: grid;
-    border-radius: var(--r-cell);
+    gap: 0;
+    border-radius: var(--r-stage);
     background: var(--surface);
     box-shadow: var(--shadow-cell);
     overflow: hidden;
     transition: box-shadow .15s var(--ease-out);
   }
   .feat:hover { box-shadow: 0 0 0 1px var(--line-strong) inset; }
-  .feat__art { position: relative; min-height: 14rem; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--mist) 60%, black); }
-  :global(:root[data-theme="light"]) .feat__art { background: var(--surface-2); }
-  .feat__grid { position: absolute; inset: 0; }
-  .feat__cat { position: absolute; left: 1.25rem; top: 1.25rem; color: var(--run-ink); }
-  .feat__lines { position: absolute; inset: auto 0 0; width: 100%; height: 70%; fill: none; stroke-width: 1; }
-  .feat__lines path:first-child { stroke: var(--run); }
-  .feat__lines path:last-child { stroke: var(--ok); opacity: .7; }
-  .feat__copy { display: grid; align-content: center; gap: 1rem; padding: clamp(1.5rem, 4vw, 3rem); }
+  .feat :global(.feat__art) { border-radius: 0; box-shadow: none; }
+  .feat__cat { color: var(--run-ink); }
+  .feat__copy { display: grid; align-content: center; gap: .9rem; padding: clamp(1.5rem, 4vw, 3rem); }
   .feat__meta { display: inline-flex; align-items: center; gap: .6rem; color: var(--muted); }
-  .feat h2 { font-size: var(--step-5); font-weight: 400; letter-spacing: -0.04em; }
+  .feat h2 { font-size: var(--step-5); font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; }
   .feat__desc { color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 46ch; }
   .feat__go { margin-top: .5rem; font-size: .9375rem; }
   .feat__go span { display: inline-block; transition: transform .15s var(--ease-out); }
   .feat:hover .feat__go span { transform: translateX(4px); }
   @media (min-width: 56rem) {
-    .feat { grid-template-columns: 1fr 1.1fr; }
-    .feat__art { border-bottom: 0; border-right: 1px solid var(--line); }
+    .feat { grid-template-columns: 1.15fr 1fr; }
+    .feat :global(.feat__art) { aspect-ratio: auto; min-height: 100%; }
   }
 
   .list-head {
@@ -107,36 +95,24 @@ const migas = [{ nombre: 'Inicio', href: '/' }, { nombre: 'Blog', href: '/blog/'
     justify-content: space-between;
     gap: 1rem;
     margin-top: clamp(3rem, 7vw, 5rem);
-    padding-bottom: 1rem;
+    padding-bottom: 1.25rem;
     color: var(--faint);
   }
   .cats { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
   .cats li { padding: .3rem .5rem; border-radius: 3px; box-shadow: 0 0 0 1px var(--line-strong) inset; color: var(--muted); }
 
-  /* Lista: filas tipo registro */
-  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: .5rem 1.5rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--line);
-    transition: background-color .15s var(--ease-out);
-  }
-  .row__date, .row__cat, .row__min { color: var(--faint); }
-  .row__cat { color: var(--run-ink); }
-  .row__main { grid-column: 1 / -1; display: grid; gap: .35rem; }
-  .row__title { font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.25; transition: color .15s var(--ease-out); }
-  .row__desc { color: var(--muted); max-width: 60ch; }
-  .row__min, .row__go { display: none; }
-  .row:hover .row__title { color: var(--run-ink); }
-
-  @media (min-width: 56rem) {
-    .row { grid-template-columns: 7rem 11rem 1fr 4rem 1.5rem; align-items: baseline; padding: 1.75rem .75rem; }
-    .row:hover { background: var(--surface); }
-    .row__main { grid-column: auto; }
-    .row__min, .row__go { display: block; }
-    .row__go { color: var(--muted); transition: transform .15s var(--ease-out); }
-    .row:hover .row__go { transform: translateX(4px); color: var(--graphite); }
-  }
+  /* Rejilla de tarjetas con imagen */
+  .cards { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem) 1.25rem; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .card { display: flex; flex-direction: column; gap: .7rem; height: 100%; }
+  .card :global(.card__img) { margin-bottom: .4rem; transition: box-shadow .2s var(--ease-out); }
+  .card:hover :global(.card__img) { box-shadow: inset 0 0 0 1px var(--run), 0 18px 40px -22px rgb(0 149 255 / .6); }
+  .card__meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--faint); }
+  .card__cat { color: var(--run-ink); }
+  .card__title { font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1.2; transition: color .15s var(--ease-out); }
+  .card:hover .card__title { color: var(--run-ink); }
+  .card__desc { flex: 1; color: var(--muted); line-height: 1.5; }
+  .card__go { font-size: .875rem; color: var(--muted); }
+  .card__go span { display: inline-block; transition: transform .15s var(--ease-out); }
+  .card:hover .card__go { color: var(--graphite); }
+  .card:hover .card__go span { transform: translateX(4px); }
 </style>

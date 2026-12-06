@@ -8,6 +8,7 @@ import Breadcrumbs from '@views/components/service/Breadcrumbs.astro';
 import CtaBand from '@views/components/sections/CtaBand.astro';
 import UrlProbe from '@views/components/ui/UrlProbe.astro';
 import ScanLab from '@views/components/analisis/ScanLab.astro';
+import PrimeraCapa from '@views/components/legal/PrimeraCapa.astro';
 import { breadcrumbLd } from '@models/seo';
 import { PUBLIC_TURNSTILE_SITEKEY } from 'astro:env/client';
 
@@ -79,11 +80,10 @@ const areas = [
         <div class="ts-slot" data-ts-email></div>
         <button type="submit" class="enviar__btn" data-email-submit>Enviar informe</button>
         <p class="enviar__estado" role="status" data-email-estado></p>
-        <p class="legal">
-          <strong>Responsable:</strong> RunMyDev. <strong>Finalidad:</strong> enviarte el informe y, solo si marcas la casilla, novedades comerciales.
-          <strong>Legitimación:</strong> tu consentimiento. <strong>Destinatarios:</strong> proveedores tecnológicos con contrato de encargo (envío de email); no se ceden datos a terceros.
-          <strong>Derechos:</strong> acceso, rectificación, supresión y otros, en la <a href="/privacidad/" class="link">política de privacidad</a>.
-        </p>
+        <PrimeraCapa
+          finalidad="enviarte el informe y, solo si marcas la casilla, novedades comerciales."
+          legitimacion="tu consentimiento."
+        />
       </form>
     </div>
   </section>
@@ -685,7 +685,6 @@ const areas = [
   .enviar__estado { min-height: 1.4em; font-size: .9375rem; color: var(--muted); }
   .enviar__estado:global(.is-ok) { color: var(--ok); }
   .enviar__estado:global(.is-error) { color: var(--bad); }
-  .legal { font-size: .6875rem; line-height: 1.5; color: var(--faint); }
 
   /* ── Qué revisamos ────────────────────────────────────── */
   .que__grid { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }

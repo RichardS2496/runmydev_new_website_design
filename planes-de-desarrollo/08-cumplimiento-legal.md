@@ -1,6 +1,6 @@
 # Fase H · Cumplimiento legal en España y la UE
 
-**Estado:** ⬜ pendiente · **Se completa cuando:** se elija la forma jurídica (autónomo o SL)
+**Estado:** 🟡 páginas hechas el 2026-12-06 (aviso legal, privacidad, cookies; datos en `src/models/legal.ts`) · **Falta:** datos del titular, condiciones de contratación (cuando se venda online) y revisión por un asesor
 
 > Este documento es una guía de trabajo para entender el panorama y preparar la web. **No es asesoramiento jurídico.** Los textos finales debe revisarlos un asesor o abogado, sobre todo las condiciones de contratación.
 

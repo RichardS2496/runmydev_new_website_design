@@ -1,0 +1,115 @@
+---
+/** Política de privacidad (arts. 13 y 14 RGPD y LOPDGDD). Los tratamientos y proveedores salen de @models/legal. */
+import LegalPage from '@views/components/legal/LegalPage.astro';
+import Dato from '@views/components/legal/Dato.astro';
+import { PROVEEDORES, TRATAMIENTOS, titular } from '@models/legal';
+
+const indice = [
+  { id: 'responsable', titulo: 'Responsable' },
+  { id: 'resumen', titulo: 'Resumen' },
+  { id: 'tratamientos', titulo: 'Qué datos y para qué' },
+  { id: 'destinatarios', titulo: 'Quién accede a tus datos' },
+  { id: 'transferencias', titulo: 'Transferencias internacionales' },
+  { id: 'derechos', titulo: 'Tus derechos' },
+  { id: 'menores', titulo: 'Menores de edad' },
+  { id: 'seguridad', titulo: 'Seguridad' },
+  { id: 'redes', titulo: 'Redes sociales' },
+  { id: 'cambios', titulo: 'Cambios' },
+];
+---
+
+<LegalPage
+  titulo="Política de privacidad"
+  ruta="/privacidad/"
+  descripcion="Qué datos personales trata RunMyDev, para qué, con qué base legal, durante cuánto tiempo y cómo ejercer tus derechos, conforme al RGPD y la LOPDGDD."
+  intro="Qué datos recogemos, para qué los usamos, cuánto tiempo los guardamos y cómo puedes controlarlos. Recogemos solo lo imprescindible."
+  indice={indice}
+>
+  <h2 id="responsable">Responsable del tratamiento</h2>
+  <dl class="ficha">
+    <div><dt>Responsable</dt><dd><Dato valor={titular.nombreLegal} etiqueta="titular" /> ({titular.nombreComercial})</dd></div>
+    <div><dt>NIF</dt><dd><Dato valor={titular.nif} etiqueta="NIF" /></dd></div>
+    <div><dt>Domicilio</dt><dd><Dato valor={titular.domicilio} etiqueta="domicilio" /></dd></div>
+    <div><dt>Email de privacidad</dt><dd><a href={`mailto:${titular.emailPrivacidad}`}>{titular.emailPrivacidad}</a></dd></div>
+  </dl>
+  <p>Por nuestro tamaño y actividad no estamos obligados a nombrar un delegado de protección de datos. Para cualquier cuestión sobre tus datos, escríbenos al email de arriba.</p>
+
+  <h2 id="resumen">Resumen</h2>
+  <ul>
+    <li><strong>Sin publicidad ni seguimiento:</strong> no usamos cookies de analítica ni de publicidad y no vendemos ni cedemos tus datos.</li>
+    <li><strong>Lo justo:</strong> en los formularios solo son obligatorios el nombre, el email y el mensaje.</li>
+    <li><strong>Novedades, solo si quieres:</strong> con una casilla aparte que nunca está marcada, y puedes darte de baja cuando quieras.</li>
+    <li><strong>Plazos cortos:</strong> los datos del analizador se borran solos a las 24 horas.</li>
+    <li><strong>Proveedores en la UE siempre que es posible</strong> y, si no, con las garantías que exige el RGPD.</li>
+  </ul>
+
+  <h2 id="tratamientos">Qué datos tratamos y para qué</h2>
+  {TRATAMIENTOS.map((t) => (
+    <Fragment>
+      <h3 id={`t-${t.id}`}>{t.nombre}</h3>
+      <div class="tabla">
+        <table>
+          <tbody>
+            <tr><th scope="row">Datos</th><td>{t.datos}</td></tr>
+            <tr><th scope="row">Finalidad</th><td>{t.finalidad}</td></tr>
+            <tr><th scope="row">Base legal</th><td>{t.base}</td></tr>
+            <tr><th scope="row">Conservación</th><td>{t.plazo}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </Fragment>
+  ))}
+  <p>Los campos marcados como obligatorios son necesarios para atender tu petición: sin ellos no podemos responderte. Te pedimos que los datos que nos des sean ciertos y, si son de otra persona, que tengas su permiso.</p>
+  <p>No tomamos decisiones automatizadas con efectos jurídicos sobre ti ni elaboramos perfiles. El analizador valora webs, no personas.</p>
+
+  <h2 id="destinatarios">Quién accede a tus datos</h2>
+  <p>No cedemos tus datos a terceros, salvo obligación legal (por ejemplo, a la Agencia Tributaria o a jueces y tribunales). Sí trabajamos con proveedores tecnológicos que los tratan por cuenta nuestra, con un contrato de encargo del tratamiento (art. 28 RGPD), y solo para prestarnos su servicio:</p>
+  <div class="tabla">
+    <table class="apilar">
+      <thead>
+        <tr><th scope="col">Proveedor</th><th scope="col">Para qué</th><th scope="col">Dónde</th></tr>
+      </thead>
+      <tbody>
+        {PROVEEDORES.map((p) => (
+          <tr>
+            <td data-label="Proveedor"><a href={p.privacidad} target="_blank" rel="noopener">{p.entidad}</a></td>
+            <td data-label="Para qué">{p.uso}</td>
+            <td data-label="Dónde">{p.ubicacion}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Para el analizador usamos además la API de <strong>Google PageSpeed Insights</strong> (Google LLC). Nuestro servidor solo le envía la dirección de la web que quieres analizar: ni tu IP ni ningún otro dato tuyo llega a Google.</p>
+
+  <h2 id="transferencias">Transferencias internacionales</h2>
+  <p>Brevo y Hostinger tratan los datos dentro de la Unión Europea. Cloudflare es una empresa estadounidense con red global, así que puede haber transferencias fuera del Espacio Económico Europeo. Están amparadas por:</p>
+  <ul>
+    {PROVEEDORES.filter((p) => !p.ubicacion.includes('UE')).map((p) => <li><strong>{p.nombre}:</strong> {p.garantias}</li>)}
+  </ul>
+
+  <h2 id="derechos">Tus derechos</h2>
+  <p>Puedes ejercer en cualquier momento, y de forma gratuita, tus derechos de:</p>
+  <ul>
+    <li><strong>Acceso:</strong> saber qué datos tuyos tratamos.</li>
+    <li><strong>Rectificación:</strong> corregir los que sean inexactos.</li>
+    <li><strong>Supresión:</strong> pedir que los borremos.</li>
+    <li><strong>Oposición</strong> y <strong>limitación</strong> del tratamiento.</li>
+    <li><strong>Portabilidad:</strong> recibirlos en un formato estructurado.</li>
+    <li><strong>Retirar tu consentimiento</strong> (por ejemplo, darte de baja de las novedades), sin que afecte a lo tratado antes.</li>
+  </ul>
+  <p>Escríbenos a <a href={`mailto:${titular.emailPrivacidad}`}>{titular.emailPrivacidad}</a> indicando qué derecho quieres ejercer. Si tenemos dudas razonables sobre tu identidad, podremos pedirte información adicional para confirmarla. Te responderemos en un plazo máximo de un mes.</p>
+  <p>Si crees que no hemos tratado bien tus datos, puedes reclamar ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a> (C/ Jorge Juan, 6, 28001 Madrid). Te agradeceremos que antes nos lo cuentes, para intentar solucionarlo.</p>
+
+  <h2 id="menores">Menores de edad</h2>
+  <p>Nuestros servicios se dirigen a empresas y profesionales. Si tienes menos de 14 años, no nos envíes datos personales sin el consentimiento de tus padres o tutores (art. 7 LOPDGDD).</p>
+
+  <h2 id="seguridad">Seguridad</h2>
+  <p>Aplicamos medidas técnicas y organizativas adecuadas al riesgo: conexión cifrada (HTTPS) en toda la web, claves de acceso fuera del código, seudonimización de las IP en el control de uso, borrado automático de los datos temporales, acceso restringido a los buzones y proveedores con garantías. Si se produjera una brecha de seguridad que afecte a tus datos, actuaríamos como exige el RGPD, incluida la notificación a la AEPD en 72 horas cuando proceda.</p>
+
+  <h2 id="redes">Redes sociales</h2>
+  <p>En la web hay enlaces a nuestros perfiles de Instagram, Facebook y LinkedIn. Son enlaces normales: no cargamos sus botones ni sus scripts, así que esas redes no reciben datos de tu visita a esta web. Si nos sigues o nos escribes allí, se aplican también las políticas de privacidad de cada red.</p>
+
+  <h2 id="cambios">Cambios en esta política</h2>
+  <p>Actualizaremos esta política cuando cambie la forma en que tratamos los datos (por ejemplo, si añadimos un servicio o proveedor). La fecha de la última versión está al principio de la página. Si el cambio es importante y tenemos tu email por una relación activa, te avisaremos.</p>
+</LegalPage>

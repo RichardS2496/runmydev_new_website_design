@@ -1,0 +1,77 @@
+---
+/**
+ * Política de cookies (art. 22.2 LSSI-CE y Guía sobre el uso de las cookies de la AEPD, 2023).
+ * Hoy solo hay cookies técnicas y de preferencia, exentas de consentimiento: por eso no hay banner.
+ * Si algún día se añaden cookies de analítica o publicidad, van en COOKIES_CON_CONSENTIMIENTO y hará falta un banner.
+ */
+import LegalPage from '@views/components/legal/LegalPage.astro';
+import { COOKIES, COOKIES_CON_CONSENTIMIENTO } from '@models/legal';
+
+const indice = [
+  { id: 'que-son', titulo: 'Qué son' },
+  { id: 'cuales', titulo: 'Cuáles usamos' },
+  { id: 'consentimiento', titulo: 'Por qué no hay banner' },
+  { id: 'no-usamos', titulo: 'Lo que no usamos' },
+  { id: 'gestionar', titulo: 'Cómo borrarlas' },
+];
+const navegadores = [
+  ['Chrome', 'https://support.google.com/chrome/answer/95647?hl=es'],
+  ['Firefox', 'https://support.mozilla.org/es/kb/Borrar%20cookies'],
+  ['Safari', 'https://support.apple.com/es-es/guide/safari/sfri11471/mac'],
+  ['Edge', 'https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09'],
+];
+---
+
+<LegalPage
+  titulo="Política de cookies"
+  ruta="/cookies/"
+  descripcion="Qué cookies y almacenamiento local usa runmydev.com. Solo técnicas y de preferencia: sin analítica ni publicidad, por eso no necesitamos pedirte permiso."
+  intro="Solo usamos lo imprescindible para que la web funcione y sea segura. Nada de analítica, publicidad ni seguimiento."
+  indice={indice}
+>
+  <h2 id="que-son">Qué son las cookies</h2>
+  <p>Las cookies son pequeños archivos que una web guarda en tu navegador para recordar información entre visitas. Hay tecnologías parecidas, como el almacenamiento local (<em>localStorage</em>), a las que se aplican las mismas reglas. En esta página las llamamos a todas «cookies».</p>
+
+  <h2 id="cuales">Cuáles usamos</h2>
+  <div class="tabla">
+    <table class="apilar">
+      <thead>
+        <tr><th scope="col">Nombre</th><th scope="col">Titular y tipo</th><th scope="col">Para qué</th><th scope="col">Duración</th></tr>
+      </thead>
+      <tbody>
+        {[...COOKIES, ...COOKIES_CON_CONSENTIMIENTO].map((c) => (
+          <tr>
+            <td data-label="Nombre"><code>{c.nombre}</code></td>
+            <td data-label="Titular y tipo">{c.titular} <small>{c.tipo}</small></td>
+            <td data-label="Para qué">{c.finalidad} <small>{c.cuando}</small></td>
+            <td data-label="Duración">{c.duracion}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Las cookies de Cloudflare son estrictamente necesarias para proteger la web frente a ataques y bots. Cloudflare no las usa para seguirte entre webs. Más información en su <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener">documentación de cookies</a> y en la <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">política de privacidad de Turnstile</a>, la verificación antispam de nuestros formularios.</p>
+
+  <h2 id="consentimiento">Por qué no te mostramos un banner</h2>
+  {COOKIES_CON_CONSENTIMIENTO.length === 0 ? (
+    <p>La ley exige pedir permiso antes de usar cookies, salvo las técnicas necesarias para prestar el servicio que pides y las de preferencias que tú eliges, como el tema claro u oscuro (art. 22.2 LSSI-CE y Guía de cookies de la AEPD). Como solo usamos ese tipo, no necesitamos tu consentimiento y preferimos no interrumpirte con un aviso.</p>
+  ) : (
+    <p>Algunas cookies requieren tu consentimiento. Puedes aceptarlas, rechazarlas o configurarlas desde el aviso que aparece al entrar, y cambiar de opinión en cualquier momento.</p>
+  )}
+  <p>Si en el futuro añadimos cookies que sí requieran tu permiso (por ejemplo, de analítica o publicidad), lo actualizaremos aquí y te lo pediremos antes de usarlas, con la opción de rechazarlas tan fácil como la de aceptarlas.</p>
+
+  <h2 id="no-usamos">Lo que no usamos</h2>
+  <ul>
+    <li>Cookies de analítica, como Google Analytics.</li>
+    <li>Cookies o píxeles de publicidad y remarketing (Google Ads, Meta…).</li>
+    <li>Botones o vídeos de redes sociales que te sigan: los enlaces a nuestras redes son enlaces normales.</li>
+    <li>Fuentes tipográficas de servidores externos: las servimos desde nuestra propia web.</li>
+  </ul>
+
+  <h2 id="gestionar">Cómo ver o borrar las cookies</h2>
+  <p>Puedes consultar, bloquear o borrar las cookies desde la configuración de tu navegador. Si bloqueas las de Cloudflare, puede que algunos formularios no funcionen o que tengas que superar verificaciones adicionales.</p>
+  <ul>
+    {navegadores.map(([n, u]) => <li><a href={u} target="_blank" rel="noopener">{n}</a></li>)}
+  </ul>
+  <p>¿Dudas? Escríbenos desde el <a href="/contacto/">formulario de contacto</a>. Más información sobre tus datos en la <a href="/privacidad/">política de privacidad</a>.</p>
+</LegalPage>

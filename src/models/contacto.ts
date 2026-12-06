@@ -67,11 +67,11 @@ export function validarContacto(d: Record<string, unknown>): Contacto | string {
 }
 
 /* ── Emails ───────────────────────────────────────────────────────── */
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const parrafos = (s: string) => esc(s).replace(/\n/g, '<br>');
+export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+export const parrafos = (s: string) => esc(s).replace(/\n/g, '<br>');
 const COLOR = { bien: '#0b8f7a', mejorable: '#b7791f', mal: '#c9413a', 'sin-datos': '#8a95a8' } as const;
 
-function marco(contenido: string, pie: string) {
+export function marco(contenido: string, pie: string) {
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
 <body style="margin:0;padding:0;background:#f4f7fc">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7fc"><tr><td align="center" style="padding:24px 12px">
@@ -84,7 +84,7 @@ function marco(contenido: string, pie: string) {
 </body></html>`;
 }
 
-const fila = (k: string, v: string) =>
+export const fila = (k: string, v: string) =>
   v ? `<tr><td style="padding:6px 12px 6px 0;color:#8a95a8;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:6px 0;color:#0b1a2b">${v}</td></tr>` : '';
 
 function resumenInforme(inf: Informe) {

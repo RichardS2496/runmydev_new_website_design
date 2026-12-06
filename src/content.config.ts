@@ -118,17 +118,28 @@ const testimonios = defineCollection({
 /** Artículos del blog: un .md por post. El id del archivo es la URL (/blog/<id>/). */
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
-  schema: z.object({
-    titulo: z.string(),
-    descripcion: z.string().max(160),
-    /** AAAA-MM-DD */
-    fecha: z.coerce.date(),
-    categoria: z.enum(['Inteligencia artificial', 'Automatización', 'Desarrollo web', 'Mantenimiento', 'Diseño']),
-    /** ids de servicios relacionados: enlazan el post con su página de servicio */
-    servicios: z.array(z.string()).default([]),
-    destacado: z.boolean().default(false),
-    borrador: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        titulo: z.string(),
+        descripcion: z.string().max(160),
+        /**
+         * Portada (opcional): ruta relativa al .md, p. ej. `../../assets/blog/mi-post/portada.jpg`.
+         * Sin portada se dibuja una ilustración según la categoría. Las imágenes del texto van con
+         * Markdown normal (`![alt](../../assets/blog/mi-post/foto.jpg "Pie de foto")`) y Astro las optimiza.
+         */
+        portada: image().optional(),
+        /** Texto alternativo de la portada: obligatorio si hay portada (accesibilidad) */
+        portadaAlt: z.string().optional(),
+        /** AAAA-MM-DD */
+        fecha: z.coerce.date(),
+        categoria: z.enum(['Inteligencia artificial', 'Automatización', 'Desarrollo web', 'Mantenimiento', 'Diseño']),
+        /** ids de servicios relacionados: enlazan el post con su página de servicio */
+        servicios: z.array(z.string()).default([]),
+        destacado: z.boolean().default(false),
+        borrador: z.boolean().default(false),
+      })
+      .refine((d) => !d.portada || Boolean(d.portadaAlt), { message: 'Si el post tiene portada, añade portadaAlt', path: ['portadaAlt'] }),
 });
 
 export const collections = { servicios, grupos, proyectos, testimonios, posts };

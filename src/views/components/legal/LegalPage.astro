@@ -1,0 +1,111 @@
+---
+/**
+ * Plantilla de las páginas legales: cabecera, índice lateral fijo y cuerpo de texto.
+ * En desarrollo muestra los datos del titular que faltan (src/models/legal.ts).
+ */
+import BaseLayout from '@views/layouts/BaseLayout.astro';
+import Breadcrumbs from '@views/components/service/Breadcrumbs.astro';
+import { breadcrumbLd } from '@models/seo';
+import { nav } from '@models/site';
+import { ACTUALIZADO, fechaLarga, pendientes } from '@models/legal';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  ruta: string;
+  intro: string;
+  indice: { id: string; titulo: string }[];
+}
+const { titulo, descripcion, ruta, intro, indice } = Astro.props;
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: titulo, href: ruta },
+];
+const faltan = import.meta.env.DEV ? pendientes() : [];
+---
+
+<BaseLayout title={`${titulo} | RunMyDev`} description={descripcion} jsonLd={breadcrumbLd(migas)} floatingCta={false}>
+  <section class="l-hero" aria-labelledby="l-title">
+    <div class="container-page">
+      <Breadcrumbs migas={migas} />
+      <p class="eyebrow eyebrow--plain">Legal</p>
+      <h1 id="l-title">{titulo}</h1>
+      <p class="l-intro">{intro}</p>
+      <p class="mono l-fecha">Última actualización: {fechaLarga(ACTUALIZADO)}</p>
+      <nav class="l-otras" aria-label="Textos legales">
+        {nav.legal.map((l) => <a href={l.href} aria-current={l.href === ruta ? 'page' : undefined}>{l.label}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {faltan.length > 0 && (
+    <div class="container-page">
+      <p class="l-dev" role="note">
+        <strong>Solo en desarrollo:</strong> faltan datos del titular ({faltan.join(', ')}). Rellénalos en <code>src/models/legal.ts</code> antes de publicar.
+      </p>
+    </div>
+  )}
+
+  <div class="container-page l-cuerpo">
+    <aside class="l-indice" aria-labelledby="l-indice-t">
+      <p id="l-indice-t" class="mono">En esta página</p>
+      <ol>
+        {indice.map((s) => <li><a href={`#${s.id}`}>{s.titulo}</a></li>)}
+      </ol>
+    </aside>
+    <div class="prose l-texto">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .l-hero { padding-top: clamp(7.5rem, 14vh, 10rem); padding-bottom: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+  .l-hero :global(.migas) { margin-bottom: 2.5rem; }
+  h1 { margin-top: .75rem; font-size: var(--step-6); line-height: 1.05; letter-spacing: -0.03em; }
+  .l-intro { max-width: 42rem; margin-top: 1rem; font-size: var(--step-1); line-height: 1.55; color: var(--muted); }
+  .l-fecha { margin-top: 1.25rem; font-size: .8125rem; color: var(--faint); }
+  .l-otras { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+  .l-otras a { padding: .4rem .85rem; border-radius: var(--r-pill); font-size: .875rem; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; }
+  .l-otras a:hover { color: var(--graphite); }
+  .l-otras a[aria-current='page'] { color: var(--run); background: rgb(0 149 255 / .1); box-shadow: inset 0 0 0 1px var(--run); }
+
+  .l-dev { margin-top: 1.5rem; padding: .9rem 1.1rem; border-radius: var(--r-input); font-size: .9375rem; color: var(--graphite); background: rgb(245 181 68 / .12); box-shadow: inset 3px 0 0 var(--warn); }
+
+  .l-cuerpo { display: grid; gap: 2.5rem; padding-top: clamp(2rem, 5vw, 3.5rem); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 64rem) { .l-cuerpo { grid-template-columns: 15rem minmax(0, 46rem); gap: 4rem; } }
+
+  .l-indice { display: none; }
+  @media (min-width: 64rem) {
+    .l-indice { display: block; position: sticky; top: 6.5rem; align-self: start; }
+  }
+  .l-indice p { margin-bottom: .9rem; font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); }
+  .l-indice ol { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; font-size: .875rem; }
+  .l-indice a { color: var(--muted); text-decoration: none; }
+  .l-indice a:hover { color: var(--graphite); }
+
+  .l-texto { font-size: 1.0625rem; }
+  .l-texto :global(h2) { scroll-margin-top: 6.5rem; font-size: var(--step-3); }
+  .l-texto :global(h3) { font-size: var(--step-1); }
+  .l-texto :global(.tabla) { overflow-x: auto; border-radius: var(--r-input); box-shadow: inset 0 0 0 1px var(--line); }
+  .l-texto :global(table) { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; }
+  .l-texto :global(th), .l-texto :global(td) { padding: .75rem .9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .l-texto :global(tr:last-child > *) { border-bottom: 0; }
+  .l-texto :global(th) { font-weight: 500; color: var(--graphite); background: rgb(199 211 234 / .05); }
+  .l-texto :global(tbody th) { width: 34%; }
+  .l-texto :global(small) { font-size: .8125rem; color: var(--faint); }
+  @media (max-width: 47.99rem) {
+    .l-texto :global(table.apilar thead) { display: none; }
+    .l-texto :global(table.apilar tr) { display: grid; gap: .5rem; padding: .9rem 1rem; border-bottom: 1px solid var(--line); }
+    .l-texto :global(table.apilar tr:last-child) { border-bottom: 0; }
+    .l-texto :global(table.apilar td) { display: grid; gap: .1rem; padding: 0; border: 0; }
+    .l-texto :global(table.apilar td::before) { content: attr(data-label); font-size: .75rem; color: var(--faint); }
+  }
+  .l-texto :global(code) { font-size: .875em; }
+  .l-texto :global(.ficha) { display: grid; gap: .9rem; padding: 1.25rem 1.4rem; border-radius: var(--r-input); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .l-texto :global(.ficha div) { display: grid; gap: .15rem; }
+  @media (min-width: 40rem) { .l-texto :global(.ficha div) { grid-template-columns: 12rem 1fr; gap: 1rem; } }
+  .l-texto :global(.ficha dt) { font-size: .875rem; color: var(--faint); }
+  .l-texto :global(.ficha dd) { margin: 0; color: var(--graphite); }
+  .l-texto :global(.pend) { padding: .05em .4em; border-radius: .3em; font-size: .9em; color: var(--graphite); background: rgb(245 181 68 / .22); }
+</style>

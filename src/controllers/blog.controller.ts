@@ -6,6 +6,7 @@ import {
   servicioHref,
   type Post,
 } from '@models/repositories/content.repo';
+import type { ImageMetadata } from 'astro';
 
 export type TarjetaPost = {
   id: string;
@@ -16,6 +17,8 @@ export type TarjetaPost = {
   categoria: string;
   minutos: number;
   destacado: boolean;
+  portada?: ImageMetadata;
+  portadaAlt: string;
 };
 
 const fmtFecha = new Intl.DateTimeFormat('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -31,6 +34,8 @@ const tarjeta = (p: Post): TarjetaPost => ({
   categoria: p.data.categoria,
   minutos: minutosLectura(p.body),
   destacado: p.data.destacado,
+  portada: p.data.portada,
+  portadaAlt: p.data.portadaAlt ?? '',
 });
 
 /** Índice del blog: el destacado más reciente arriba y el resto en lista. */

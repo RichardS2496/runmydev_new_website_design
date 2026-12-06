@@ -1,6 +1,7 @@
 ---
-/** Últimos artículos del blog en la home: tres filas tipo registro. */
+/** Últimos artículos del blog en la home: tres tarjetas con portada. */
 import { fechaCorta, type TarjetaPost } from '@controllers/blog.controller';
+import PortadaPost from '@views/components/blog/PortadaPost.astro';
 
 interface Props {
   posts: TarjetaPost[];
@@ -22,6 +23,7 @@ const { posts } = Astro.props;
         {posts.map((p, i) => (
           <li data-reveal style={`--i:${i}`}>
             <a href={p.href} class="post">
+              <PortadaPost categoria={p.categoria} imagen={p.portada} alt={p.portadaAlt} semilla={`home-${p.id}`} class="post__img" />
               <span class="mono post__meta"><span class="post__cat">{p.categoria}</span>{fechaCorta(p.fecha)}</span>
               <span class="post__title">{p.titulo}</span>
               <span class="post__desc">{p.descripcion}</span>
@@ -46,7 +48,8 @@ const { posts } = Astro.props;
   .post:hover { background: var(--surface); }
   .post__meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--faint); }
   .post__cat { color: var(--run-ink); }
-  .post__title { margin-top: 1.5rem; font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1.15; }
+  .post :global(.post__img) { margin-bottom: .35rem; }
+  .post__title { margin-top: .25rem; font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1.15; }
   .post__desc { flex: 1; color: var(--muted); line-height: 1.5; }
   .post__min { color: var(--muted); }
   .post:hover .post__min { color: var(--graphite); }

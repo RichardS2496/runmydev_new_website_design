@@ -4,6 +4,7 @@ import BaseLayout from '@views/layouts/BaseLayout.astro';
 import Breadcrumbs from '@views/components/service/Breadcrumbs.astro';
 import Button from '@views/components/ui/Button.astro';
 import CtaBand from '@views/components/sections/CtaBand.astro';
+import PortadaPost from '@views/components/blog/PortadaPost.astro';
 import { getPostData, getRutasPosts, fechaCorta } from '@controllers/blog.controller';
 import { breadcrumbLd } from '@models/seo';
 import { site, nav } from '@models/site';
@@ -50,6 +51,10 @@ const articleLd = {
         <p class="post__lead">{d.descripcion}</p>
       </div>
     </header>
+
+    <div class="container-page post__cover">
+      <PortadaPost categoria={d.categoria} imagen={d.portada} alt={d.portadaAlt} semilla={post.id} formato="hero" prioridad />
+    </div>
 
     <div class="container-page post__layout">
       <aside class="post__aside" aria-label="En este artículo">
@@ -102,6 +107,7 @@ const articleLd = {
           {mas.map((p) => (
             <li>
               <a href={p.href} class="mcard">
+                <PortadaPost categoria={p.categoria} imagen={p.portada} alt={p.portadaAlt} semilla={p.id} class="mcard__img" />
                 <span class="mono mcard__meta">{p.categoria} · {p.minutos} min</span>
                 <span class="mcard__title">{p.titulo}</span>
                 <span class="mcard__desc">{p.descripcion}</span>
@@ -123,7 +129,6 @@ const articleLd = {
     overflow: clip;
     padding-top: clamp(7.5rem, 14vh, 10rem);
     padding-bottom: clamp(2.5rem, 5vw, 4rem);
-    border-bottom: 1px solid var(--line);
   }
   .post__grid { position: absolute; inset: 0; opacity: .6; pointer-events: none; }
   .post__head-inner { position: relative; }
@@ -140,6 +145,8 @@ const articleLd = {
     letter-spacing: -0.04em;
   }
   .post__lead { max-width: 44rem; margin-top: 1.25rem; font-size: var(--step-1); line-height: 1.5; color: var(--muted); }
+
+  .post__cover { position: relative; margin-top: calc(-1 * clamp(.5rem, 1vw, 1rem)); }
 
   .post__layout { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
   .post__body { max-width: 68ch; }
@@ -179,7 +186,8 @@ const articleLd = {
   .more { border-top: 1px solid var(--line); }
   .more__grid { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
   @media (min-width: 48rem) { .more__grid { grid-template-columns: repeat(2, 1fr); } }
-  .mcard { display: grid; gap: .75rem; height: 100%; padding: 1.5rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); transition: box-shadow .15s var(--ease-out); }
+  .mcard :global(.mcard__img) { margin-bottom: .25rem; }
+  .mcard { display: grid; align-content: start; gap: .75rem; height: 100%; padding: 1.5rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); transition: box-shadow .15s var(--ease-out); }
   .mcard:hover { box-shadow: 0 0 0 1px var(--line-strong) inset; }
   .mcard__meta { color: var(--run-ink); }
   .mcard__title { font-size: var(--step-3); letter-spacing: -0.03em; line-height: 1.15; }

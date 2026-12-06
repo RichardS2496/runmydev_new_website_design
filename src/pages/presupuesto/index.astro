@@ -1,0 +1,760 @@
+---
+/**
+ * Calculadora de presupuesto (fase D). Asistente en 5 pasos + envío por email.
+ * Todo se calcula en el navegador con el mismo motor que usa el servidor (@models/presupuesto/calcular).
+ * La selección vive en la URL (?producto=…&q.<producto>.<pregunta>=…&plan=…&paso=…) para poder compartirla.
+ * Preselección desde las páginas de servicio: /presupuesto/?servicio=chatbots-con-ia
+ */
+import BaseLayout from '@views/layouts/BaseLayout.astro';
+import Breadcrumbs from '@views/components/service/Breadcrumbs.astro';
+import PrimeraCapa from '@views/components/legal/PrimeraCapa.astro';
+import { PLAZO_CONTACTO } from '@models/legal';
+import { breadcrumbLd } from '@models/seo';
+import { getCatalogo } from '@models/repositories/presupuesto.repo';
+import { euros } from '@models/presupuesto/calcular';
+import { TIPOS_CLIENTE } from '@models/presupuesto/lead';
+import { PLAZO_RESPUESTA } from '@models/contacto';
+import { PUBLIC_TURNSTILE_SITEKEY } from 'astro:env/client';
+
+const cat = getCatalogo();
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Calcula tu presupuesto', href: '/presupuesto/' },
+];
+const PASOS = ['Servicios', 'Detalles', 'Extras', 'Mantenimiento', 'Resultado'];
+const porGrupo = cat.grupos
+  .map((g) => ({ ...g, productos: cat.productos.filter((p) => p.grupo === g.id) }))
+  .filter((g) => g.productos.length);
+const valorInicial = (c: { min: number; max: number; incluidas: number; porDefecto?: number }) =>
+  c.porDefecto ?? Math.min(c.max, Math.max(c.min, c.incluidas));
+const catalogoJson = JSON.stringify(cat).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="Calcula tu presupuesto web, de IA o automatización | RunMyDev"
+  description="Precio orientativo al momento, con y sin IVA: chatbots con IA, automatizaciones, webs, tiendas online, reservas y cartas digitales. Sin llamadas y sin compromiso."
+  jsonLd={breadcrumbLd(migas)}
+  floatingCta={false}
+>
+  <section class="p-hero" aria-labelledby="p-title">
+    <div class="p-hero__grid grid-bg" aria-hidden="true"></div>
+    <div class="container-page p-hero__inner">
+      <Breadcrumbs migas={migas} />
+      <p class="eyebrow">Calculadora de presupuesto</p>
+      <h1 id="p-title">Tu precio en 1 minuto, sin llamadas.</h1>
+      <p class="p-lead">Elige lo que necesitas, responde unas preguntas y verás al momento un precio orientativo con y sin IVA, el plazo y la cuota de mantenimiento.</p>
+
+      <ol class="p-pasos" data-pasos>
+        {PASOS.map((p, i) => (
+          <li>
+            <button type="button" class="p-pasos__btn" data-ir={i} aria-current={i === 0 ? 'step' : undefined} disabled={i > 0}>
+              <span class="mono p-pasos__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="p-pasos__t">{p}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="p-main" aria-label="Calculadora">
+    <div class="container-page p-layout">
+      <form class="p-form" data-sel novalidate>
+        <!-- 1 · Servicios -->
+        <fieldset class="p-paso" data-paso="0">
+          <legend class="p-paso__titulo">¿Qué necesitas? <small>Puedes elegir varios.</small></legend>
+          {porGrupo.map((g) => (
+            <div class="p-grupo">
+              <h2 class="p-grupo__titulo">{g.nombre}</h2>
+              <div class="p-cards">
+                {g.productos.map((p) => (
+                  <label class="p-card">
+                    <input type="checkbox" name="producto" value={p.id} />
+                    <span class="p-card__cuerpo">
+                      <span class="p-card__check" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                      </span>
+                      <span class="p-card__nombre">{p.nombre}</span>
+                      <span class="p-card__desc">{p.descripcion}</span>
+                      <span class="p-card__precio mono">desde {euros(p.precioBase)} <small>+ IVA</small></span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p class="p-otro">¿No ves lo que buscas? <a href="/contacto/" class="link">Cuéntanoslo</a> y te preparamos un presupuesto a medida.</p>
+        </fieldset>
+
+        <!-- 2 · Detalles -->
+        <div class="p-paso" data-paso="1" hidden>
+          <h2 class="p-paso__titulo">Cuéntanos un poco más</h2>
+          {cat.productos.map((p) => (
+            <fieldset class="p-prod" data-prod={p.id} hidden disabled>
+              <legend class="p-prod__titulo">{p.nombre}</legend>
+              {p.preguntas.length === 0 && <p class="p-ayuda">No necesitamos más datos para este servicio.</p>}
+              {p.preguntas.map((q) => {
+                const name = `q.${p.id}.${q.id}`;
+                if (q.tipo === 'si_no')
+                  return (
+                    <label class="p-toggle">
+                      <input type="checkbox" name={name} value="si" />
+                      <span class="p-toggle__ui" aria-hidden="true"></span>
+                      <span class="p-toggle__texto">{q.texto}{q.ayuda && <small>{q.ayuda}</small>}</span>
+                      <span class="p-toggle__precio mono">+{euros(q.precio)}</span>
+                    </label>
+                  );
+                if (q.tipo === 'cantidad')
+                  return (
+                    <div class="p-q p-q--cantidad">
+                      <label class="p-q__titulo" for={name}>{q.texto}{q.ayuda && <small>{q.ayuda}</small>}</label>
+                      <div class="p-stepper">
+                        <button type="button" data-paso-n="-1" aria-label={`Menos ${q.cantidad.unidad}`}>−</button>
+                        <input id={name} type="number" name={name} inputmode="numeric" min={q.cantidad.min} max={q.cantidad.max} value={valorInicial(q.cantidad)} />
+                        <button type="button" data-paso-n="1" aria-label={`Más ${q.cantidad.unidad}`}>+</button>
+                      </div>
+                      <small class="p-q__nota">
+                        {q.cantidad.incluidas > 0 ? `Incluye ${q.cantidad.incluidas}. ` : ''}+{euros(q.cantidad.precioUnidad)} por cada {q.cantidad.unidad.replace(/s$/, "")} adicional.
+                      </small>
+                    </div>
+                  );
+                return (
+                  <fieldset class="p-q">
+                    <legend class="p-q__titulo">{q.texto}{q.ayuda && <small>{q.ayuda}</small>}{q.tipo === 'multiple' && <small>Marca las que quieras.</small>}</legend>
+                    <div class="p-chips">
+                      {q.opciones.map((o, i) => (
+                        <label class="p-chip">
+                          <input type={q.tipo === 'unica' ? 'radio' : 'checkbox'} name={name} value={o.id} checked={q.tipo === 'unica' && i === 0} />
+                          <span>{o.texto}{o.precio > 0 && <em class="mono">+{euros(o.precio)}</em>}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                );
+              })}
+            </fieldset>
+          ))}
+        </div>
+
+        <!-- 3 · Extras -->
+        <fieldset class="p-paso" data-paso="2" hidden>
+          <legend class="p-paso__titulo">¿Algo más? <small>Opcional.</small></legend>
+          <div class="p-extras">
+            {cat.extras.map((e) => (
+              <label class="p-toggle p-toggle--card">
+                <input type="checkbox" name="extra" value={e.id} />
+                <span class="p-toggle__ui" aria-hidden="true"></span>
+                <span class="p-toggle__texto">{e.texto}{e.descripcion && <small>{e.descripcion}</small>}</span>
+                <span class="p-toggle__precio mono">+{euros(e.precio)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- 4 · Mantenimiento -->
+        <fieldset class="p-paso" data-paso="3" hidden>
+          <legend class="p-paso__titulo">Y después del lanzamiento, ¿lo mantenemos? <small>Hemos marcado el plan que recomendamos para lo que has elegido. Sin permanencia.</small></legend>
+          <div class="p-planes">
+            {cat.planes.map((pl) => (
+              <label class="p-plan" data-plan={pl.id}>
+                <input type="radio" name="plan" value={pl.id} />
+                <span class="p-plan__cuerpo">
+                  <span class="p-plan__badge" hidden data-badge>Recomendado</span>
+                  <span class="p-plan__nombre">{pl.nombre}</span>
+                  <span class="p-plan__precio"><strong>{euros(pl.cuotaMensual)}</strong>/mes <small>+ IVA</small></span>
+                  <span class="p-plan__resumen">{pl.resumen}</span>
+                  <ul>{pl.incluye.map((i) => <li>{i}</li>)}</ul>
+                </span>
+              </label>
+            ))}
+          </div>
+          <label class="p-sinplan">
+            <input type="radio" name="plan" value="ninguno" />
+            <span>Sin mantenimiento <small>Tú te encargas de las actualizaciones, la seguridad y las copias.</small></span>
+          </label>
+          <p class="p-aviso" data-aviso-ia hidden>Los servicios con IA necesitan mantenimiento: el modelo, los costes de uso y las respuestas se revisan cada mes. Sin plan, ese uso se factura aparte.</p>
+          <p class="p-ayuda"><a href="/mantenimiento-web/" class="link">Comparar los planes en detalle</a></p>
+        </fieldset>
+
+        <!-- 5 · Resultado -->
+        <div class="p-paso" data-paso="4" hidden id="resultado" tabindex="-1">
+          <h2 class="p-paso__titulo">Tu presupuesto orientativo</h2>
+          <div class="p-res">
+            <div class="p-res__precio">
+              <span class="p-res__etq" data-r-etq>Precio orientativo</span>
+              <span class="p-res__cifra" data-r-rango>—</span>
+              <span class="p-res__iva" data-r-iva></span>
+            </div>
+            <dl class="p-res__datos">
+              <div><dt>Plazo estimado</dt><dd data-r-plazo>—</dd></div>
+              <div><dt>Mantenimiento</dt><dd data-r-cuota>—</dd></div>
+            </dl>
+          </div>
+          <details class="p-desglose" open>
+            <summary>Desglose</summary>
+            <table><tbody data-r-desglose></tbody></table>
+          </details>
+          <p class="p-legal">{cat.config.textoLegal}</p>
+          <div class="p-res__acciones">
+            <button type="button" class="p-btn" data-abrir-lead>Recibirlo por email <span aria-hidden="true">→</span></button>
+            <button type="button" class="p-btn p-btn--ghost" data-copiar>Copiar enlace</button>
+            <a href="/contacto/" class="link">Prefiero hablar con alguien</a>
+          </div>
+        </div>
+      </form>
+
+      <!-- 6 · Recibirlo por email -->
+      <div class="p-lead-card" data-lead-wrap hidden>
+        <form class="p-lead" data-lead novalidate>
+          <h2>Te lo enviamos por email</h2>
+          <p class="p-ayuda">Una persona del equipo lo revisará y te escribirá en {PLAZO_RESPUESTA} para confirmarte el precio definitivo.</p>
+          <div class="p-fila">
+            <label class="field">
+              <span>Nombre <em aria-hidden="true">*</em></span>
+              <input type="text" name="nombre" autocomplete="name" required minlength="2" maxlength="100" />
+            </label>
+            <label class="field">
+              <span>Email <em aria-hidden="true">*</em></span>
+              <input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="tu@empresa.com" />
+            </label>
+          </div>
+          <fieldset class="p-chips p-chips--tipo">
+            <legend>Eres… <em aria-hidden="true">*</em></legend>
+            {Object.entries(TIPOS_CLIENTE).map(([v, t]) => (
+              <label class="p-chip"><input type="radio" name="tipoCliente" value={v} required /><span>{t}</span></label>
+            ))}
+          </fieldset>
+          <div class="p-fila">
+            <label class="field">
+              <span>Empresa <small>(opcional)</small></span>
+              <input type="text" name="empresa" autocomplete="organization" maxlength="120" />
+            </label>
+            <label class="field">
+              <span>Teléfono <small>(opcional)</small></span>
+              <input type="tel" name="telefono" autocomplete="tel" maxlength="30" />
+            </label>
+          </div>
+          <label class="field">
+            <span>¿Algo que debamos saber? <small>(opcional)</small></span>
+            <textarea name="mensaje" rows="3" maxlength="3000" placeholder="Plazos, web actual, ejemplos que te gusten…"></textarea>
+          </label>
+
+          <input type="text" name="sitio" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <label class="check">
+            <input type="checkbox" name="privacidad" required />
+            <span>He leído y acepto la <a href="/privacidad/" class="link">política de privacidad</a>. <em aria-hidden="true">*</em></span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="newsletter" />
+            <span>Quiero recibir novedades y consejos de RunMyDev por email. <small>Opcional. Puedes darte de baja en cualquier momento.</small></span>
+          </label>
+
+          <div class="ts-slot" data-ts></div>
+          <p class="p-ts-msg" data-ts-msg hidden>Confirma que no eres un robot para enviarlo.</p>
+
+          <button type="submit" class="p-btn" data-submit>Enviarme el presupuesto <span aria-hidden="true">→</span></button>
+          <p class="p-estado" role="status" aria-live="polite" data-estado></p>
+
+          <PrimeraCapa
+            finalidad="enviarte el presupuesto, revisarlo contigo y, solo si marcas la casilla, enviarte novedades."
+            legitimacion="tu solicitud (medidas precontractuales) y, para las novedades, tu consentimiento."
+            conservacion={`${PLAZO_CONTACTO} si no llegamos a trabajar juntos.`}
+          />
+        </form>
+
+        <div class="p-ok" data-ok hidden tabindex="-1">
+          <span class="p-ok__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+          </span>
+          <h2 data-ok-titulo>¡Presupuesto enviado!</h2>
+          <p data-ok-texto></p>
+          <p class="p-ok__extra" data-ok-extra hidden>Y te hemos apuntado a nuestras novedades.</p>
+        </div>
+      </div>
+
+      <!-- Resumen en vivo: barra lateral en escritorio, barra inferior en móvil -->
+      <aside class="p-resumen" aria-label="Resumen del presupuesto">
+        <div class="p-resumen__caja">
+          <p class="p-resumen__etq" data-s-etq>Tu presupuesto</p>
+          <p class="p-resumen__cifra" aria-live="polite" data-s-rango>Elige un servicio</p>
+          <p class="p-resumen__iva" data-s-iva></p>
+          <dl class="p-resumen__datos" data-s-datos hidden>
+            <div><dt>Plazo</dt><dd data-s-plazo></dd></div>
+            <div><dt>Mantenimiento</dt><dd data-s-cuota></dd></div>
+          </dl>
+          <div class="p-nav">
+            <button type="button" class="p-btn p-btn--ghost" data-atras hidden>Atrás</button>
+            <button type="button" class="p-btn" data-siguiente disabled>Siguiente <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="p-resumen__nota">Orientativo y sin compromiso.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script type="application/json" id="catalogo" set:html={catalogoJson} />
+</BaseLayout>
+
+{PUBLIC_TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
+
+<script>
+  import { calcular, euros, seleccionDesdeEntradas, semanasTexto } from '@models/presupuesto/calcular';
+  import type { Catalogo, Resultado } from '@models/presupuesto/tipos';
+  import { verificador } from '@views/scripts/turnstile';
+
+  const cat = JSON.parse(document.getElementById('catalogo')!.textContent!) as Catalogo;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!;
+  const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+
+  const form = $<HTMLFormElement>('[data-sel]');
+  const pasos = $$('[data-paso]');
+  const botonesPaso = $$<HTMLButtonElement>('[data-ir]');
+  const btnSig = $<HTMLButtonElement>('[data-siguiente]');
+  const btnAtras = $<HTMLButtonElement>('[data-atras]');
+  const ULTIMO = pasos.length - 1;
+  let paso = 0;
+  let planTocado = false;
+  let resultado: Resultado;
+
+  const entradas = () => [...new FormData(form).entries()].map(([k, v]) => [k, String(v)] as [string, string]);
+  const elegidos = () => $$<HTMLInputElement>('input[name="producto"]:checked', form).map((i) => i.value);
+  const rango = (min: number, max: number) => (min === max ? euros(min) : `${euros(min)} – ${euros(max)}`);
+
+  /* ── Estado ⇄ URL ─────────────────────────────────────── */
+  function restaurar() {
+    const q = new URLSearchParams(location.search);
+    const servicio = q.get('servicio');
+    const marcar = (name: string, value: string) => {
+      const input = form.querySelector<HTMLInputElement>(`[name="${CSS.escape(name)}"][value="${CSS.escape(value)}"]`);
+      if (input) input.checked = true;
+    };
+    if (servicio) marcar('producto', cat.alias[servicio] ?? servicio);
+    for (const [k, v] of q) {
+      if (k === 'producto') marcar(k, cat.alias[v] ?? v);
+      else if (k === 'extra') marcar(k, v);
+      else if (k === 'plan') { marcar(k, v); planTocado = true; }
+      else if (k.startsWith('q.')) {
+        const el = form.querySelector<HTMLInputElement>(`[name="${CSS.escape(k)}"]`);
+        if (!el) continue;
+        if (el.type === 'number') el.value = v;
+        else if (el.type === 'checkbox' && el.value === 'si') el.checked = v === 'si';
+        else marcar(k, v);
+      }
+    }
+    const p = Number(q.get('paso'));
+    return location.hash === '#resultado' && elegidos().length ? ULTIMO : Number.isInteger(p) && p > 0 && elegidos().length ? Math.min(p, ULTIMO) : 0;
+  }
+
+  function guardarUrl() {
+    const q = new URLSearchParams(entradas());
+    if (!planTocado) q.delete('plan'); // así, al reabrir el enlace, se sigue recomendando el plan
+    if (paso) q.set('paso', String(paso));
+    history.replaceState(null, '', `${location.pathname}${q.size ? `?${q}` : ''}`);
+  }
+
+  /* ── Cálculo y pintado ────────────────────────────────── */
+  function actualizar() {
+    const ids = elegidos();
+
+    // Solo se envían los detalles de los productos elegidos (los fieldsets desactivados no entran en FormData)
+    for (const fs of $$<HTMLFieldSetElement>('[data-prod]', form)) {
+      const activo = ids.includes(fs.dataset.prod!);
+      fs.hidden = !activo;
+      fs.disabled = !activo;
+    }
+
+    // Plan: el recomendado, salvo que el usuario haya elegido otro
+    const conIa = ids.some((id) => cat.productos.find((p) => p.id === id)?.grupo === 'ia');
+    resultado = calcular(cat, seleccionDesdeEntradas(cat, entradas()));
+    const rec = resultado.planRecomendado;
+    for (const el of $$('[data-plan]')) $('[data-badge]', el).hidden = el.dataset.plan !== rec;
+    if (!planTocado) {
+      const radio = form.querySelector<HTMLInputElement>(`input[name="plan"][value="${rec ?? 'ninguno'}"]`);
+      if (radio) radio.checked = true;
+      resultado = calcular(cat, seleccionDesdeEntradas(cat, entradas()));
+    }
+    $('[data-aviso-ia]').hidden = !(conIa && !resultado.plan);
+
+    const r = resultado;
+    const hay = r.productos.length > 0;
+    const etq = r.aMedida ? 'Desde' : 'Precio orientativo';
+    const cuota = r.plan ? `${euros(r.cuotaMensual)}/mes + IVA` : 'Sin plan';
+
+    // Resumen lateral
+    $('[data-s-etq]').textContent = hay ? etq : 'Tu presupuesto';
+    $('[data-s-rango]').textContent = hay ? `${rango(r.min, r.max)} + IVA` : 'Elige un servicio';
+    $('[data-s-iva]').textContent = hay ? `${rango(r.minConIva, r.maxConIva)} IVA incluido` : '';
+    $('[data-s-datos]').hidden = !hay;
+    $('[data-s-plazo]').textContent = semanasTexto(r.plazo);
+    $('[data-s-cuota]').textContent = cuota;
+
+    // Paso 5
+    $('[data-r-etq]').textContent = etq;
+    $('[data-r-rango]').textContent = `${rango(r.min, r.max)}`;
+    $('[data-r-iva]').textContent = `+ IVA · ${rango(r.minConIva, r.maxConIva)} IVA incluido`;
+    $('[data-r-plazo]').textContent = semanasTexto(r.plazo);
+    $('[data-r-cuota]').textContent = r.plan ? `${r.plan.nombre} · ${euros(r.cuotaMensual)}/mes + IVA (${euros(r.cuotaMensualConIva)} con IVA)` : 'Sin plan de mantenimiento';
+    const nombres = new Set(cat.productos.map((p) => p.nombre));
+    $('[data-r-desglose]').replaceChildren(
+      ...r.desglose.map((l) => {
+        const tr = document.createElement('tr');
+        const principal = Boolean(l.producto) && nombres.has(l.concepto);
+        if (principal) tr.className = 'is-prod';
+        const a = document.createElement('td');
+        a.textContent = l.concepto;
+        const b = document.createElement('td');
+        b.textContent = `${principal ? '' : '+ '}${euros(l.precio)}`;
+        tr.append(a, b);
+        return tr;
+      }),
+    );
+
+    btnSig.disabled = !hay;
+    botonesPaso.forEach((b, i) => (b.disabled = i > 0 && !hay));
+    guardarUrl();
+  }
+
+  /* ── Navegación ───────────────────────────────────────── */
+  function irA(n: number, foco = true) {
+    if (n > 0 && !elegidos().length) n = 0;
+    paso = Math.max(0, Math.min(ULTIMO, n));
+    pasos.forEach((el, i) => (el.hidden = i !== paso));
+    botonesPaso.forEach((b, i) => {
+      b.toggleAttribute('aria-current', i === paso);
+      if (i === paso) b.setAttribute('aria-current', 'step');
+      b.classList.toggle('is-hecho', i < paso);
+    });
+    btnAtras.hidden = paso === 0;
+    btnSig.hidden = paso === ULTIMO;
+    btnSig.querySelector('span')?.previousSibling?.replaceWith(paso === ULTIMO - 1 ? 'Ver presupuesto ' : 'Siguiente ');
+    document.body.classList.toggle('p-en-resultado', paso === ULTIMO);
+    guardarUrl();
+    if (foco) {
+      const destino = pasos[paso];
+      const titulo = destino.querySelector<HTMLElement>('.p-paso__titulo');
+      (paso === ULTIMO ? destino : titulo ?? destino).setAttribute('tabindex', '-1');
+      (paso === ULTIMO ? destino : titulo ?? destino).focus({ preventScroll: true });
+      $('.p-main').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  btnSig.addEventListener('click', () => irA(paso + 1));
+  btnAtras.addEventListener('click', () => irA(paso - 1));
+  botonesPaso.forEach((b) => b.addEventListener('click', () => irA(Number(b.dataset.ir))));
+
+  form.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'plan') planTocado = true;
+    if (t.type === 'number') t.value = String(Math.min(Number(t.max), Math.max(Number(t.min), Math.round(Number(t.value) || Number(t.min)))));
+    actualizar();
+  });
+  form.addEventListener('input', (e) => {
+    if ((e.target as HTMLInputElement).type === 'number') actualizar();
+  });
+  form.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-paso-n]');
+    if (!b) return;
+    const input = b.parentElement!.querySelector<HTMLInputElement>('input')!;
+    input.value = String(Math.min(Number(input.max), Math.max(Number(input.min), Number(input.value) + Number(b.dataset.pasoN))));
+    actualizar();
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+
+  /* ── Copiar enlace ────────────────────────────────────── */
+  $('[data-copiar]').addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(`${location.origin}${location.pathname}${location.search}#resultado`);
+      b.textContent = 'Enlace copiado ✓';
+    } catch {
+      b.textContent = 'No se pudo copiar';
+    }
+    setTimeout(() => (b.textContent = 'Copiar enlace'), 2500);
+  });
+
+  /* ── Paso 6: recibirlo por email ──────────────────────── */
+  const leadWrap = $('[data-lead-wrap]');
+  const lead = $<HTMLFormElement>('[data-lead]');
+  const estado = $('[data-estado]');
+  const enviar = $<HTMLButtonElement>('[data-submit]');
+  const tsMsg = $('[data-ts-msg]');
+  const token = verificador($('[data-ts]'), tsMsg);
+
+  $('[data-abrir-lead]').addEventListener('click', () => {
+    leadWrap.hidden = false;
+    leadWrap.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    lead.querySelector<HTMLInputElement>('[name="nombre"]')!.focus({ preventScroll: true });
+  });
+
+  function error(msg: string, campo?: HTMLElement) {
+    estado.textContent = msg;
+    estado.className = 'p-estado is-error';
+    campo?.focus();
+  }
+
+  lead.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(lead);
+    const nombre = String(fd.get('nombre') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    estado.className = 'p-estado';
+    if (nombre.length < 2) return error('Dinos cómo te llamas.', lead.nombre);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return error('Revisa el email: ahí te enviaremos el presupuesto.', lead.email);
+    if (!fd.get('tipoCliente')) return error('Indica si eres particular, autónomo o empresa.', lead.querySelector<HTMLInputElement>('[name="tipoCliente"]')!);
+    if (!fd.get('privacidad')) return error('Necesitamos que aceptes la política de privacidad para enviarte el presupuesto.', lead.privacidad);
+    if (!resultado.productos.length) return error('Elige al menos un servicio.');
+
+    enviar.disabled = true;
+    estado.textContent = 'Enviando…';
+    try {
+      const r = await fetch('/api/presupuesto/', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          seleccion: entradas(),
+          nombre,
+          email,
+          tipoCliente: fd.get('tipoCliente'),
+          empresa: fd.get('empresa'),
+          telefono: fd.get('telefono'),
+          mensaje: fd.get('mensaje'),
+          privacidad: true,
+          newsletter: fd.get('newsletter') === 'on',
+          sitio: fd.get('sitio') || '',
+          turnstile: await token(),
+        }),
+      });
+      const res = (await r.json().catch(() => ({}))) as { ok?: boolean; enviadoACliente?: boolean; suscrito?: boolean; error?: string };
+      if (!r.ok || !res.ok) throw new Error(res.error || 'No hemos podido enviarlo. Inténtalo de nuevo.');
+
+      $('[data-ok-titulo]').textContent = `¡Hecho, ${nombre.split(/\s+/)[0]}!`;
+      $('[data-ok-texto]').textContent = res.enviadoACliente === false
+        ? 'Hemos recibido tu presupuesto, pero no hemos podido enviarte la copia. Te escribiremos igualmente.'
+        : `Te lo hemos enviado a ${email} (revisa también la carpeta de spam). Te escribiremos para confirmarte el precio definitivo.`;
+      $('[data-ok-extra]').hidden = !res.suscrito;
+      lead.hidden = true;
+      const ok = $('[data-ok]');
+      ok.hidden = false;
+      ok.focus();
+    } catch (err) {
+      error(err instanceof Error ? err.message : 'No hemos podido enviarlo.');
+    } finally {
+      enviar.disabled = false;
+      tsMsg.hidden = true;
+    }
+  });
+
+  /* ── Arranque ─────────────────────────────────────────── */
+  const inicial = restaurar();
+  actualizar();
+  irA(inicial, false);
+</script>
+
+<style>
+  .p-hero { position: relative; overflow: clip; padding-top: clamp(7.5rem, 14vh, 10rem); padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .p-hero__grid { position: absolute; inset: 0; pointer-events: none; }
+  .p-hero__inner { position: relative; }
+  .p-hero__inner :global(.migas) { margin-bottom: 2.5rem; }
+  h1 { max-width: 16ch; font-size: var(--step-7); line-height: 1.04; letter-spacing: -0.03em; }
+  .p-lead { max-width: 40rem; margin-top: 1.25rem; font-size: var(--step-1); line-height: 1.5; color: var(--muted); }
+
+  /* Indicador de pasos */
+  .p-pasos { display: flex; gap: .5rem; margin: 2.5rem 0 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .p-pasos li { flex: 1 0 auto; }
+  .p-pasos__btn { display: flex; align-items: center; gap: .6rem; width: 100%; padding: .6rem .9rem .6rem .6rem; border: 0; border-radius: var(--r-pill); background: var(--frost); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font: inherit; font-size: .875rem; cursor: pointer; }
+  .p-pasos__btn:disabled { cursor: not-allowed; opacity: .5; }
+  .p-pasos__n { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; font-size: .75rem; background: var(--frost-2); }
+  .p-pasos__btn[aria-current='step'] { color: var(--graphite); box-shadow: inset 0 0 0 1px var(--run); background: rgb(0 149 255 / .1); }
+  .p-pasos__btn[aria-current='step'] .p-pasos__n { color: var(--on-run); background: var(--run); }
+  .p-pasos__btn:global(.is-hecho) .p-pasos__n { color: var(--run); background: rgb(0 149 255 / .15); }
+  @media (max-width: 40rem) { .p-pasos__btn:not([aria-current='step']) .p-pasos__t { display: none; } }
+
+  /* Layout */
+  .p-main { padding-bottom: clamp(6rem, 10vw, 8rem); scroll-margin-top: 5rem; }
+  .p-layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 64rem) {
+    .p-layout { grid-template-columns: minmax(0, 1fr) 20rem; }
+    .p-form, .p-lead-card { grid-column: 1; }
+    .p-resumen { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 6rem; }
+  }
+
+  .p-paso { display: grid; gap: 1.75rem; min-width: 0; margin: 0; padding: 0; border: 0; outline: none; }
+  .p-paso[hidden] { display: none; }
+  .p-paso__titulo { display: grid; gap: .35rem; padding: 0; font-family: var(--font-display); font-size: var(--step-4); line-height: 1.2; letter-spacing: -0.02em; color: var(--graphite); outline: none; }
+  .p-paso__titulo small, .p-q__titulo small { font-family: var(--font-body); font-size: .9375rem; letter-spacing: 0; color: var(--muted); font-weight: 400; }
+  .p-ayuda { font-size: .9375rem; color: var(--muted); }
+
+  /* Paso 1: tarjetas de producto */
+  .p-grupo { display: grid; gap: .85rem; }
+  .p-grupo__titulo { font-size: .8125rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
+  .p-cards { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .p-card { position: relative; cursor: pointer; }
+  .p-card input { position: absolute; opacity: 0; pointer-events: none; }
+  .p-card__cuerpo { display: grid; gap: .45rem; height: 100%; padding: 1.15rem 1.2rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .15s, background .15s; }
+  .p-card:hover .p-card__cuerpo { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .p-card input:checked + .p-card__cuerpo { background: rgb(0 149 255 / .08); box-shadow: inset 0 0 0 1.5px var(--run); }
+  .p-card input:focus-visible + .p-card__cuerpo { outline: 2px solid var(--run); outline-offset: 2px; }
+  .p-card__check { position: absolute; top: .9rem; right: .9rem; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); color: transparent; transition: background .15s, color .15s; }
+  .p-card__check svg { width: .8rem; height: .8rem; }
+  .p-card input:checked + .p-card__cuerpo .p-card__check { background: var(--run); color: var(--on-run); box-shadow: none; }
+  .p-card__nombre { padding-right: 1.75rem; font-weight: 600; color: var(--graphite); }
+  .p-card__desc { font-size: .875rem; line-height: 1.45; color: var(--muted); }
+  .p-card__precio { margin-top: auto; padding-top: .35rem; font-size: .8125rem; color: var(--run-ink); }
+  .p-card__precio small { color: var(--faint); }
+  .p-otro { font-size: .9375rem; color: var(--muted); }
+
+  /* Paso 2: preguntas */
+  .p-prod { display: grid; gap: 1.4rem; min-width: 0; margin: 0; padding: clamp(1.25rem, 3vw, 1.75rem); border: 0; border-radius: var(--r-cell); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .p-prod[hidden] { display: none; }
+  .p-prod__titulo { float: left; width: 100%; margin-bottom: .25rem; padding: 0; font-weight: 600; font-size: var(--step-2); color: var(--graphite); }
+  .p-prod__titulo + * { clear: both; }
+  .p-q { display: grid; gap: .65rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .p-q__titulo { display: grid; gap: .2rem; padding: 0; font-size: .9375rem; font-weight: 500; color: var(--graphite); }
+  .p-q__nota { font-size: .8125rem; color: var(--faint); }
+
+  .p-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; border: 0; }
+  .p-chip { position: relative; cursor: pointer; }
+  .p-chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .p-chip span { display: inline-flex; align-items: baseline; gap: .5rem; padding: .55rem .95rem; border-radius: var(--r-pill); font-size: .875rem; color: var(--graphite); background: var(--frost); box-shadow: inset 0 0 0 1px var(--line); transition: background .15s, box-shadow .15s, color .15s; }
+  .p-chip em { font-style: normal; font-size: .75rem; color: var(--faint); }
+  .p-chip:hover span { box-shadow: inset 0 0 0 1px var(--muted); }
+  .p-chip input:checked + span { color: var(--run-ink); background: rgb(0 149 255 / .12); box-shadow: inset 0 0 0 1px var(--run); }
+  .p-chip input:checked + span em { color: var(--run-ink); }
+  .p-chip input:focus-visible + span { outline: 2px solid var(--run); outline-offset: 2px; }
+  .p-chips--tipo legend { margin-bottom: .6rem; padding: 0; font-size: .875rem; color: var(--muted); }
+  .p-chips--tipo legend em { font-style: normal; color: var(--run); }
+
+  .p-stepper { display: inline-flex; align-items: center; width: max-content; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line); background: var(--frost); }
+  .p-stepper button { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: var(--graphite); font-size: 1.25rem; cursor: pointer; }
+  .p-stepper button:hover { color: var(--run); }
+  .p-stepper input { width: 3.5rem; height: 2.75rem; border: 0; background: none; color: var(--graphite); font: inherit; font-size: 1.0625rem; font-weight: 600; text-align: center; -moz-appearance: textfield; appearance: textfield; outline: none; }
+  .p-stepper input::-webkit-inner-spin-button, .p-stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .p-stepper:focus-within { box-shadow: inset 0 0 0 1px var(--run), 0 0 0 4px rgb(0 149 255 / .15); }
+
+  /* Interruptores (sí/no y extras) */
+  .p-toggle { display: grid; grid-template-columns: auto 1fr auto; gap: .85rem; align-items: center; cursor: pointer; }
+  .p-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+  .p-toggle__ui { position: relative; width: 2.6rem; height: 1.5rem; border-radius: var(--r-pill); background: var(--frost-2); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background .2s; }
+  .p-toggle__ui::after { content: ''; position: absolute; top: .1875rem; left: .1875rem; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--muted); transition: transform .2s var(--ease-out), background .2s; }
+  .p-toggle input:checked + .p-toggle__ui { background: var(--run); box-shadow: none; }
+  .p-toggle input:checked + .p-toggle__ui::after { transform: translateX(1.1rem); background: #fff; }
+  .p-toggle input:focus-visible + .p-toggle__ui { outline: 2px solid var(--run); outline-offset: 2px; }
+  .p-toggle__texto { display: grid; gap: .15rem; font-size: .9375rem; color: var(--graphite); }
+  .p-toggle__texto small { font-size: .8125rem; color: var(--muted); }
+  .p-toggle__precio { font-size: .8125rem; color: var(--faint); white-space: nowrap; }
+  .p-toggle input:checked ~ .p-toggle__precio { color: var(--run-ink); }
+  .p-extras { display: grid; gap: .6rem; }
+  .p-toggle--card { padding: 1rem 1.15rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .p-toggle--card:has(input:checked) { box-shadow: inset 0 0 0 1.5px var(--run); background: rgb(0 149 255 / .06); }
+
+  /* Paso 4: planes */
+  .p-planes { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .p-plan { position: relative; cursor: pointer; }
+  .p-plan input { position: absolute; opacity: 0; pointer-events: none; }
+  .p-plan__cuerpo { display: grid; align-content: start; gap: .5rem; height: 100%; padding: 1.35rem 1.25rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .15s, background .15s; }
+  .p-plan input:checked + .p-plan__cuerpo { background: rgb(0 149 255 / .08); box-shadow: inset 0 0 0 1.5px var(--run); }
+  .p-plan input:focus-visible + .p-plan__cuerpo { outline: 2px solid var(--run); outline-offset: 2px; }
+  .p-plan__badge { justify-self: start; padding: .2rem .6rem; border-radius: var(--r-pill); font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--on-run); background: var(--run); }
+  .p-plan__badge[hidden] { display: none; }
+  .p-plan__nombre { font-weight: 600; font-size: var(--step-1); color: var(--graphite); }
+  .p-plan__precio { color: var(--muted); }
+  .p-plan__precio strong { font-family: var(--font-display); font-size: var(--step-4); color: var(--graphite); }
+  .p-plan__precio small { color: var(--faint); }
+  .p-plan__resumen { font-size: .875rem; line-height: 1.45; color: var(--muted); }
+  .p-plan ul { display: grid; gap: .3rem; margin: .25rem 0 0; padding: 0; list-style: none; font-size: .8125rem; color: var(--graphite); }
+  .p-plan li::before { content: '✓'; margin-right: .5rem; color: var(--ok); }
+  .p-sinplan { display: flex; gap: .7rem; align-items: flex-start; font-size: .9375rem; color: var(--graphite); cursor: pointer; }
+  .p-sinplan input { margin-top: .25rem; accent-color: var(--run); }
+  .p-sinplan small { display: block; color: var(--muted); }
+  .p-aviso { padding: .85rem 1rem; border-radius: var(--r-input); font-size: .9375rem; line-height: 1.45; color: var(--graphite); background: rgb(245 181 68 / .1); box-shadow: inset 3px 0 0 var(--warn); }
+  .p-aviso[hidden] { display: none; }
+
+  /* Paso 5: resultado */
+  .p-res { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--r-stage); background: var(--bone); color: var(--on-bone); }
+  @media (min-width: 48rem) { .p-res { grid-template-columns: 1.4fr 1fr; align-items: end; } }
+  .p-res__precio { display: grid; gap: .3rem; }
+  .p-res__etq { font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; opacity: .75; }
+  .p-res__cifra { font-family: var(--font-display); font-size: var(--step-6); line-height: 1.05; letter-spacing: -0.03em; }
+  .p-res__iva { opacity: .8; }
+  .p-res__datos { display: grid; gap: .75rem; margin: 0; }
+  .p-res__datos dt { font-size: .8125rem; opacity: .75; }
+  .p-res__datos dd { margin: 0; font-weight: 600; }
+  .p-desglose { padding: 1rem 1.25rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .p-desglose summary { cursor: pointer; font-weight: 500; color: var(--graphite); }
+  .p-desglose table { width: 100%; margin-top: .75rem; border-collapse: collapse; font-size: .9375rem; }
+  .p-desglose :global(td) { padding: .5rem 0 .5rem 1rem; border-top: 1px solid var(--line); color: var(--muted); }
+  .p-desglose :global(td:last-child) { text-align: right; white-space: nowrap; font-family: var(--font-mono); font-size: .8125rem; }
+  .p-desglose :global(tr.is-prod td) { padding-left: 0; font-weight: 600; color: var(--graphite); }
+  .p-legal { font-size: .8125rem; line-height: 1.5; color: var(--faint); }
+  .p-res__acciones { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: center; }
+
+  /* Botones */
+  .p-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 3rem; padding: 0 1.5rem; border: 0; border-radius: var(--r-pill); background: var(--run); color: var(--on-run); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; box-shadow: inset 0 1px 1px rgb(255 255 255 / .28), 0 6px 24px -6px rgb(0 149 255 / .55); }
+  .p-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .p-btn[hidden] { display: none; }
+  .p-btn--ghost { background: var(--frost); color: var(--graphite); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+  /* Resumen en vivo */
+  .p-resumen__caja { display: grid; gap: .5rem; padding: 1.5rem; border-radius: var(--r-stage); background: var(--surface); box-shadow: var(--shadow-float), 0 0 0 1px var(--line); }
+  .p-resumen__etq { font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
+  .p-resumen__cifra { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.2; color: var(--graphite); }
+  .p-resumen__iva { font-size: .875rem; color: var(--muted); }
+  .p-resumen__datos { display: grid; gap: .4rem; margin: .5rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); font-size: .875rem; }
+  .p-resumen__datos[hidden] { display: none; }
+  .p-resumen__datos div { display: flex; justify-content: space-between; gap: 1rem; }
+  .p-resumen__datos dt { color: var(--muted); }
+  .p-resumen__datos dd { margin: 0; color: var(--graphite); text-align: right; }
+  .p-nav { display: flex; gap: .5rem; margin-top: .75rem; }
+  .p-nav .p-btn { flex: 1; }
+  .p-resumen__nota { font-size: .75rem; color: var(--faint); text-align: center; }
+
+  /* Móvil: el resumen es una barra fija abajo */
+  @media (max-width: 63.99rem) {
+    .p-resumen { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; }
+    .p-resumen__caja { grid-template-columns: 1fr auto; align-items: center; gap: .15rem .75rem; padding: .85rem 1rem calc(.85rem + env(safe-area-inset-bottom)); border-radius: var(--r-stage) var(--r-stage) 0 0; background: var(--glass-tint); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .p-resumen__etq, .p-resumen__datos, .p-resumen__nota { display: none; }
+    .p-resumen__cifra { grid-column: 1; font-size: 1.0625rem; }
+    .p-resumen__iva { grid-column: 1; font-size: .75rem; }
+    .p-nav { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+    .p-nav .p-btn { height: 2.75rem; padding: 0 1.1rem; }
+    :global(body.p-en-resultado) .p-resumen { display: none; }
+  }
+
+  /* Paso 6: lead */
+  .p-lead-card { padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--r-stage); background: var(--surface); box-shadow: var(--shadow-float), 0 0 0 1px var(--line); scroll-margin-top: 6rem; }
+  .p-lead-card[hidden] { display: none; }
+  .p-lead { display: grid; gap: 1rem; }
+  .p-lead h2 { font-size: var(--step-4); }
+  .p-fila { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 40rem) { .p-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .field { display: grid; gap: .4rem; font-size: .875rem; color: var(--muted); }
+  .field em, .check em { font-style: normal; color: var(--run); }
+  .field small { color: var(--faint); }
+  .field input, .field textarea { width: 100%; padding: 0 1rem; border: 0; border-radius: var(--r-input); background: rgb(199 211 234 / .06); box-shadow: inset 0 0 0 1px var(--line); color: var(--graphite); font: inherit; font-size: 1rem; outline: none; }
+  .field input { height: 2.875rem; }
+  .field textarea { padding-block: .8rem; resize: vertical; line-height: 1.5; }
+  .field input:focus, .field textarea:focus { box-shadow: inset 0 0 0 1px var(--run), 0 0 0 4px rgb(0 149 255 / .15); }
+  .check { display: flex; gap: .7rem; align-items: flex-start; font-size: .875rem; line-height: 1.45; color: var(--graphite); cursor: pointer; }
+  .check input { width: 1.05rem; height: 1.05rem; margin-top: .15rem; flex: none; accent-color: var(--run); }
+  .check small { display: block; color: var(--faint); }
+  .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .ts-slot:empty { display: none; }
+  .ts-slot { display: flex; justify-content: center; }
+  .p-ts-msg { font-size: .875rem; color: var(--muted); text-align: center; }
+  .p-lead .p-btn { justify-self: stretch; }
+  @media (min-width: 40rem) { .p-lead .p-btn { justify-self: start; } }
+  .p-estado { min-height: 1.4em; font-size: .9375rem; color: var(--muted); }
+  .p-estado:global(.is-error) { color: var(--bad); }
+
+  .p-ok { display: grid; justify-items: start; gap: 1rem; outline: none; }
+  .p-ok[hidden] { display: none; }
+  .p-ok__icon { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; color: var(--ok); background: rgb(24 196 160 / .12); }
+  .p-ok__icon svg { width: 1.6rem; height: 1.6rem; }
+  .p-ok h2 { font-size: var(--step-4); line-height: 1.15; }
+  .p-ok p { color: var(--muted); line-height: 1.55; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .p-toggle__ui, .p-toggle__ui::after, .p-card__cuerpo, .p-chip span, .p-plan__cuerpo { transition: none; }
+  }
+</style>

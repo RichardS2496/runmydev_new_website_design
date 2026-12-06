@@ -40,7 +40,7 @@ Reorganizar los servicios según la nueva prioridad comercial. Cada grupo tendr�
 | 4 | Problema → solución | 3 pilares (ya existe `pilares` en el esquema) | |
 | 5 | Qué incluye | Lista de entregables | |
 | 6 | Cómo funciona | Proceso en 4 pasos (reutiliza `Process`, adaptado) | |
-| 7 | Demo o visual | Captura, mockup o demo interactiva (en IA, el propio chatbot) | |
+| 7 | Demo o visual | Captura, mockup o demo interactiva (en IA, un vídeo o GIF del chatbot: el chat real solo está en el área cliente) | |
 | 8 | Casos | Proyectos del portafolio filtrados por este servicio | enlazado interno |
 | 9 | Precio orientativo | «Desde X € + IVA», con su versión con IVA incluido y un CTA a la calculadora con el servicio preseleccionado | |
 | 10 | Mantenimiento | Qué plan se recomienda para este servicio | venta cruzada |

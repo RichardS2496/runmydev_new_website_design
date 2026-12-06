@@ -1,0 +1,10 @@
+---
+/** Muestra un dato del titular o, si aún no está rellenado en src/models/legal.ts, una marca «pendiente». */
+interface Props {
+  valor: string | null | undefined;
+  etiqueta: string;
+}
+const { valor, etiqueta } = Astro.props;
+---
+
+{valor ? <Fragment>{valor}</Fragment> : <mark class="pend">[{etiqueta}: pendiente]</mark>}

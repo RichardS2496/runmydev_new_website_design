@@ -5,6 +5,8 @@
  */
 import BaseLayout from '@views/layouts/BaseLayout.astro';
 import Breadcrumbs from '@views/components/service/Breadcrumbs.astro';
+import PrimeraCapa from '@views/components/legal/PrimeraCapa.astro';
+import { PLAZO_CONTACTO } from '@models/legal';
 import { breadcrumbLd } from '@models/seo';
 import { site } from '@models/site';
 import { NECESIDADES, PLAZO_RESPUESTA } from '@models/contacto';
@@ -113,12 +115,11 @@ const pasos = [
             <button type="submit" class="c-btn" data-submit>Enviar mensaje <span aria-hidden="true">→</span></button>
             <p class="c-estado" role="status" aria-live="polite" data-estado></p>
 
-            <p class="legal">
-              <strong>Responsable:</strong> RunMyDev. <strong>Finalidad:</strong> responder a tu consulta y, solo si marcas la casilla, enviarte novedades.
-              <strong>Legitimación:</strong> tu solicitud (medidas precontractuales) y, para las novedades, tu consentimiento. <strong>Conservación:</strong> 12 meses si no llegamos a trabajar juntos.
-              <strong>Destinatarios:</strong> proveedores tecnológicos con contrato de encargo (envío de email); no se ceden datos a terceros.
-              <strong>Derechos:</strong> acceso, rectificación, supresión y otros, en la <a href="/privacidad/" class="link">política de privacidad</a>.
-            </p>
+            <PrimeraCapa
+              finalidad="responder a tu consulta y, solo si marcas la casilla, enviarte novedades."
+              legitimacion="tu solicitud (medidas precontractuales) y, para las novedades, tu consentimiento."
+              conservacion={`${PLAZO_CONTACTO} si no llegamos a trabajar juntos.`}
+            />
           </form>
 
           <div class="c-ok" data-ok hidden tabindex="-1">
@@ -293,7 +294,6 @@ const pasos = [
   .c-btn:disabled { opacity: .6; cursor: progress; }
   .c-estado { min-height: 1.4em; font-size: .9375rem; color: var(--muted); }
   .c-estado:global(.is-error) { color: var(--bad); }
-  .legal { font-size: .6875rem; line-height: 1.5; color: var(--faint); }
 
   .c-ok { display: grid; justify-items: start; gap: 1rem; outline: none; }
   .c-ok__icon { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; color: var(--ok); background: rgb(24 196 160 / .12); }

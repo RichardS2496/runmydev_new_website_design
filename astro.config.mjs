@@ -3,6 +3,7 @@ import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
+import rehypeFiguras from './src/lib/rehype-figuras.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -27,6 +28,10 @@ export default defineConfig({
       PUBLIC_TURNSTILE_SITEKEY: envField.string({ context: 'client', access: 'public', optional: true }),
       TURNSTILE_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
+  },
+  markdown: {
+    // Imágenes con título en el Markdown → <figure> con pie de foto
+    rehypePlugins: [rehypeFiguras],
   },
   vite: {
     plugins: [tailwindcss()],
