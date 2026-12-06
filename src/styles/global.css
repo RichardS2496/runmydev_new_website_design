@@ -1,7 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
-@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/doto";
 @import "./tokens.css";
 @import "./glass.css";
 @import "./motion.css";
@@ -21,6 +22,8 @@
 }
 
 @layer base {
+  /* clip (no hidden): recorta desbordes horizontales sin romper position: sticky */
+  html, body { overflow-x: clip; }
   html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
@@ -37,7 +40,8 @@
     font-family: var(--font-body);
     font-size: var(--step-0);
     line-height: 1.5;
-    font-feature-settings: "ss01", "cv11";
+    font-feature-settings: "cv11", "ss03";
+    letter-spacing: -0.01em;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     transition: background-color .2s var(--ease-out), color .2s var(--ease-out);
@@ -87,10 +91,10 @@
     .container-page { width: min(100% - 4rem, var(--page-max)); }
   }
 
-  .section { padding-block: clamp(4rem, 8vw, 7.5rem); }
+  .section { padding-block: clamp(2.75rem, 5vw, 4.5rem); }
 
   /* Cabecera de sección: etiqueta mono + título + bajada */
-  .section-head { max-width: 48rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .section-head { max-width: 48rem; margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
   .section-head h2 { font-size: var(--step-5); }
   .section-head p { margin-top: 1rem; color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 60ch; }
 
@@ -108,8 +112,9 @@
     align-items: center;
     gap: .75rem;
     margin-bottom: 1.25rem;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
+    font-family: var(--font-dot);
+    font-size: .9375rem;
+    font-weight: 600;
     line-height: 1;
     letter-spacing: .1em;
     text-transform: uppercase;

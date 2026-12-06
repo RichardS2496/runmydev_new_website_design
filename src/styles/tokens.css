@@ -5,9 +5,11 @@
  * La menta de la marca queda como color de métrica positiva.
  */
 :root {
-  --font-body: "Geist Variable", "Geologica Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk Variable", "Geist Variable", system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Authkit usa Untitled Sans, aeonikPro y dotDigital (comerciales). Equivalentes libres: */
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;      /* ≈ Untitled Sans */
+  --font-display: "Manrope Variable", "Inter Variable", system-ui, sans-serif;                 /* ≈ aeonikPro */
+  --font-dot: "Doto Variable", "JetBrains Mono Variable", ui-monospace, monospace;             /* ≈ dotDigital */
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Escala 1.2 sobre 16 px; el display llega a 72 px */
   --step--2: 0.75rem;

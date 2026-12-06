@@ -11,9 +11,9 @@ interface Props {
 }
 const { proyectos, servicios } = Astro.props;
 const nombreServicio = Object.fromEntries(servicios.map((s) => [s.id, s.data.nombre]));
-
-// Filas alternas: ancha + estrecha, estrecha + ancha
-const ancho = (i: number) => i === 0 || i === 3;
+// La tarjeta final rellena los huecos de la última fila (o ocupa una fila entera si no hay huecos)
+const hueco3 = (3 - (proyectos.length % 3)) % 3 || 3;
+const hueco2 = (2 - (proyectos.length % 2)) % 2 || 2;
 ---
 
 <section class="section" id="proyectos" aria-labelledby="proyectos-title">
@@ -26,22 +26,20 @@ const ancho = (i: number) => i === 0 || i === 3;
 
     <ul class="works">
       {proyectos.map((p, i) => (
-        <li class:list={['work', ancho(i) ? 'work--wide' : 'work--narrow']} data-reveal style={`--i:${i % 2}`}>
+        <li class="work" data-reveal style={`--i:${i % 3}`}>
           <a href={`/portafolio/${p.id}/`} class="work__link">
             <div class="work__img">
               <Image
                 src={p.data.imagen}
                 alt={`Página de inicio de ${p.data.nombre}`}
-                widths={[640, 960, 1280, 1920, 2560]}
-                sizes={ancho(i) ? '(min-width: 64rem) 46rem, 100vw' : '(min-width: 64rem) 44rem, 100vw'}
+                widths={[480, 720, 960, 1280]}
+                sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 100vw"
                 quality={85}
               />
             </div>
             <div class="work__meta">
-              <div>
-                <p class="mono work__idx">{String(i + 1).padStart(2, '0')} / {p.data.sector}</p>
-                <h3>{p.data.nombre}</h3>
-              </div>
+              <p class="work__idx">{String(i + 1).padStart(2, '0')} / {p.data.sector}</p>
+              <h3>{p.data.nombre} <span class="work__go" aria-hidden="true">↗</span></h3>
               <ul class="tags">
                 {p.data.servicios.map((s) => <li>{nombreServicio[s] ?? s}</li>)}
               </ul>
@@ -50,7 +48,7 @@ const ancho = (i: number) => i === 0 || i === 3;
         </li>
       ))}
 
-      <li class="work work--cta" data-reveal>
+      <li class="work work--cta" data-reveal style={`--s2:${hueco2};--s3:${hueco3}`}>
         <Spark class="work__spark" double />
         <div class="work__cta-text">
           <h3>¿Tu proyecto es el siguiente?</h3>
@@ -106,28 +104,31 @@ const ancho = (i: number) => i === 0 || i === 3;
   }
   .work__link:hover .work__img :global(img) { transform: scale(1.025); }
 
+  .work__img { flex: none; }
   .work__meta {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: .6rem 1rem;
-    padding: .95rem .7rem .5rem;
+    flex: 1;
+    flex-direction: column;
+    gap: .55rem;
+    padding: 1.1rem .8rem .7rem;
   }
-  .work__meta h3 { font-size: var(--step-1); }
-  .work__idx { margin-bottom: .45rem; color: var(--faint); }
+  .work__meta h3 { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--step-2); }
+  .work__idx { font-size: .8125rem; color: var(--muted); }
+  .work__go { color: var(--muted); transition: transform .2s var(--ease-out), color .2s var(--ease-out); }
   .work__link:hover h3 { color: var(--run-ink); }
+  .work__link:hover .work__go { color: var(--run-ink); transform: translate(2px, -2px); }
+  .tags { margin-top: auto !important; padding-top: .4rem !important; }
 
   .tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
   .tags li {
     padding: .25rem .45rem;
-    border-radius: 3px;
-    box-shadow: 0 0 0 1px var(--line-strong) inset;
-    font-family: var(--font-mono);
-    font-size: .625rem;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: var(--muted);
+    border-radius: 6px;
+    background: var(--frost);
+    box-shadow: 0 0 0 1px var(--line) inset;
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--graphite);
   }
 
   /* Franja de llamada a la acción */
@@ -144,17 +145,14 @@ const ancho = (i: number) => i === 0 || i === 3;
   .work__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
   .work__actions .link { font-size: .875rem; }
 
-  @media (min-width: 48rem) {
-    .works { grid-template-columns: repeat(12, 1fr); }
-    .work--wide { grid-column: span 7; }
-    .work--narrow { grid-column: span 5; }
-    .work--cta {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      align-items: center;
-      gap: 1.5rem;
-      padding: 1.75rem 2rem;
-    }
-    .work__cta-text { flex: 1; }
+  /* Rejilla uniforme: 1 → 2 → 3 columnas del mismo tamaño */
+  @media (min-width: 40rem) { .works { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .works { grid-template-columns: repeat(3, 1fr); } }
+  .work--cta {
+    justify-content: center;
+    background: radial-gradient(80% 100% at 50% 0%, var(--halo), transparent 70%), var(--surface);
+    box-shadow: var(--shadow-float);
   }
+  @media (min-width: 40rem) { .work--cta { grid-column: span var(--s2); } }
+  @media (min-width: 64rem) { .work--cta { grid-column: span var(--s3); padding: 2.5rem; } }
 </style>
