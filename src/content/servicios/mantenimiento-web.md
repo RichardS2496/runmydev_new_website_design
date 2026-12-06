@@ -8,6 +8,6 @@ resumen: "Actualizaciones, copias de seguridad, seguridad y soporte mensual para
 menu: "Actualizaciones, backups, seguridad y soporte mensual"
 visual: uptime
 keyword: "mantenimiento web"
-metaTitle: "Mantenimiento web profesional y soporte mensual | Run My Dev"
+metaTitle: "Mantenimiento web profesional y soporte mensual | RunMyDev"
 metaDescription: "Servicio de mantenimiento web mensual: actualizaciones de WordPress, copias de seguridad, seguridad, monitorización y soporte técnico para tu web."
 ---

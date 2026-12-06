@@ -9,6 +9,7 @@ export function organizationLd(servicios: Servicio[]) {
     '@type': 'ProfessionalService',
     '@id': `${site.url}/#empresa`,
     name: site.name,
+    alternateName: ['Run My Dev', 'runmydev'],
     url: site.url,
     logo: `${site.url}/brand/logo-runmydev.png`,
     description: site.description,

@@ -1,0 +1,723 @@
+---
+/**
+ * Analizador web gratuito. El análisis corre en el navegador contra Google PageSpeed Insights
+ * (clave pública restringida a runmydev.com); el envío por email pasa por /api/analisis/enviar.
+ */
+import BaseLayout from '@views/layouts/BaseLayout.astro';
+import Breadcrumbs from '@views/components/service/Breadcrumbs.astro';
+import CtaBand from '@views/components/sections/CtaBand.astro';
+import UrlProbe from '@views/components/ui/UrlProbe.astro';
+import ScanLab from '@views/components/analisis/ScanLab.astro';
+import { breadcrumbLd } from '@models/seo';
+import { PUBLIC_TURNSTILE_SITEKEY } from 'astro:env/client';
+
+const migas = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Análisis web gratis', href: '/analisis-web/' },
+];
+const areas = [
+  ['Rendimiento', 'Cuánto tarda en cargar tu web en un móvil y qué la frena.'],
+  ['SEO', 'Si Google puede leer, entender e indexar tus páginas.'],
+  ['Accesibilidad', 'Contraste, etiquetas y tamaños para que todo el mundo pueda usarla.'],
+  ['Seguridad y buenas prácticas', 'HTTPS, errores en consola y código desactualizado.'],
+  ['Experiencia de usuario', 'Esperas, saltos de diseño y botones difíciles de pulsar en móvil.'],
+  ['Diseño', 'Señales técnicas: imágenes, contraste y maquetación estable.'],
+];
+---
+
+<BaseLayout
+  title="Análisis web gratis: rendimiento, SEO y experiencia | RunMyDev"
+  description="Introduce la dirección de tu web y descubre en un minuto si necesita mejoras en rendimiento, SEO, accesibilidad, diseño y experiencia de usuario. Gratis y sin registro."
+  jsonLd={breadcrumbLd(migas)}
+  floatingCta={false}
+>
+  <section class="a-hero" data-hero aria-labelledby="a-title">
+    <div class="a-hero__grid grid-bg" aria-hidden="true"></div>
+    <div class="container-page a-hero__inner">
+      <Breadcrumbs migas={migas} />
+      <p class="eyebrow">Análisis gratuito</p>
+      <h1 id="a-title">¿Tu web necesita una mejora? Descúbrelo en un minuto.</h1>
+      <p class="a-hero__lead">Analizamos rendimiento, SEO, accesibilidad, seguridad, experiencia de usuario y diseño, con capturas en móvil y escritorio. Gratis y sin registro.</p>
+
+      <UrlProbe id="a-url" />
+      <p class="mono a-hero__note">Con datos de Google PageSpeed Insights · tarda entre 20 y 40 segundos</p>
+      <p class="a-hero__quota" data-restantes hidden></p>
+      <p class="a-hero__ts-msg" data-ts-msg hidden>Confirma que no eres un robot para empezar el análisis.</p>
+      <div class="ts-slot" data-ts-analisis></div>
+      <p class="a-error" role="alert" data-error hidden></p>
+    </div>
+  </section>
+
+  <!-- Progreso -->
+  <ScanLab />
+
+  <!-- Informe (lo rellena el script) -->
+  <section class="container-page informe" data-informe hidden aria-labelledby="inf-title"></section>
+
+  <!-- Envío por email -->
+  <section class="container-page enviar no-print" data-enviar hidden aria-labelledby="env-title">
+    <div class="enviar__card">
+      <div>
+        <p class="eyebrow">Por email</p>
+        <h2 id="env-title">Recíbelo en tu email</h2>
+        <p class="enviar__lead">Con los puntos a mejorar y un enlace para repetir el análisis. ¿Dudas? Responde al email y te contestamos.</p>
+      </div>
+      <form class="enviar__form" data-email-form novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required placeholder="tu@empresa.com" />
+        </label>
+        <input type="text" name="web2" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="check">
+          <input type="checkbox" name="privacidad" required />
+          <span>He leído y acepto la <a href="/privacidad/" class="link">política de privacidad</a>.</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="newsletter" />
+          <span>Quiero recibir novedades y consejos de RunMyDev por email. <small>Opcional. Puedes darte de baja en cualquier momento.</small></span>
+        </label>
+        <div class="ts-slot" data-ts-email></div>
+        <button type="submit" class="enviar__btn" data-email-submit>Enviar informe</button>
+        <p class="enviar__estado" role="status" data-email-estado></p>
+        <p class="legal">
+          <strong>Responsable:</strong> RunMyDev. <strong>Finalidad:</strong> enviarte el informe y, solo si marcas la casilla, novedades comerciales.
+          <strong>Legitimación:</strong> tu consentimiento. <strong>Destinatarios:</strong> proveedores tecnológicos con contrato de encargo (envío de email); no se ceden datos a terceros.
+          <strong>Derechos:</strong> acceso, rectificación, supresión y otros, en la <a href="/privacidad/" class="link">política de privacidad</a>.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Qué analizamos -->
+  <section class="section que no-print" aria-labelledby="que-title" data-que>
+    <div class="container-page">
+      <header class="section-head">
+        <p class="eyebrow">Qué revisamos</p>
+        <h2 id="que-title">Seis áreas, un veredicto claro</h2>
+        <p>Usamos Lighthouse, la herramienta de auditoría de Google, y traducimos sus resultados a decisiones: qué está bien, qué es mejorable y qué conviene arreglar ya.</p>
+      </header>
+      <ul class="que__grid">
+        {areas.map(([t, d], i) => (
+          <li class="que__card">
+            <span class="mono que__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="no-print" data-cta-final><CtaBand /></div>
+</BaseLayout>
+
+{PUBLIC_TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
+
+<script>
+  import { verificador } from '@views/scripts/turnstile';
+  import { normalizarUrl, type Informe, type Veredicto } from '@models/analisis';
+  import { site } from '@models/site';
+
+
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('[data-form]');
+  const input = $<HTMLInputElement>('[data-url]');
+  const boton = $<HTMLButtonElement>('[data-submit]');
+  const error = $('[data-error]');
+  const carga = $('[data-loading]');
+  const informeEl = $('[data-informe]');
+  const enviar = $('[data-enviar]');
+  const que = $('[data-que]');
+  const ctaFinal = $('[data-cta-final]');
+
+  const esc = (s = '') => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const texto = (s = '') => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  const ETIQUETA: Record<Veredicto, string> = { bien: 'Bien', mejorable: 'Mejorable', mal: 'Necesita mejora', 'sin-datos': 'Sin datos' };
+
+  let urlActual = '';
+
+  /* ── Progreso ─────────────────────────────────────────── */
+  let reloj = 0;
+  let tecleo = 0;
+  const pctReal = (t: number) => 95 * (1 - Math.exp(-t / 13)); // se acerca al 95 % sin llegar; el 100 % llega con el informe
+
+  function pintar(fase: number, pct: number) {
+    carga.querySelectorAll<HTMLElement>('[data-paso]').forEach((p, i) => {
+      p.classList.toggle('is-done', i < fase);
+      p.classList.toggle('is-on', i === fase);
+    });
+    carga.querySelectorAll<HTMLElement>('[data-f]').forEach((el) => {
+      const f = Number(el.dataset.f);
+      el.classList.toggle('is-done', f < fase);
+      el.classList.toggle('is-on', f === fase);
+    });
+    const redondo = Math.round(pct);
+    carga.querySelector<HTMLElement>('[data-barra]')!.style.width = `${pct}%`;
+    carga.querySelector('[data-barra-aria]')?.setAttribute('aria-valuenow', String(redondo));
+    carga.querySelector('[data-pct]')!.textContent = `${redondo} %`;
+  }
+
+  function progreso(activo: boolean, host = '') {
+    carga.hidden = !activo;
+    window.clearInterval(reloj);
+    window.clearInterval(tecleo);
+    if (!activo) return;
+    // La dirección se «teclea» en la barra del navegador y en el panel
+    const destinos = [...carga.querySelectorAll<HTMLElement>('[data-host]')];
+    let n = 0;
+    destinos.forEach((d) => (d.textContent = ''));
+    tecleo = window.setInterval(() => {
+      n++;
+      destinos.forEach((d) => (d.textContent = host.slice(0, n)));
+      if (n >= host.length) window.clearInterval(tecleo);
+    }, 45);
+    const desde = [...carga.querySelectorAll<HTMLElement>('[data-paso]')].map((p) => Number(p.dataset.desde));
+    const t0 = Date.now();
+    const tick = () => {
+      const t = (Date.now() - t0) / 1000;
+      carga.querySelector('[data-segundos]')!.textContent = String(Math.floor(t));
+      const fase = desde.reduce((acc, d, i) => (t >= d ? i : acc), 0);
+      pintar(fase, pctReal(t));
+    };
+    tick();
+    reloj = window.setInterval(tick, 250);
+  }
+
+  // Cierra la animación en el 100 % antes de enseñar el informe
+  async function terminar() {
+    window.clearInterval(reloj);
+    pintar(99, 100);
+    await new Promise((r) => setTimeout(r, 600));
+    progreso(false); // se oculta antes de pintar el informe, para que el salto al resultado caiga en su sitio
+  }
+
+  interface Respuesta {
+    informe?: Informe;
+    error?: string;
+    limite?: boolean;
+    restantes?: number;
+  }
+
+  const tokenAnalisis = verificador($('[data-ts-analisis]'), $('[data-ts-msg]'));
+  const tokenEmail = verificador($('[data-ts-email]'));
+
+  const restantesEl = $('[data-restantes]');
+  function pintarRestantes(n: number) {
+    restantesEl.textContent =
+      n === 0
+        ? 'Has usado los análisis gratuitos de hoy. Volver a ver una web que ya analizaste sigue siendo gratis.'
+        : n === 1
+          ? 'Te queda 1 análisis gratuito hoy.'
+          : `Te quedan ${n} análisis gratuitos hoy.`;
+    restantesEl.hidden = false;
+  }
+
+  function mostrarError(mensaje: string, limite = false, url = '') {
+    error.textContent = mensaje;
+    if (limite) {
+      const a = document.createElement('a');
+      a.className = 'link';
+      a.href = `/contacto/?${new URLSearchParams({ web: url, origen: 'analisis-limite' })}`;
+      a.textContent = 'Pedir una revisión gratuita';
+      error.append(' ', a);
+    }
+    error.hidden = false;
+    error.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  async function analizar(url: string) {
+    urlActual = url;
+    error.hidden = true;
+    informeEl.hidden = true;
+    enviar.hidden = true;
+    boton.disabled = true;
+    const turnstile = await tokenAnalisis(); // antes de la animación: si pide casilla, se ve junto al buscador
+    progreso(true, new URL(url).hostname);
+    carga.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    history.replaceState(null, '', `?url=${encodeURIComponent(url)}`);
+    const inicio = Date.now();
+    try {
+      const r = await fetch('/api/analisis/', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ url, turnstile }),
+        signal: AbortSignal.timeout(150_000),
+      });
+      const res = (await r.json().catch(() => ({}))) as Respuesta;
+      if (typeof res.restantes === 'number') pintarRestantes(res.restantes);
+      if (res.limite) restantesEl.hidden = true; // el aviso de error ya lo explica
+      if (!r.ok || !res.informe) {
+        progreso(false);
+        mostrarError(res.error || 'No hemos podido completar el análisis. Inténtalo de nuevo.', res.limite, url);
+        return;
+      }
+      // Desde la caché llega al instante: deja ver la animación un momento
+      const espera = 1800 - (Date.now() - inicio);
+      if (espera > 0) await new Promise((ok) => setTimeout(ok, espera));
+      await terminar();
+      mostrar(res.informe);
+    } catch {
+      progreso(false);
+      mostrarError('El análisis ha tardado demasiado o no ha podido completarse. Inténtalo de nuevo.');
+    } finally {
+      progreso(false);
+      boton.disabled = false;
+    }
+  }
+
+  /* ── Web bloqueada: no mostramos notas que no serían reales ── */
+  function mostrarBloqueo(inf: Informe) {
+    const url = inf.url || urlActual;
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    const q = new URLSearchParams({ web: url, origen: 'analisis-bloqueado' });
+    informeEl.after(enviar);
+    informeEl.innerHTML = `
+      <div class="bloqueo" aria-labelledby="inf-title">
+        <div class="bloqueo__copy">
+          <span class="bloqueo__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg></span>
+          <p class="mono inf-head__meta">Análisis · ${esc(host)}</p>
+          <h2 id="inf-title" class="bloqueo__title">${esc(inf.titular)}</h2>
+          <p class="bloqueo__text">${esc(inf.conclusion)}</p>
+          <h3 class="bloqueo__sub">Qué puedes hacer</h3>
+          <ul class="bloqueo__list">
+            <li>Comprueba que la dirección es correcta y que la web está publicada.</li>
+            <li>Si tu web usa un cortafuegos o un sistema antibots (Cloudflare, Sucuri, Wordfence…), permite temporalmente las visitas de Google PageSpeed Insights y vuelve a intentarlo. Este intento no ha gastado ninguno de tus análisis.</li>
+            <li>O pídenos una revisión manual: la hacemos nosotros, gratis y sin compromiso.</li>
+          </ul>
+          <div class="bloqueo__actions">
+            <a class="act act--primary act--big" href="/contacto/?${q}">Pedir una revisión manual</a>
+            <button type="button" class="act act--big" data-otra>Analizar otra web</button>
+          </div>
+        </div>
+        ${inf.capturas.movil ? `<figure class="bloqueo__shot"><img src="${inf.capturas.movil}" alt="Página que recibió Google al visitar ${esc(host)}" /><figcaption class="mono">Lo que vio Google al entrar</figcaption></figure>` : ''}
+      </div>`;
+    informeEl.hidden = false;
+    enviar.hidden = true;
+    que.hidden = true;
+    ctaFinal.hidden = true;
+    informeEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    informeEl.querySelector('[data-otra]')?.addEventListener('click', () => {
+      input.value = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      input.focus({ preventScroll: true });
+    });
+  }
+
+  /* ── Informe ──────────────────────────────────────────── */
+  const anillo = (nota: number | null, v: Veredicto) => {
+    const C = 2 * Math.PI * 26;
+    const lleno = nota == null ? 0 : (nota / 100) * C;
+    return `<svg class="score score--${v}" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="26" class="score__track" />
+      <circle cx="32" cy="32" r="26" class="score__val" stroke-dasharray="${lleno} ${C}" transform="rotate(-90 32 32)" />
+      <text x="32" y="37" text-anchor="middle">${nota ?? '–'}</text></svg>`;
+  };
+  const chip = (v: Veredicto) => `<span class="chip chip--${v}">${ETIQUETA[v]}</span>`;
+
+  /* ── Llamada a la acción según el resultado ─────────────── */
+  const ACCIONES: Record<string, string> = {
+    rendimiento: 'Optimizar imágenes, código y alojamiento para que cargue en menos de 2,5 s en móvil.',
+    seo: 'Corregir la base técnica de SEO: títulos, descripciones, estructura e indexación.',
+    accesibilidad: 'Ajustar contraste, textos alternativos y etiquetas para que todo el mundo pueda usarla.',
+    practicas: 'Actualizar librerías, eliminar errores y reforzar la seguridad (HTTPS, cabeceras, cookies).',
+    ux: 'Evitar esperas y saltos de diseño, y adaptar botones y textos al móvil.',
+    diseno: 'Renovar el diseño con imágenes adaptadas y una maquetación estable y moderna.',
+  };
+  const TITULARES: Record<Veredicto, [string, string]> = {
+    mal: ['Tu web te está costando clientes.', 'Podemos arreglarlo.'],
+    mejorable: ['Tu web tiene margen de mejora.', 'Te ayudamos a aprovecharlo.'],
+    bien: ['Tu web está en forma.', 'Te ayudamos a que siga así.'],
+    'sin-datos': ['¿Quieres una revisión a fondo?', 'La hacemos por ti.'],
+  };
+
+  function bloqueContacto(inf: Informe, tono: Veredicto) {
+    const flojas = inf.areas
+      .filter((a) => a.veredicto === 'mal' || a.veredicto === 'mejorable')
+      .sort((x, y) => (x.nota ?? 100) - (y.nota ?? 100))
+      .slice(0, 3);
+    const plan = flojas.length
+      ? flojas.map((a) => `<li><span class="plan__nota plan__nota--${a.veredicto}">${a.nota ?? '–'}</span><div><strong>${esc(a.nombre)}</strong><p>${ACCIONES[a.clave]}</p></div></li>`).join('')
+      : `<li><span class="plan__nota plan__nota--bien">✓</span><div><strong>Mantenimiento mensual</strong><p>Actualizaciones, copias de seguridad y una revisión como esta cada mes, para que no pierda nota.</p></div></li>`;
+    const [t1, t2] = TITULARES[tono];
+    const q = new URLSearchParams({ web: inf.url, origen: 'analisis-web' });
+    return `
+      <section class="hablemos no-print" id="hablemos" aria-labelledby="hablemos-title">
+        <div class="hablemos__copy">
+          <p class="eyebrow">Siguiente paso</p>
+          <h2 id="hablemos-title">${t1} <span>${t2}</span></h2>
+          <p class="hablemos__text">Revisamos tu informe sin coste y te enviamos un plan con lo que cambiaríamos, cuánto cuesta y cuánto tarda. Presupuesto cerrado y por escrito, sin compromiso.</p>
+          <div class="hablemos__actions">
+            <a class="act act--primary act--big" href="/contacto/?${q}">Quiero mejorar mi web <span aria-hidden="true">→</span></a>
+            <a class="act act--big" href="/presupuesto/">Calcular presupuesto</a>
+          </div>
+          <p class="hablemos__mail">¿Prefieres escribirnos? <a class="link" href="mailto:${site.email}?subject=${encodeURIComponent('Análisis de ' + new URL(inf.url).hostname)}">${site.email}</a></p>
+        </div>
+        <div class="plan">
+          <p class="mono plan__title">${flojas.length ? 'Lo que haríamos primero' : 'Lo que te recomendamos'}</p>
+          <ol>${plan}</ol>
+        </div>
+      </section>`;
+  }
+
+  function mostrar(inf: Informe) {
+    if (inf.bloqueo) return mostrarBloqueo(inf);
+    const host = new URL(inf.url || urlActual).hostname.replace(/^www\./, '');
+    const fecha = new Date(inf.fecha).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' });
+    const tono: Veredicto = inf.areas.some((a) => a.veredicto === 'mal') ? 'mal' : inf.necesitaMejora ? 'mejorable' : 'bien';
+
+    informeEl.after(enviar); // la tarjeta de email vuelve a su sitio antes de repintar
+    informeEl.innerHTML = `
+      <header class="inf-head">
+        <div>
+          <p class="mono inf-head__meta">Informe · ${esc(host)} · ${esc(fecha)}</p>
+          <h2 id="inf-title" class="inf-head__title">${esc(inf.titular)}</h2>
+          <p class="inf-head__text">${esc(inf.conclusion)}</p>
+        </div>
+        <div class="inf-head__actions no-print">
+          ${inf.necesitaMejora ? `<a class="act act--primary" href="#hablemos">Quiero mejorarla</a>` : ''}
+          <button type="button" class="act${inf.necesitaMejora ? '' : ' act--primary'}" data-pdf>Descargar PDF</button>
+          <button type="button" class="act" data-ir-email>Enviar por email</button>
+          <button type="button" class="act act--quiet" data-otra>Analizar otra web</button>
+        </div>
+        <span class="inf-head__flag flag--${tono}" aria-hidden="true"></span>
+      </header>
+
+      <div class="inf-main">
+        <figure class="shots">
+          ${inf.capturas.escritorio ? `<div class="shot shot--desk"><div class="shot__bar"><i></i><i></i><i></i><span class="mono">${esc(host)}</span></div><img src="${inf.capturas.escritorio}" alt="Captura de ${esc(host)} en escritorio" /></div>` : ''}
+          ${inf.capturas.movil ? `<div class="shot shot--mob"><img src="${inf.capturas.movil}" alt="Captura de ${esc(host)} en móvil" /></div>` : ''}
+          <figcaption class="mono">Capturas tomadas durante el análisis</figcaption>
+        </figure>
+        <ul class="areas">
+          ${inf.areas
+            .map(
+              (a) => `<li class="area">
+                ${anillo(a.nota, a.veredicto)}
+                <div><h3>${esc(a.nombre)}</h3>${chip(a.veredicto)}<p>${esc(a.resumen)}</p></div>
+              </li>`,
+            )
+            .join('')}
+        </ul>
+      </div>
+      ${inf.notaEscritorio != null ? `<p class="inf-note">Rendimiento en escritorio: <strong>${inf.notaEscritorio}/100</strong>. Las notas principales son de la versión móvil, la que Google usa para posicionarte.</p>` : ''}
+
+      ${inf.metricas.length ? `
+      <div class="block">
+        <h3 class="block__title">Métricas de carga <span class="mono">· móvil, laboratorio</span></h3>
+        <ul class="metrics">${inf.metricas.map((m) => `<li class="metric metric--${m.estado}"><span class="mono">${esc(m.nombre)}</span><strong>${esc(m.valor)}</strong></li>`).join('')}</ul>
+      </div>` : ''}
+
+      ${inf.campo.length ? `
+      <div class="block">
+        <h3 class="block__title">Usuarios reales <span class="mono">· últimos 28 días, Chrome</span></h3>
+        <ul class="metrics">${inf.campo.map((m) => `<li class="metric metric--${m.estado}"><span class="mono">${esc(m.nombre)}</span><strong>${esc(m.valor)}</strong></li>`).join('')}</ul>
+      </div>` : ''}
+
+      ${inf.problemas.length ? `
+      <div class="block">
+        <h3 class="block__title">Lo primero que arreglaríamos</h3>
+        <ol class="probs">${inf.problemas.map((p) => `<li><span class="probs__t">${texto(p.titulo)}${p.valor ? ` <em>${esc(p.valor)}</em>` : ''}</span><span class="mono probs__a">${esc(p.area)}</span></li>`).join('')}</ol>
+      </div>` : ''}
+
+      <div class="cierre no-print">
+        ${bloqueContacto(inf, tono)}
+        <div class="cierre__email" data-hueco-email></div>
+      </div>
+      <p class="inf-foot">Datos de Google PageSpeed Insights (Lighthouse) en el momento del análisis; pueden variar entre mediciones. «Experiencia de usuario» y «Diseño» son valoraciones orientativas a partir de señales técnicas.</p>
+    `;
+    informeEl.hidden = false;
+    informeEl.querySelector('[data-hueco-email]')?.append(enviar);
+    enviar.hidden = false;
+    ctaFinal.hidden = true;
+    que.hidden = true;
+    informeEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    informeEl.querySelector('[data-pdf]')?.addEventListener('click', () => {
+      const t = document.title;
+      document.title = `Análisis web ${host} – RunMyDev`; // nombre del PDF
+      window.print();
+      document.title = t;
+    });
+    informeEl.querySelector('[data-ir-email]')?.addEventListener('click', () => {
+      enviar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      enviar.querySelector<HTMLInputElement>('input[type=email]')?.focus({ preventScroll: true });
+    });
+    informeEl.querySelector('[data-otra]')?.addEventListener('click', () => {
+      input.value = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      input.focus({ preventScroll: true });
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const url = normalizarUrl(input.value);
+    if (!url) {
+      error.textContent = 'Escribe una dirección válida, por ejemplo «tuempresa.com».';
+      error.hidden = false;
+      input.focus();
+      return;
+    }
+    analizar(url);
+  });
+
+  /* ── Envío por email ──────────────────────────────────── */
+  const fEmail = $<HTMLFormElement>('[data-email-form]');
+  const estado = $('[data-email-estado]');
+  const bEmail = $<HTMLButtonElement>('[data-email-submit]');
+  fEmail.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(fEmail);
+    const email = String(fd.get('email') || '').trim();
+    estado.className = 'enviar__estado';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      estado.textContent = 'Revisa el email.';
+      estado.classList.add('is-error');
+      return;
+    }
+    if (!fd.get('privacidad')) {
+      estado.textContent = 'Necesitamos que aceptes la política de privacidad para enviártelo.';
+      estado.classList.add('is-error');
+      return;
+    }
+    bEmail.disabled = true;
+    estado.textContent = 'Preparando y enviando tu informe… (puede tardar medio minuto)';
+    try {
+      const r = await fetch('/api/analisis/enviar/', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          url: urlActual,
+          email,
+          privacidad: true,
+          newsletter: fd.get('newsletter') === 'on',
+          web2: fd.get('web2') || '',
+          turnstile: await tokenEmail(),
+        }),
+      });
+      const res = (await r.json().catch(() => ({}))) as { ok?: boolean; suscrito?: boolean; error?: string };
+      if (!r.ok || !res.ok) throw new Error(res.error || 'No hemos podido enviarlo. Inténtalo de nuevo.');
+      estado.textContent = res.suscrito
+        ? `¡Enviado a ${email}! Y te hemos apuntado a nuestras novedades.`
+        : `¡Enviado a ${email}! Revisa también la carpeta de spam.`;
+      estado.classList.add('is-ok');
+      fEmail.reset();
+    } catch (err) {
+      estado.textContent = err instanceof Error ? err.message : 'No hemos podido enviarlo.';
+      estado.classList.add('is-error');
+    } finally {
+      bEmail.disabled = false;
+    }
+  });
+
+  // Análisis directo desde un enlace (?url=…), p. ej. el del email
+  const inicial = new URLSearchParams(location.search).get('url');
+  if (inicial) {
+    const u = normalizarUrl(inicial);
+    if (u) {
+      input.value = u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      analizar(u);
+    }
+  }
+
+  if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__informe = (inf: Informe) => { urlActual = inf.url; mostrar(inf); };
+</script>
+
+<style>
+  /* ── Cabecera con buscador ─────────────────────────────── */
+  .a-hero { position: relative; overflow: clip; padding-top: clamp(7.5rem, 14vh, 10rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .a-hero__grid { position: absolute; inset: 0; pointer-events: none; }
+  .a-hero__inner { position: relative; display: grid; justify-items: center; text-align: center; }
+  .a-hero__inner :global(.migas) { justify-self: start; margin-bottom: 2.5rem; }
+  h1 { max-width: 20ch; font-size: var(--step-7); line-height: 1.04; letter-spacing: -0.03em; }
+  .a-hero__lead { max-width: 40rem; margin-top: 1.25rem; font-size: var(--step-1); line-height: 1.5; color: var(--muted); }
+
+  .a-hero__inner :global(.probe) { margin-top: 2.25rem; }
+  .a-hero__note { margin-top: 1rem; color: var(--faint); }
+  .a-hero__quota { margin-top: .5rem; font-size: .875rem; color: var(--muted); }
+  .informe :global(.bloqueo) { display: grid; gap: 2rem; padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: var(--r-stage); background: radial-gradient(60% 90% at 0% 0%, rgb(245 181 68 / .12), transparent 70%), var(--surface); box-shadow: var(--shadow-float), 0 0 0 1px rgb(245 181 68 / .3); }
+  @media (min-width: 60rem) { .informe :global(.bloqueo) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; } }
+  .informe :global(.bloqueo__icon) { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1rem; border-radius: 50%; color: var(--warn); background: rgb(245 181 68 / .12); }
+  .informe :global(.bloqueo__icon svg) { width: 1.6rem; height: 1.6rem; }
+  .informe :global(.bloqueo__title) { margin-top: .5rem; font-size: var(--step-5); line-height: 1.1; }
+  .informe :global(.bloqueo__text) { max-width: 60ch; margin-top: .8rem; font-size: var(--step-0); line-height: 1.6; color: var(--muted); }
+  .informe :global(.bloqueo__sub) { margin-top: 1.75rem; font-size: var(--step-1); }
+  .informe :global(.bloqueo__list) { display: grid; gap: .6rem; max-width: 62ch; margin: .75rem 0 0; padding-left: 1.2rem; line-height: 1.55; color: var(--muted); }
+  .informe :global(.bloqueo__list li::marker) { color: var(--warn); }
+  .informe :global(.bloqueo__actions) { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .informe :global(.bloqueo__shot) { position: relative; justify-self: center; width: min(100%, 16rem); margin: 0; }
+  .informe :global(.bloqueo__shot img) { display: block; width: 100%; border-radius: 18px; box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 6px rgb(5 7 15 / .9), 0 0 0 7px var(--line-strong); opacity: .85; }
+  .informe :global(.bloqueo__shot figcaption) { margin-top: 1rem; text-align: center; color: var(--faint); }
+  .a-error { max-width: 40rem; margin-top: 1.25rem; padding: .8rem 1.1rem; border-radius: var(--r-input); background: rgb(255 107 95 / .1); box-shadow: inset 0 0 0 1px rgb(255 107 95 / .35); color: #ffb4ad; }
+
+  /* ── Progreso ─────────────────────────────────────────── */
+
+  /* ── Informe ──────────────────────────────────────────── */
+  .informe { display: grid; gap: 2rem; padding-bottom: 2rem; }
+  .informe :global(.inf-head) { position: relative; display: grid; gap: 1.5rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--r-stage); background: var(--surface); box-shadow: var(--shadow-float); overflow: hidden; }
+  .informe :global(.inf-head__actions) { margin-top: .5rem; }
+  .informe :global(.inf-head__flag) { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
+  .informe :global(.flag--bien) { background: var(--ok); }
+  .informe :global(.flag--mejorable) { background: var(--warn); }
+  .informe :global(.flag--mal) { background: var(--bad); }
+  .informe :global(.inf-head__meta) { color: var(--faint); }
+  .informe :global(.inf-head__title) { margin-top: .6rem; font-size: var(--step-5); }
+  .informe :global(.inf-head__text) { max-width: 60ch; margin-top: .6rem; color: var(--muted); line-height: 1.55; }
+  .informe :global(.inf-head__actions) { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+  .informe :global(.act) { display: inline-flex; align-items: center; gap: .45rem; height: 2.5rem; text-decoration: none; padding: 0 1.1rem; border: 0; border-radius: var(--r-pill); background: var(--frost); box-shadow: inset 0 0 0 1px var(--line); color: var(--graphite); font: inherit; font-size: .875rem; font-weight: 500; cursor: pointer; transition: background-color .15s; }
+  .informe :global(.act:hover) { background: var(--frost-2); }
+  .informe :global(.act--primary) { background: var(--run); color: var(--on-run); box-shadow: inset 0 1px 1px rgb(255 255 255 / .28); }
+  .informe :global(.act--primary:hover) { background: color-mix(in oklab, var(--run) 88%, white); }
+  .informe :global(.act--quiet) { background: none; box-shadow: none; color: var(--muted); }
+
+  .informe :global(.inf-main) { display: grid; gap: 1.5rem; }
+  @media (min-width: 64rem) {
+    .informe :global(.inf-main) { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+  }
+
+  .informe :global(.shots) { position: relative; margin: 0; padding: 1.25rem 1.25rem 2.5rem; border-radius: var(--r-stage); background: radial-gradient(70% 80% at 50% 0%, var(--halo), transparent 70%), var(--surface); box-shadow: var(--shadow-cell); }
+  .informe :global(.shot) { overflow: hidden; background: #fff; }
+  .informe :global(.shot img) { display: block; width: 100%; height: auto; }
+  .informe :global(.shot--desk) { width: 88%; border-radius: 10px; box-shadow: 0 0 0 1px var(--line-strong), 0 20px 40px -12px rgb(0 0 0 / .6); }
+  .informe :global(.shot--desk img) { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .informe :global(.shot__bar) { display: flex; align-items: center; gap: 5px; height: 1.6rem; padding: 0 .6rem; background: #111726; color: var(--faint); }
+  .informe :global(.shot__bar i) { width: 7px; height: 7px; border-radius: 50%; background: rgb(186 215 247 / .25); }
+  .informe :global(.shot__bar span) { margin-left: .6rem; font-size: .5625rem; }
+  .informe :global(.shot--mob) { position: absolute; right: 1.25rem; bottom: 1.5rem; width: 27%; border: 5px solid #111726; border-radius: 18px; box-shadow: 0 0 0 1px var(--line-strong), 0 20px 40px -10px rgb(0 0 0 / .7); }
+  .informe :global(.shot--mob img) { aspect-ratio: 9 / 18; object-fit: cover; object-position: top; }
+  .informe :global(.shot--mob:only-of-type) { position: relative; right: auto; bottom: auto; width: 40%; margin-inline: auto; }
+  @media (min-width: 64rem) { .informe :global(.shots) { position: sticky; top: 5.5rem; } }
+  .informe :global(.shots figcaption) { position: absolute; left: 1.25rem; bottom: .8rem; font-size: .5625rem; color: var(--faint); }
+
+  .informe :global(.areas) { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 40rem) and (max-width: 63.99rem) { .informe :global(.areas) { grid-template-columns: 1fr 1fr; } }
+  .informe :global(.area) { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.1rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); }
+  .informe :global(.area h3) { display: inline; margin-right: .5rem; font-size: 1rem; }
+  .informe :global(.area p) { margin-top: .3rem; font-size: .875rem; line-height: 1.45; color: var(--muted); }
+
+  .informe :global(.score) { width: 3.5rem; height: 3.5rem; flex: none; }
+  .informe :global(.score__track) { fill: none; stroke: rgb(186 215 247 / .12); stroke-width: 5; }
+  .informe :global(.score__val) { fill: none; stroke-width: 5; stroke-linecap: round; }
+  .informe :global(.score text) { font: 600 17px var(--font-display); fill: var(--graphite); }
+  .informe :global(.score--bien .score__val) { stroke: var(--ok); }
+  .informe :global(.score--mejorable .score__val) { stroke: var(--warn); }
+  .informe :global(.score--mal .score__val) { stroke: var(--bad); }
+
+  .informe :global(.chip) { display: inline-block; padding: .12rem .45rem; border-radius: 6px; font-size: .6875rem; font-weight: 500; vertical-align: .1em; }
+  .informe :global(.chip--bien) { background: rgb(127 230 212 / .12); color: var(--ok); }
+  .informe :global(.chip--mejorable) { background: rgb(245 181 68 / .12); color: var(--warn); }
+  .informe :global(.chip--mal) { background: rgb(255 107 95 / .12); color: var(--bad); }
+  .informe :global(.chip--sin-datos) { background: var(--frost); color: var(--muted); }
+
+  .informe :global(.inf-note) { margin-top: -1rem; font-size: .875rem; color: var(--muted); }
+  .informe :global(.block__title) { margin-bottom: .9rem; font-size: var(--step-2); }
+  .informe :global(.block__title .mono) { color: var(--faint); font-family: var(--font-mono); font-size: .6875rem; }
+  .informe :global(.metrics) { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
+  .informe :global(.metric) { display: grid; gap: .4rem; padding: 1rem 1.1rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); border-top: 2px solid transparent; }
+  .informe :global(.metric span) { font-size: .625rem; color: var(--faint); }
+  .informe :global(.metric strong) { font: 500 var(--step-3) var(--font-display); letter-spacing: -0.02em; }
+  .informe :global(.metric--bien) { border-top-color: var(--ok); }
+  .informe :global(.metric--mejorable) { border-top-color: var(--warn); }
+  .informe :global(.metric--mal) { border-top-color: var(--bad); }
+
+  .informe :global(.probs) { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: p; border-top: 1px solid var(--line); }
+  .informe :global(.probs li) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding: .85rem 0 .85rem 2.4rem; border-bottom: 1px solid var(--line); position: relative; counter-increment: p; }
+  .informe :global(.probs li::before) { content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: .95rem; font: .75rem var(--font-mono); color: var(--run-ink); }
+  .informe :global(.probs__t) { flex: 1 1 26rem; }
+  .informe :global(.probs__t em) { font-style: normal; color: var(--warn); font-size: .875rem; }
+  .informe :global(.probs__a) { color: var(--faint); font-size: .625rem; }
+  .informe :global(code) { padding: .05em .35em; border-radius: 4px; background: var(--frost-2); font-size: .85em; }
+
+  .informe :global(.cierre) { display: grid; gap: 1.25rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  @media (min-width: 64rem) { .informe :global(.cierre) { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: stretch; } }
+  .informe :global(.cierre__email) { display: grid; }
+  .informe :global(.hablemos) {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.75rem, 4.5vw, 3rem);
+    border-radius: var(--r-stage);
+    background: radial-gradient(70% 120% at 0% 0%, var(--halo), transparent 70%), var(--surface);
+    box-shadow: var(--shadow-float), 0 0 0 1px var(--line-strong);
+    scroll-margin-top: 6rem;
+  }
+  @media (min-width: 64rem) { .informe :global(.hablemos) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 2.5rem; } }
+  .informe :global(.hablemos h2) { margin-top: .8rem; font-size: var(--step-5); line-height: 1.08; letter-spacing: -0.03em; }
+  .informe :global(.hablemos h2 span) { display: block; color: var(--run); }
+  .informe :global(.hablemos__text) { max-width: 46ch; margin-top: 1rem; line-height: 1.55; color: var(--muted); }
+  .informe :global(.hablemos__actions) { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .informe :global(.act--big) { height: 3.25rem; padding: 0 1.6rem; font-size: 1rem; }
+  .informe :global(.hablemos__mail) { margin-top: 1.1rem; font-size: .875rem; color: var(--faint); }
+  .informe :global(.plan) { padding: 1.25rem; border-radius: var(--r-cell); background: color-mix(in oklab, var(--surface-2) 80%, transparent); box-shadow: inset 0 0 0 1px var(--line); }
+  .informe :global(.plan__title) { margin-bottom: .9rem; color: var(--faint); }
+  .informe :global(.plan ol) { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+  .informe :global(.plan li) { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; }
+  .informe :global(.plan li strong) { font-weight: 500; color: var(--graphite); }
+  .informe :global(.plan li p) { margin-top: .2rem; font-size: .875rem; line-height: 1.45; color: var(--muted); }
+  .informe :global(.plan__nota) { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; font: 600 .875rem var(--font-display); box-shadow: inset 0 0 0 2px currentColor; }
+  .informe :global(.plan__nota--mal) { color: var(--bad); }
+  .informe :global(.plan__nota--mejorable) { color: var(--warn); }
+  .informe :global(.plan__nota--bien) { color: var(--ok); }
+  .informe :global(.inf-foot) { font-size: .75rem; color: var(--faint); max-width: 80ch; }
+
+  /* ── Envío por email ──────────────────────────────────── */
+  .enviar { padding-bottom: 2rem; }
+  .enviar__card { display: grid; gap: 2rem; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--r-stage); background: var(--surface); box-shadow: var(--shadow-float); }
+  @media (min-width: 60rem) { .enviar__card { grid-template-columns: 1fr 1.2fr; } }
+  .enviar h2 { font-size: var(--step-4); }
+  .enviar__lead { margin-top: .6rem; color: var(--muted); }
+  .enviar__form { display: grid; gap: .9rem; }
+  .field { display: grid; gap: .4rem; font-size: .875rem; color: var(--muted); }
+  .field input { height: 2.875rem; padding: 0 1rem; border: 0; border-radius: var(--r-input); background: rgb(199 211 234 / .06); box-shadow: inset 0 0 0 1px var(--line); color: var(--graphite); font: inherit; outline: none; }
+  .field input:focus { box-shadow: inset 0 0 0 1px var(--run), 0 0 0 4px rgb(0 149 255 / .15); }
+  .check { display: flex; gap: .7rem; align-items: flex-start; font-size: .875rem; line-height: 1.45; color: var(--graphite); cursor: pointer; }
+  .check input { width: 1.05rem; height: 1.05rem; margin-top: .15rem; flex: none; accent-color: var(--run); }
+  .check small { display: block; color: var(--faint); }
+  .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .enviar__btn { justify-self: start; height: 2.875rem; padding: 0 1.4rem; border: 0; border-radius: var(--r-pill); background: var(--run); color: var(--on-run); font: inherit; font-weight: 500; cursor: pointer; box-shadow: inset 0 1px 1px rgb(255 255 255 / .28), 0 6px 24px -6px rgb(0 149 255 / .55); }
+  :global(.cierre__email) .enviar { display: grid; width: auto; max-width: none; margin: 0; padding: 0; }
+  :global(.cierre__email) .enviar__card { grid-template-columns: 1fr; align-content: start; gap: 1.25rem; padding: 1.5rem; box-shadow: var(--shadow-float), 0 0 0 1px var(--line); }
+  :global(.cierre__email) .enviar h2 { font-size: var(--step-2); line-height: 1.15; }
+  :global(.cierre__email) .enviar__lead { font-size: .875rem; line-height: 1.5; }
+  :global(.cierre__email) .enviar__btn { justify-self: stretch; }
+  .enviar__btn:disabled { opacity: .6; cursor: progress; }
+  .enviar__estado { min-height: 1.4em; font-size: .9375rem; color: var(--muted); }
+  .enviar__estado:global(.is-ok) { color: var(--ok); }
+  .enviar__estado:global(.is-error) { color: var(--bad); }
+  .legal { font-size: .6875rem; line-height: 1.5; color: var(--faint); }
+
+  /* ── Qué revisamos ────────────────────────────────────── */
+  .que__grid { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 40rem) { .que__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .que__grid { grid-template-columns: repeat(3, 1fr); } }
+  .que__card { display: grid; gap: .5rem; padding: 1.5rem; border-radius: var(--r-cell); background: var(--surface); box-shadow: var(--shadow-cell); }
+  .que__n { color: var(--run-ink); }
+  .que__card h3 { font-size: var(--step-2); }
+  .que__card p { color: var(--muted); }
+
+  .ts-slot:empty { display: none; }
+  .ts-slot { display: flex; justify-content: center; }
+  .a-hero__inner .ts-slot { margin-top: .75rem; }
+  .a-hero__ts-msg { margin-top: 1rem; font-size: .9375rem; color: var(--graphite); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  /* ── PDF (imprimir): solo el informe, en claro ─────────── */
+  @media print {
+    @page { margin: 14mm; }
+    :global(header[data-header]), :global(footer), :global([data-floating-cta]), .a-hero, :global(.loading), .no-print, :global(.no-print) { display: none !important; }
+    :global(html), :global(body) { background: #fff !important; }
+    .informe {
+      --graphite: #0b1a2b; --muted: #475569; --faint: #64748b; --surface: #fff; --frost: #f1f5f9; --frost-2: #e2e8f0;
+      --line: #e2e8f0; --line-strong: #cbd5e1; --run-ink: #0068b8; --ok: #0b8f7a; --warn: #b7791f; --bad: #c9413a; --halo: transparent;
+      --shadow-float: 0 0 0 1px #e2e8f0; --shadow-cell: 0 0 0 1px #e2e8f0;
+      padding: 0; color: #0b1a2b; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .informe :global(.inf-head__title) { background: none !important; color: #0b1a2b !important; -webkit-text-fill-color: #0b1a2b; }
+    .informe :global(.inf-main), .informe :global(.area), .informe :global(.metric), .informe :global(.probs li), .informe :global(.block) { break-inside: avoid; }
+    .informe :global(.inf-main) { grid-template-columns: 1fr 1fr; }
+    .informe :global(.shot__bar) { background: #e2e8f0; }
+    .informe :global(.shot--mob) { border-color: #e2e8f0; }
+  }
+</style>

@@ -19,7 +19,7 @@ const indice = [
 ];
 
 const firmaHtml = (base: string) => `<table cellpadding="0" cellspacing="0" style="font-family:Arial,sans-serif;font-size:13px;color:#33383F">
-  <tr><td style="padding-bottom:10px"><img src="${base}/brand/logo-runmydev.png" width="150" alt="Run My Dev"></td></tr>
+  <tr><td style="padding-bottom:10px"><img src="${base}/brand/logo-runmydev.png" width="150" alt="RunMyDev"></td></tr>
   <tr><td><strong>Nombre Apellido</strong> · Cargo</td></tr>
   <tr><td style="color:#5A6470"><a href="mailto:${site.email}" style="color:#0068B8">${site.email}</a></td></tr>
   <tr><td><a href="${site.url}" style="color:#0068B8">runmydev.com</a></td></tr>
@@ -28,11 +28,11 @@ const firma = firmaHtml(site.url);
 const firmaPreview = firmaHtml('');
 ---
 
-<BaseLayout title="Identidad de marca | Run My Dev" description="Guía de identidad de marca de Run My Dev: logotipo, color, tipografía, tono de voz y descargas." noindex floatingCta={false}>
+<BaseLayout title="Identidad de marca | RunMyDev" description="Guía de identidad de marca de RunMyDev: logotipo, color, tipografía, tono de voz y descargas." noindex floatingCta={false}>
   <div class="container-page brand">
     <header class="intro">
       <h1>Identidad de marca</h1>
-      <p>Cómo se usa la marca Run My Dev: logotipo, color, tipografía, elementos gráficos y tono de voz. Todos los archivos están en la sección de descargas.</p>
+      <p>Cómo se usa la marca RunMyDev: logotipo, color, tipografía, elementos gráficos y tono de voz. Todos los archivos están en la sección de descargas.</p>
       <nav class="toc" aria-label="Secciones de la guía">
         {indice.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
       </nav>
@@ -46,7 +46,7 @@ const firmaPreview = firmaHtml('');
       </div>
       <div class="hero-logo t-claro"><Logo class="big-logo" /></div>
       <div class="facts">
-        <div><b>Nombre</b><span>Run My Dev (en textos); «runmydev» solo en el logotipo</span></div>
+        <div><b>Nombre</b><span>RunMyDev (en textos); «runmydev» solo en el logotipo</span></div>
         <div><b>Tipografía</b><span>Geologica, peso 640, tracking −4,5 %, convertida en trazados</span></div>
         <div><b>Isotipo e icono</b><span>Las dos chispas acompañan al texto. En favicon, icono de app y avatar se usa el símbolo play + chispas.</span></div>
       </div>
@@ -224,14 +224,14 @@ const firmaPreview = firmaHtml('');
         <p>Piezas listas para usar en redes, enlaces compartidos y correo.</p>
       </div>
       <figure class="card">
-        <img src="/brand/og-image.png" alt="Imagen para compartir enlaces de Run My Dev" class="og" width="1200" height="630" loading="lazy" />
+        <img src="/brand/og-image.png" alt="Imagen para compartir enlaces de RunMyDev" class="og" width="1200" height="630" loading="lazy" />
         <figcaption>Imagen para compartir enlaces (Open Graph, 1200 × 630). Se usa automáticamente en toda la web.</figcaption>
       </figure>
       <div class="grid-2">
         <figure class="card">
           <div class="stage t-claro social">
             <img src="/brand/avatar-redes.png" alt="" class="avatar" width="88" height="88" />
-            <div><p class="social__name">Run My Dev</p><p class="social__handle">@runmydev</p></div>
+            <div><p class="social__name">RunMyDev</p><p class="social__handle">@runmydev</p></div>
           </div>
           <figcaption>Avatar para Instagram, Facebook y LinkedIn</figcaption>
         </figure>

@@ -8,7 +8,7 @@ menu: "Presupuestos online al instante que captan clientes"
 visual: calc
 cuando: "Pierdes tiempo dando presupuestos a quien luego no contrata."
 keyword: "calculadora de presupuestos online"
-metaTitle: "Calculadora de presupuestos online para tu web | Run My Dev"
+metaTitle: "Calculadora de presupuestos online para tu web | RunMyDev"
 metaDescription: "Creamos calculadoras de presupuesto para tu web: el cliente obtiene un precio orientativo al instante y tú recibes contactos cualificados. Precios editables."
 h1: "Calculadora de presupuestos online: precios al instante en tu web"
 intro: "Una herramienta en tu web que pregunta lo justo, calcula un precio orientativo con tus tarifas y te envía el contacto con todo el detalle. Tus clientes no esperan y tú dejas de preparar presupuestos para quien solo estaba mirando."

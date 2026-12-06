@@ -8,7 +8,7 @@ resumen: "Logotipo, paleta y tono de voz para una marca que se reconoce al prime
 menu: "Logotipo, manual de marca y tono de voz"
 visual: brand
 keyword: "identidad de marca"
-metaTitle: "Diseño de identidad de marca y logotipo | Run My Dev"
+metaTitle: "Diseño de identidad de marca y logotipo | RunMyDev"
 metaDescription: "Creamos la identidad de marca de tu negocio: logotipo, paleta, tipografía, manual de marca y tono de voz para que te reconozcan al primer vistazo."
 h1: "Identidad de marca: mucho más que un logotipo"
 intro: "Hoy cualquiera genera un logotipo en segundos. Lo difícil es que tu marca sea coherente en la web, las redes, el local y las facturas, y que se distinga de la competencia. Creamos un sistema de marca completo y fácil de aplicar, con un manual para que cualquiera lo use bien."

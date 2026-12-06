@@ -99,7 +99,7 @@
   .section-head p { margin-top: 1rem; color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 60ch; }
 
   /* Titulares grandes con el degradado «Skywash» (hielo → azul) */
-  .hero__title, .page-head h1, .section-head h2, .s-hero h1, .p-head h1, .post__head h1 {
+  .hero__title, .page-head h1, .section-head h2, .s-hero h1, .p-head h1, .post__head h1, .a-hero h1 {
     background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 100%);
     -webkit-background-clip: text;
     background-clip: text;

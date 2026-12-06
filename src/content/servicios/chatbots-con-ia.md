@@ -8,7 +8,7 @@ menu: "Atención al cliente 24/7 en tu web, con tus datos"
 visual: ai
 cuando: "Recibes muchas consultas repetidas o pierdes clientes fuera de horario."
 keyword: "chatbot con IA para empresas"
-metaTitle: "Chatbot con IA para empresas y pymes | Run My Dev"
+metaTitle: "Chatbot con IA para empresas y pymes | RunMyDev"
 metaDescription: "Chatbot con inteligencia artificial para tu web: responde dudas, da precios orientativos y gestiona citas 24/7 con la información de tu negocio. Cumple RGPD."
 h1: "Chatbot con IA para tu empresa: atiende a tus clientes a cualquier hora"
 intro: "Un asistente entrenado con la información de tu negocio que responde a las preguntas de siempre, orienta sobre precios, agenda citas y te pasa los contactos interesados. Limitado a lo que tú decides, con aviso de que es una IA y sin salirse del tema."

@@ -47,7 +47,7 @@ export const titular = {
   nif: '{{NIF_CIF}}',
   domicilio: '{{DOMICILIO_FISCAL}}',
   registroMercantil: '{{TOMO_FOLIO_HOJA_O_NULL}}',
-  emailContacto: 'contacto@runmydev.com',
+  emailContacto: 'contact@runmydev.com',
   emailPrivacidad: '{{EMAIL_PRIVACIDAD}}',
   comunidadAutonoma: '{{CCAA}}',
   fechaActualizacion: '{{AAAA-MM-DD}}',

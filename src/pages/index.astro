@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@views/layouts/BaseLayout.astro';
 import Hero from '@views/components/sections/Hero.astro';
+import AnalisisTeaser from '@views/components/sections/AnalisisTeaser.astro';
 import ServicesBento from '@views/components/sections/ServicesBento.astro';
 import Process from '@views/components/sections/Process.astro';
 import Portfolio from '@views/components/sections/Portfolio.astro';
@@ -18,11 +19,12 @@ const ultimos = [destacado, ...resto].filter(Boolean).slice(0, 3);
 ---
 
 <BaseLayout
-  title="Inteligencia artificial, webs y apps para empresas | Run My Dev"
+  title="Inteligencia artificial, webs y apps para empresas | RunMyDev"
   description="Chatbots con IA, automatizaciones, calculadoras de presupuesto, webs y apps para pymes y profesionales, con mantenimiento mensual incluido."
   jsonLd={[organizationLd(servicios), faqLd(faqs)]}
 >
   <Hero />
+  <AnalisisTeaser />
   <ServicesBento items={bento} />
   <Process />
   <Portfolio proyectos={proyectos} servicios={servicios} />

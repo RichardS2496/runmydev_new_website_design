@@ -8,7 +8,7 @@ menu: "Diseño UX/UI responsive orientado a conversión"
 visual: layout
 cuando: "Tu web actual no transmite lo que vales o no consigue contactos."
 keyword: "diseño web"
-metaTitle: "Diseño web profesional y responsive | Run My Dev"
+metaTitle: "Diseño web profesional y responsive | RunMyDev"
 metaDescription: "Diseño web profesional, moderno y adaptado a móvil, pensado para convertir visitas en clientes. Diseño UX/UI a medida para tu negocio."
 h1: "Diseño web profesional que convierte visitas en clientes"
 intro: "Diseñamos webs claras, modernas y adaptadas a móvil, en las que cada página tiene un objetivo: que tu visita entienda lo que ofreces y dé el siguiente paso. Diseño a medida de tu marca, sin plantillas genéricas."

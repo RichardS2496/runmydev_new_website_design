@@ -9,7 +9,7 @@ menu: "Agentes, asistentes internos y apps con IA a medida"
 visual: ai
 cuando: "Quieres una herramienta con IA a medida, para tu equipo o tus procesos."
 keyword: "desarrollo con inteligencia artificial"
-metaTitle: "Desarrollo con inteligencia artificial a medida | Run My Dev"
+metaTitle: "Desarrollo con inteligencia artificial a medida | RunMyDev"
 metaDescription: "Desarrollamos agentes de IA, asistentes internos y aplicaciones con inteligencia artificial conectados a tus datos y herramientas, para empresas y pymes."
 h1: "Desarrollo con inteligencia artificial: agentes y aplicaciones a medida"
 intro: "Cuando un chatbot no basta, construimos herramientas con IA a medida: asistentes internos que consultan tu documentación, agentes que leen emails y preparan respuestas, o aplicaciones que clasifican, resumen y extraen datos por ti. Siempre con un objetivo medible y con una persona revisando lo importante."

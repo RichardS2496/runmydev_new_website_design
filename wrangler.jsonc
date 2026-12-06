@@ -1,0 +1,11 @@
+// Configuración de Cloudflare Workers. El adaptador de Astro completa el resto (main, assets, imágenes).
+{
+  "name": "runmydev-web",
+  "compatibility_date": "2026-04-15",
+  "kv_namespaces": [
+    // Lo usa Astro para sesiones (lo exige el adaptador)
+    { "binding": "SESSION" },
+    // Analizador web: caché de informes (24 h) y contador de usos diarios
+    { "binding": "ANALISIS" }
+  ]
+}

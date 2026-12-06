@@ -21,7 +21,7 @@ const servicios = ['Chatbots con IA', 'Agentes', 'Automatizaciones', 'Calculador
   <div class="hero__grid-bg grid-bg" aria-hidden="true"></div>
   <div class="container-page hero__inner">
     <div class="hero__copy">
-      <p class="eyebrow"><span class="sr-only">Run My Dev:</span>IA · Automatización · Web</p>
+      <p class="eyebrow"><span class="sr-only">RunMyDev:</span>IA · Automatización · Web</p>
       <h1 id="hero-title" class="hero__title">IA y software que ponen tu negocio en marcha.</h1>
       <p class="hero__lead">
         Chatbots, agentes y automatizaciones que atienden, presupuestan y facturan por ti. Y debajo, la web
@@ -76,9 +76,15 @@ const servicios = ['Chatbots con IA', 'Agentes', 'Automatizaciones', 'Calculador
   </div>
 
   <div class="ticker" aria-label="Servicios">
-    <ul class="ticker__track">
-      {[...servicios, ...servicios].map((s, i) => <li aria-hidden={i >= servicios.length ? 'true' : undefined}>{s}</li>)}
-    </ul>
+    <!-- Dos grupos idénticos, cada uno más ancho que cualquier pantalla: el bucle no deja huecos -->
+    <div class="ticker__track">
+      <ul class="ticker__group">
+        {[0, 1, 2].flatMap((r) => servicios.map((s) => <li aria-hidden={r > 0 ? 'true' : undefined}>{s}</li>))}
+      </ul>
+      <ul class="ticker__group" aria-hidden="true">
+        {[0, 1, 2].flatMap(() => servicios.map((s) => <li>{s}</li>))}
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -190,11 +196,10 @@ const servicios = ['Chatbots con IA', 'Agentes', 'Automatizaciones', 'Calculador
   .ticker__track {
     display: flex;
     width: max-content;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    animation: marquee 40s linear infinite;
+    animation: marquee 120s linear infinite;
   }
+  .ticker__group { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+  .ticker:hover .ticker__track { animation-play-state: paused; }
   .ticker__track li {
     display: flex;
     align-items: center;

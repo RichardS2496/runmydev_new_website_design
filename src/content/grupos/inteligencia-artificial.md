@@ -5,7 +5,7 @@ orden: 1
 resumen: "Chatbots, agentes, automatizaciones y calculadoras de presupuesto que atienden, reservan y venden por ti."
 visual: ai
 keyword: "inteligencia artificial para empresas"
-metaTitle: "Inteligencia artificial para empresas y pymes | Run My Dev"
+metaTitle: "Inteligencia artificial para empresas y pymes | RunMyDev"
 metaDescription: "Chatbots con IA, agentes, automatizaciones y calculadoras de presupuesto para pymes: menos tareas repetitivas y más clientes atendidos a cualquier hora."
 h1: "Inteligencia artificial para empresas que quieren crecer sin más horas de trabajo"
 intro: "Ponemos la IA a trabajar en las tareas que hoy te quitan tiempo: responder las mismas preguntas, dar presupuestos, agendar citas o pasar datos de una herramienta a otra. Soluciones a medida, conectadas a tu web y a tus herramientas, y con mantenimiento para que sigan funcionando bien cada mes."

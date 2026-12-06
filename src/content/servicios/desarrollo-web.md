@@ -8,7 +8,7 @@ menu: "Webs, tiendas online y aplicaciones a medida"
 visual: code
 cuando: "Necesitas una web, una tienda o una aplicación que funcione rápido y crezca contigo."
 keyword: "desarrollo web"
-metaTitle: "Desarrollo web a medida para empresas | Run My Dev"
+metaTitle: "Desarrollo web a medida para empresas | RunMyDev"
 metaDescription: "Desarrollo web rápido y a medida con WordPress, Astro y tecnologías modernas. Webs corporativas, tiendas online y aplicaciones. Calcula tu presupuesto."
 h1: "Desarrollo web a medida: webs rápidas, seguras y preparadas para crecer"
 intro: "Desarrollamos webs corporativas, tiendas online y aplicaciones web pensadas para cargar rápido, posicionar en Google y conectarse con tus herramientas. Elegimos la tecnología según tu proyecto, no al revés, y el código y el dominio son siempre tuyos."

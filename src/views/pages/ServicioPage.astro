@@ -51,7 +51,7 @@ const jsonLd = [serviceLd(servicio), breadcrumbLd(migas), ...(d.faqs?.length ? [
 
   {d.dolores && <Dolores items={d.dolores} />}
   {d.paraQuien && <Cards id="para-quien" titulo="Para quién es" items={d.paraQuien} />}
-  {d.pilares && <Cards id="pilares" titulo="Por qué con Run My Dev" items={d.pilares} numerado />}
+  {d.pilares && <Cards id="pilares" titulo="Por qué con RunMyDev" items={d.pilares} numerado />}
   {d.incluye && <Incluye items={d.incluye} tecnologias={d.tecnologias} />}
   <MiniCta servicioId={servicio.id} />
   {d.proceso && <Process pasos={d.proceso} titulo="Cómo lo hacemos" texto="Cuatro pasos, con entregas que puedes revisar en cada uno." />}

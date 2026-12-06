@@ -1,4 +1,4 @@
-/** Identidad de marca Run My Dev: única fuente para la guía /marca/. */
+/** Identidad de marca RunMyDev: única fuente para la guía /marca/. */
 
 export type Color = { nombre: string; hex: string; uso: string; grupo: 'principal' | 'neutro' | 'apoyo' };
 

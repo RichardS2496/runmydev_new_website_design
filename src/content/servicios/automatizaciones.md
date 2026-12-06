@@ -9,7 +9,7 @@ menu: "Procesos conectados con n8n, Make y APIs"
 visual: flow
 cuando: "Copias datos a mano entre herramientas o repites las mismas tareas cada día."
 keyword: "automatización de procesos para empresas"
-metaTitle: "Automatización de procesos para empresas | Run My Dev"
+metaTitle: "Automatización de procesos para empresas | RunMyDev"
 metaDescription: "Automatizamos los procesos de tu empresa con n8n, Make y APIs: leads al CRM, emails, facturas e informes sin tareas manuales repetitivas."
 h1: "Automatización de procesos para empresas: que las tareas repetitivas se hagan solas"
 intro: "Conectamos las herramientas que ya usas para que los datos viajen solos: el contacto de tu web llega al CRM, el cliente recibe su email de bienvenida, la factura se genera y el informe semanal aparece en tu bandeja. Con IA donde aporta, por ejemplo para clasificar o resumir."

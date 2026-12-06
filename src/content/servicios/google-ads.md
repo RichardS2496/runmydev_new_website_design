@@ -8,7 +8,7 @@ resumen: "Campañas de búsqueda y display medidas en clientes, no en clics."
 menu: "Campañas SEM con medición de conversiones"
 visual: ads
 keyword: "agencia google ads"
-metaTitle: "Gestión de campañas de Google Ads | Run My Dev"
+metaTitle: "Gestión de campañas de Google Ads | RunMyDev"
 metaDescription: "Gestión de campañas de Google Ads con objetivos claros: búsqueda, display y remarketing, con seguimiento de conversiones e informes mensuales."
 h1: "Gestión de Google Ads: campañas medidas en clientes, no en clics"
 intro: "Creamos y gestionamos campañas de Google Ads que llevan tráfico a una web preparada para convertir. Medimos contactos, reservas y ventas, no solo clics, y te contamos cada mes qué ha funcionado y qué vamos a cambiar."

@@ -1,0 +1,202 @@
+---
+/**
+ * Animación de «laboratorio» mientras corre el análisis: una web esquemática (escritorio + móvil)
+ * que se escanea y se etiqueta fase a fase, y un panel con el progreso.
+ * La controla el script de /analisis-web/ mediante: [data-loading] (raíz), [data-host], [data-barra],
+ * [data-pct], [data-segundos], [data-paso] y [data-f] (elementos que se etiquetan en la fase indicada).
+ * Las etiquetas son ilustrativas: nombran lo que se mide, nunca muestran valores inventados.
+ */
+const FASES = [
+  { texto: 'Abriendo tu web', desde: 0 },
+  { texto: 'Midiendo la carga en móvil', desde: 3 },
+  { texto: 'Midiendo la carga en escritorio', desde: 8 },
+  { texto: 'Revisando SEO', desde: 15 },
+  { texto: 'Comprobando accesibilidad y experiencia', desde: 22 },
+  { texto: 'Preparando el informe', desde: 30 },
+];
+---
+
+<section class="container-page loading" data-loading hidden aria-live="polite" aria-busy="true">
+  <div class="lab">
+    <!-- Escenario (decorativo) -->
+    <div class="lab__stage" aria-hidden="true">
+      <div class="desk">
+        <div class="desk__bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url"><span class="url__lock" data-f="0">🔒<b class="tag">HTTPS</b></span><span class="url__host" data-host></span><b class="caret"></b></span>
+        </div>
+        <div class="page">
+          <div class="sk-nav" data-f="3"><span class="sk sk--logo"></span><span class="sk-links"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></span><b class="tag">&lt;meta&gt;</b></div>
+          <div class="sk-hero">
+            <div class="sk-copy">
+              <div class="sk-h1" data-f="3"><span class="sk sk--h"></span><span class="sk sk--h sk--short"></span><b class="tag">&lt;h1&gt;</b></div>
+              <span class="sk sk--p"></span><span class="sk sk--p"></span><span class="sk sk--p sk--short"></span>
+              <span class="sk-btn" data-f="4"><b class="tag">contraste</b></span>
+            </div>
+            <div class="sk-img" data-f="1"><b class="tag">LCP</b><span class="sk-img__alt" data-f="4"><b class="tag tag--low">alt</b></span></div>
+          </div>
+          <div class="sk-cards" data-f="2">
+            <span class="sk-card"><span class="sk sk--thumb"></span><span class="sk sk--p"></span><span class="sk sk--p sk--short"></span></span>
+            <span class="sk-card"><span class="sk sk--thumb"></span><span class="sk sk--p"></span><span class="sk sk--p sk--short"></span></span>
+            <span class="sk-card"><span class="sk sk--thumb"></span><span class="sk sk--p"></span><span class="sk sk--p sk--short"></span></span>
+            <b class="tag">img · peso</b>
+          </div>
+          <span class="beam"></span>
+        </div>
+      </div>
+
+      <div class="phone">
+        <span class="phone__notch"></span>
+        <div class="phone__page">
+          <span class="sk sk--logo"></span>
+          <div class="sk-img sk-img--m" data-f="1"><b class="tag">CLS</b></div>
+          <span class="sk sk--h"></span><span class="sk sk--p"></span><span class="sk sk--p sk--short"></span>
+          <span class="sk-btn sk-btn--m" data-f="4"><b class="tag">48 px</b></span>
+          <span class="beam beam--m"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de progreso -->
+    <div class="lab__panel">
+      <p class="mono lab__label"><span class="pulse"></span>Analizando</p>
+      <p class="lab__host" data-host></p>
+      <div class="meter">
+        <div class="meter__track" role="progressbar" aria-label="Progreso del análisis" aria-valuemin="0" aria-valuemax="100" data-barra-aria><span data-barra></span></div>
+        <span class="mono meter__pct" data-pct>0 %</span>
+      </div>
+      <ol class="steps">
+        {FASES.map((f, i) => <li data-paso={i} data-desde={f.desde}><i aria-hidden="true"></i><span>{f.texto}</span></li>)}
+      </ol>
+      <p class="mono lab__time"><span data-segundos>0</span> s · suele tardar entre 20 y 40 s</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .loading { padding-bottom: 3rem; }
+  .lab {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--r-stage);
+    background: radial-gradient(60% 80% at 25% 0%, var(--halo), transparent 70%), var(--surface);
+    box-shadow: var(--shadow-float), 0 0 0 1px var(--line);
+  }
+  @media (min-width: 56rem) { .lab { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+
+  /* ── Escenario ─────────────────────────────── */
+  .lab__stage { position: relative; padding: 0 2.5rem 1.5rem 0; }
+  .desk { border-radius: 12px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line-strong), 0 30px 60px -30px rgb(0 0 0 / .8); overflow: hidden; }
+  .desk__bar { display: flex; align-items: center; gap: .75rem; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
+  .dots { display: inline-flex; gap: .3rem; }
+  .dots i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--line-strong); }
+  .url { position: relative; display: flex; align-items: center; gap: .4rem; flex: 1; min-width: 0; height: 1.6rem; padding: 0 .7rem; border-radius: 999px; background: rgb(186 215 247 / .06); font-size: .75rem; color: var(--muted); white-space: nowrap; overflow: visible; }
+  .url__lock { position: relative; font-size: .625rem; filter: grayscale(1); }
+  .caret { width: 1px; height: .9rem; background: var(--run); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .page { position: relative; display: grid; gap: .9rem; padding: 1rem 1.1rem 1.2rem; overflow: hidden; }
+  .sk { display: block; height: .5rem; border-radius: 4px; background: linear-gradient(90deg, rgb(186 215 247 / .08) 0 40%, rgb(186 215 247 / .18) 50%, rgb(186 215 247 / .08) 60% 100%) 0 0 / 300% 100%; animation: shimmer 2.4s linear infinite; }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  .sk--short { width: 60%; }
+  .sk--logo { width: 3.5rem; height: .7rem; }
+  .sk-nav { position: relative; display: flex; justify-content: space-between; align-items: center; padding: .25rem; border-radius: 6px; }
+  .sk-links { display: flex; gap: .5rem; }
+  .sk-links .sk { width: 2.2rem; height: .4rem; }
+  .sk-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; }
+  .sk-copy { display: grid; gap: .45rem; }
+  .sk-h1 { position: relative; display: grid; gap: .4rem; margin-bottom: .3rem; padding: .25rem; border-radius: 6px; }
+  .sk--h { height: .9rem; }
+  .sk--p { height: .4rem; }
+  .sk-btn { position: relative; width: 5rem; height: 1.3rem; margin-top: .4rem; border-radius: 999px; background: rgb(0 149 255 / .35); }
+  .sk-img { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; background: linear-gradient(135deg, rgb(0 149 255 / .22), rgb(127 230 212 / .12)), rgb(186 215 247 / .05); }
+  .sk-img__alt { position: absolute; left: .5rem; bottom: .5rem; width: 1.2rem; height: 1.2rem; border-radius: 4px; }
+  .sk-cards { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; padding: .25rem; border-radius: 6px; }
+  .sk-card { display: grid; gap: .35rem; padding: .45rem; border-radius: 6px; background: rgb(186 215 247 / .04); box-shadow: inset 0 0 0 1px var(--line); }
+  .sk--thumb { height: 2rem; }
+
+  .phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 26%;
+    min-width: 7.5rem;
+    aspect-ratio: 9 / 18;
+    padding: .9rem .45rem .45rem;
+    border-radius: 18px;
+    background: var(--surface-2);
+    box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 5px rgb(5 7 15 / .9), 0 0 0 6px var(--line-strong), 0 30px 50px -20px rgb(0 0 0 / .9);
+  }
+  .phone__notch { position: absolute; top: .35rem; left: 50%; width: 30%; height: .3rem; border-radius: 999px; background: var(--line-strong); translate: -50% 0; }
+  .phone__page { position: relative; display: grid; align-content: start; gap: .45rem; height: 100%; padding: .4rem; border-radius: 12px; overflow: hidden; background: rgb(186 215 247 / .03); }
+  .phone .sk--logo { width: 2.5rem; height: .5rem; }
+  .sk-img--m { aspect-ratio: 1; }
+  .sk-btn--m { width: 100%; height: 1.4rem; margin-top: .2rem; }
+
+  /* Haz de escaneo */
+  .beam { position: absolute; left: 0; right: 0; top: -40%; height: 40%; pointer-events: none; background: linear-gradient(transparent, rgb(0 149 255 / .1) 85%, rgb(0 149 255 / .5)); border-bottom: 1px solid var(--run); box-shadow: 0 10px 24px -6px rgb(0 149 255 / .6); animation: beam 3s cubic-bezier(.55, .1, .45, .9) infinite; }
+  .beam--m { animation-duration: 2.4s; animation-delay: -.8s; }
+  @keyframes beam { to { top: 100%; } }
+
+  /* Etiquetas de inspección */
+  [data-f] { transition: box-shadow .35s, background-color .35s; }
+  .tag {
+    position: absolute;
+    top: -.6rem;
+    left: .4rem;
+    z-index: 2;
+    padding: .1rem .4rem;
+    border-radius: 4px;
+    background: var(--run);
+    color: #fff;
+    font: 500 .5625rem/1.4 var(--font-mono);
+    letter-spacing: .04em;
+    white-space: nowrap;
+    opacity: 0;
+    scale: .85;
+    transform-origin: left bottom;
+    transition: opacity .35s, scale .35s var(--ease-out), background-color .35s;
+  }
+  .tag--low { top: auto; bottom: calc(100% + .2rem); left: 0; }
+  .url__lock .tag { top: calc(100% + .35rem); left: -.4rem; }
+  .url__host { font-family: var(--font-mono); letter-spacing: .02em; color: var(--graphite); }
+  [data-f].is-on { box-shadow: 0 0 0 1px var(--run), 0 0 22px -4px rgb(0 149 255 / .55); }
+  [data-f].is-on > .tag { opacity: 1; scale: 1; animation: tagPulse 1.4s ease-in-out infinite; }
+  [data-f].is-done { box-shadow: 0 0 0 1px rgb(127 230 212 / .45); }
+  [data-f].is-done > .tag { opacity: 1; scale: 1; background: color-mix(in oklab, var(--ok) 80%, #000); color: #05070f; }
+  @keyframes tagPulse { 50% { box-shadow: 0 0 0 4px rgb(0 149 255 / .25); } }
+
+  /* ── Panel ─────────────────────────────────── */
+  .lab__label { display: inline-flex; align-items: center; gap: .5rem; color: var(--faint); }
+  .pulse { width: .5rem; height: .5rem; border-radius: 50%; background: var(--run); box-shadow: 0 0 0 0 rgb(0 149 255 / .6); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 .5rem rgb(0 149 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(0 149 255 / 0); } }
+  .lab__host { margin-top: .35rem; font: 500 var(--step-3) / 1.15 var(--font-display); letter-spacing: -0.02em; color: var(--graphite); overflow-wrap: anywhere; }
+  .meter { display: flex; align-items: center; gap: .75rem; margin-top: 1.1rem; }
+  .meter__track { position: relative; flex: 1; height: .375rem; border-radius: 999px; background: rgb(186 215 247 / .08); overflow: hidden; }
+  .meter__track span { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--run), var(--ok)); box-shadow: 0 0 12px rgb(0 149 255 / .6); transition: width .4s var(--ease-out); }
+  .meter__pct { min-width: 3.2rem; text-align: right; color: var(--graphite); }
+  .steps { display: grid; gap: .65rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+  .steps li { display: flex; align-items: center; gap: .75rem; font-size: .9375rem; color: var(--faint); transition: color .3s; }
+  .steps i { position: relative; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .steps li.is-on { color: var(--graphite); }
+  .steps li.is-on i { box-shadow: none; background: conic-gradient(var(--run) 0 30%, rgb(0 149 255 / .15) 30%); animation: spin .8s linear infinite; mask: radial-gradient(circle, transparent 52%, #000 54%); }
+  .steps li.is-done { color: var(--muted); }
+  .steps li.is-done i { box-shadow: none; background: var(--ok); }
+  .steps li.is-done i::after { content: ''; width: .3rem; height: .55rem; margin-top: -.1rem; border: solid #05070f; border-width: 0 2px 2px 0; rotate: 45deg; }
+  @keyframes spin { to { rotate: 1turn; } }
+  .lab__time { margin-top: 1.25rem; color: var(--faint); }
+
+  @media (max-width: 40rem) {
+    .lab__stage { padding-right: 1.5rem; }
+    .sk-hero { grid-template-columns: 1fr; }
+    .sk-img:not(.sk-img--m) { display: none; }
+    .phone { width: 34%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .beam { display: none; }
+    .sk, .caret, .pulse, .tag { animation: none !important; }
+    .steps li.is-on i { animation: none; }
+  }
+</style>
